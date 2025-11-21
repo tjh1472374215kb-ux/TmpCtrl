@@ -46,19 +46,20 @@ void SetWFxxMode(uint8_t mode);
 
 void LHA7918_Init(void)
 {
-    /*--------------------标定参数初始化--------------------*/
-    CALData.cold_temp_offset = 0;
-    CALData.LHA7918_ZERO_OFFSET1 = 0;
-    CALData.LHA7918_ZERO_OFFSET2 = 0;
-    CALData.LHA7918_ZERO_OFFSET3 = 0;
-    CALData.LHA7918_CAL1 = 32768;
-    CALData.LHA7918_CAL2 = 32768;
-    CALData.LHA7918_CAL3 = 32768;
-    CALData.V_ref = 3318;
-    CALData.Res_ref = 24000;
-    CALData.MCU_Vref = 2495;
-    /*----------------------------------------------------*/
-    
+/*
+    //--------------------标定参数初始化--------------------//
+    CALData.Item.cold_temp_offset = 0;
+    CALData.Item.LHA7918_ZERO_OFFSET1 = 0;
+    CALData.Item.LHA7918_ZERO_OFFSET2 = 0;
+    CALData.Item.LHA7918_ZERO_OFFSET3 = 0;
+    CALData.Item.LHA7918_CAL1 = 32768;
+    CALData.Item.LHA7918_CAL2 = 32768;
+    CALData.Item.LHA7918_CAL3 = 32768;
+    CALData.Item.V_ref = 3318;
+    CALData.Item.Res_ref = 24000;
+    CALData.Item.MCU_Vref = 2495;
+    //----------------------------------------------------//
+*/	
     #if (TempCtrl_WK02 || TempCtrl_WK04)
     {
         LHAData.ControlMode = gParcode1.Item.ControlMode;        //控制模式更新
@@ -1730,7 +1731,7 @@ void CalcColdTemp(void)
             
             TableIndex = LookupTableMethod((uint16_t*)WF48_WF72_lha, 121, ColdAdcData);
             
-            ADCData.ColdMeasTemp = CheckColdTemp(TableIndex) - CALData.cold_temp_offset;
+            ADCData.ColdMeasTemp = CheckColdTemp(TableIndex) - CALData.Item.cold_temp_offset;
         }
         
     }
@@ -1744,7 +1745,7 @@ void CalcColdTemp(void)
             
             TableIndex = LookupTableMethod((uint16_t*)WF49_WF96_vout, 121, 10*ADCData.CurrentColdVol);
             
-            ADCData.ColdMeasTemp = CheckColdTemp(TableIndex) - CALData.cold_temp_offset;
+            ADCData.ColdMeasTemp = CheckColdTemp(TableIndex) - CALData.Item.cold_temp_offset;
         }
     }
     #elif (TempCtrl_WT03 || TempCtrl_WT07)
@@ -1757,7 +1758,7 @@ void CalcColdTemp(void)
         
             TableIndex = LookupTableMethod((uint16_t*)WT3_WT7_vout, 121, 10*ADCData.CurrentColdVol);
         
-            ADCData.ColdMeasTemp = CheckColdTemp(TableIndex) - CALData.cold_temp_offset;
+            ADCData.ColdMeasTemp = CheckColdTemp(TableIndex) - CALData.Item.cold_temp_offset;
         }
     }
     #endif
@@ -1810,7 +1811,7 @@ int16_t Calc_RTD_Panel(int32_t V1, int32_t V2, uint8_t RTD_Type)
     uint16_t RTDValue;
     int16_t  RTDxGetTemp;
     
-    RTDValue = (V1 - 2*V2)*CALData.Res_ref*0.1 / (CALData.V_ref - V1*0.001);
+    RTDValue = (V1 - 2*V2)*CALData.Item.Res_ref*0.1 / (CALData.Item.V_ref - V1*0.001);
     
     RTDxGetTemp = (RTDValue>10000) ? LookupTableMethod( PostTableAddr(RTD_Type), PostTableLen(RTD_Type),RTDValue) : \
                                     -LookupTableMethod(NegatTableAddr(RTD_Type),NegatTableLen(RTD_Type),RTDValue) ;
@@ -2013,18 +2014,18 @@ int8_t LHA_ZERO_OFFSET(uint8_t LHA_PGA)
 {
     switch(LHA_PGA)
     {
-        case 1 : return CALData.LHA7918_ZERO_OFFSET1;
-        case 2 : return CALData.LHA7918_ZERO_OFFSET2;
-        default: return CALData.LHA7918_ZERO_OFFSET3;
+        case 1 : return CALData.Item.LHA7918_ZERO_OFFSET1;
+        case 2 : return CALData.Item.LHA7918_ZERO_OFFSET2;
+        default: return CALData.Item.LHA7918_ZERO_OFFSET3;
     }
 }
 uint16_t LHA7918_CAL(uint8_t LHA_PGA)
 {
     switch(LHA_PGA)
     {
-        case 1 : return CALData.LHA7918_CAL1;
-        case 2 : return CALData.LHA7918_CAL2;
-        default: return CALData.LHA7918_CAL3;
+        case 1 : return CALData.Item.LHA7918_CAL1;
+        case 2 : return CALData.Item.LHA7918_CAL2;
+        default: return CALData.Item.LHA7918_CAL3;
     }
 }
 /************************************************************

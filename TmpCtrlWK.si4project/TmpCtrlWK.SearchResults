@@ -1,30 +1,38 @@
----- UART1 Matches (33 in 8 files) ----
-CMS32M67xx.h (CmsDevice) line 73 :   UART1_IRQn                =  12,              /*!< 12 SSP0 IRQ                                                               */
-{anonPORT_Type} in CMS32M67xx.h (CmsDevice) : 	__IOM uint8_t   UART1RXDCFG;                   /*!< (@ 0x0000086E) UART1RXD alternate function pin configuration
-CMS32M67xx.h (CmsDevice) line 1343 : #define UART1_BASE                  0x40064100UL
-CMS32M67xx.h (CmsDevice) line 1396 : #define UART1                       ((UART_T*)             	   UART1_BASE)
-drvForCgc.h (CmsDriver) line 36 : #define CGC_PER12Periph_UART1           ((uint8_t)0x08) /*!< CGC PER2: UART1EN (Bit 3)     */
-drvForMain.c (CmsDriver) line 27 : #define CGC_PER12Periph_UART1           ((uint8_t)0x08) /*!< CGC PER2: UART1EN (Bit 3)     */
-SYSConfiguration in drvForMain.c (CmsDriver) : 	CGC->PER12 |= CGC_PER12Periph_UART1|CGC_PER12Periph_DIV|CGC_PER12Periph_UART0;
-NVICConfiguration in drvForMain.c (CmsDriver) : 	NVIC_EnableIRQ(UART1_IRQn);
-NVICConfiguration in drvForMain.c (CmsDriver) : 	NVIC_SetPriority(UART1_IRQn,4);
-UARTConfiguration in drvForUart.c (CmsDriver) : 	//P24 as UART1_TXD
-UARTConfiguration in drvForUart.c (CmsDriver) : 	//P23 as UART1_RXD
-UARTConfiguration in drvForUart.c (CmsDriver) : 	PORT->UART1RXDCFG = 0x00;
-UARTConfiguration in drvForUart.c (CmsDriver) : 	UART1->LCR = 0x1b;
-UARTConfiguration in drvForUart.c (CmsDriver) : 	UART1->DLR = SysClockFreq/16/38400;
-UARTConfiguration in drvForUart.c (CmsDriver) : 	UART1->IER = 0x01;
-isr_CMS32M67xx.c (CmsDevice) line 106 : void UART1_IRQHandler(void)
-UART1_IRQHandler in isr_CMS32M67xx.c (CmsDevice) : 	NVIC_ClearPendingIRQ(UART1_IRQn);
-MappComm.c (AppSource) line 1059 : *Function 		: void UART1_IRQHandler(void)
-MappComm.c (AppSource) line 1064 : void UART1_IRQHandler(void)
-UART1_IRQHandler in MappComm.c (AppSource) : 	ltempdat = UART1->IIR;
-UART1_IRQHandler in MappComm.c (AppSource) : 		dtComm.rxbuf[dtComm.rxicnt]=UART1->RBR;
-UART1_IRQHandler in MappComm.c (AppSource) : 		if((UART1->LSR&0x04)==0)
-UART1_IRQHandler in MappComm.c (AppSource) : 			ltempdat = UART1->LSR;
-UART1_IRQHandler in MappComm.c (AppSource) : 			UART1->THR = dtComm.txbuf[dtComm.txcnt];
-UART1_IRQHandler in MappComm.c (AppSource) : 			UART1->IER &= 0x0d;
-UART1_IRQHandler in MappComm.c (AppSource) : 		ltempdat = UART1->IIR;
-MappComm.h (AppSource) line 79 : 	#define UARTType	UART1
-startup_CMS32M67xx.c (CmsDevice) line 133 : __weak void UART1_IRQHandler(void)
-startup_CMS32M67xx.c (CmsDevice) line 286 : 	(vect_t) UART1_IRQHandler    ,
+---- CALData Matches (42 in 5 files) ----
+drvForMain.h (CmsDriver) line 29 : #define CALDataAdd		0x20000000UL
+MappCode.h (AppSource) line 5 : #define CALDataMaxBuff	4
+DoWrite1Register2 in MappComm.c (AppSource) : 			case 0x5000:CALData.cold_temp_offset = 	dtComm.u16DValue;		break;
+DoWrite1Register2 in MappComm.c (AppSource) : 			case 0x5001:CALData.LHA7918_ZERO_OFFSET1 = dtComm.u16DValue;	break;
+DoWrite1Register2 in MappComm.c (AppSource) : 			case 0x5002:CALData.LHA7918_ZERO_OFFSET2 = dtComm.u16DValue;	break;
+DoWrite1Register2 in MappComm.c (AppSource) : 			case 0x5003:CALData.LHA7918_ZERO_OFFSET3 = dtComm.u16DValue;	break;
+DoWrite1Register2 in MappComm.c (AppSource) : 			case 0x5004:CALData.LHA7918_CAL1 = dtComm.u16DValue;			break;
+DoWrite1Register2 in MappComm.c (AppSource) : 			case 0x5005:CALData.LHA7918_CAL2 = dtComm.u16DValue;			break;
+DoWrite1Register2 in MappComm.c (AppSource) : 			case 0x5006:CALData.LHA7918_CAL3 = dtComm.u16DValue;			break;
+DoWrite1Register2 in MappComm.c (AppSource) : 			case 0x5007:CALData.V_ref = dtComm.u16DValue;					break;
+DoWrite1Register2 in MappComm.c (AppSource) : 			case 0x5008:CALData.Res_ref = dtComm.u16DValue;					break;
+DoWrite1Register2 in MappComm.c (AppSource) : 			case 0x5009:CALData.MCU_Vref = dtComm.u16DValue;				break;
+DoWrite1Register2 in MappComm.c (AppSource) : 		SaveCodeAtRom0(CALData.u32Buff,CALDataMaxBuff,CALDataAdd);
+MCtrlRxIN.c (AppSource) line 31 : tCALData CALData;
+LHA7918_Init in MCtrlRxIN.c (AppSource) :     CALData.cold_temp_offset = 0;
+LHA7918_Init in MCtrlRxIN.c (AppSource) :     CALData.LHA7918_ZERO_OFFSET1 = 0;
+LHA7918_Init in MCtrlRxIN.c (AppSource) :     CALData.LHA7918_ZERO_OFFSET2 = 0;
+LHA7918_Init in MCtrlRxIN.c (AppSource) :     CALData.LHA7918_ZERO_OFFSET3 = 0;
+LHA7918_Init in MCtrlRxIN.c (AppSource) :     CALData.LHA7918_CAL1 = 32768;
+LHA7918_Init in MCtrlRxIN.c (AppSource) :     CALData.LHA7918_CAL2 = 32768;
+LHA7918_Init in MCtrlRxIN.c (AppSource) :     CALData.LHA7918_CAL3 = 32768;
+LHA7918_Init in MCtrlRxIN.c (AppSource) :     CALData.V_ref = 3318;
+LHA7918_Init in MCtrlRxIN.c (AppSource) :     CALData.Res_ref = 24000;
+LHA7918_Init in MCtrlRxIN.c (AppSource) :     CALData.MCU_Vref = 2495;
+CalcColdTemp in MCtrlRxIN.c (AppSource) :             ADCData.ColdMeasTemp = CheckColdTemp(TableIndex) - CALData.cold_temp_offset;
+CalcColdTemp in MCtrlRxIN.c (AppSource) :             ADCData.ColdMeasTemp = CheckColdTemp(TableIndex) - CALData.cold_temp_offset;
+CalcColdTemp in MCtrlRxIN.c (AppSource) :             ADCData.ColdMeasTemp = CheckColdTemp(TableIndex) - CALData.cold_temp_offset;
+Calc_RTD_Panel in MCtrlRxIN.c (AppSource) :     RTDValue = (V1 - 2*V2)*CALData.Res_ref*0.1 / (CALData.V_ref - V1*0.001);
+LHA_ZERO_OFFSET in MCtrlRxIN.c (AppSource) :         case 1 : return CALData.LHA7918_ZERO_OFFSET1;
+LHA_ZERO_OFFSET in MCtrlRxIN.c (AppSource) :         case 2 : return CALData.LHA7918_ZERO_OFFSET2;
+LHA_ZERO_OFFSET in MCtrlRxIN.c (AppSource) :         default: return CALData.LHA7918_ZERO_OFFSET3;
+LHA7918_CAL in MCtrlRxIN.c (AppSource) :         case 1 : return CALData.LHA7918_CAL1;
+LHA7918_CAL in MCtrlRxIN.c (AppSource) :         case 2 : return CALData.LHA7918_CAL2;
+LHA7918_CAL in MCtrlRxIN.c (AppSource) :         default: return CALData.LHA7918_CAL3;
+MCtrlRxIN.h (AppSource) line 180 : //}tCALData;
+{anontCALData} in MCtrlRxIN.h (AppSource) : }tCALData;
+MCtrlRxIN.h (AppSource) line 199 : extern tCALData CALData;

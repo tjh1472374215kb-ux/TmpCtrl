@@ -9,6 +9,7 @@
 
 #define PeriodPwm SysClockFreq/40000
 
+//-----------------tjh-------------------------//
 #define FMC_Address0	0x00010000UL
 #define FMC_Address1	0x00010200UL
 #define FMC_Address2	0x0001FC00UL
@@ -25,9 +26,8 @@
 #define FMC_Address31	0x00010F00UL
 #define FMC_Address32	0x0001F600UL
 
-//ADD1代表LHA1，ADD2代表LHA2
-//#define CALDataAdd1	
-//#define CALDataAdd2	
+#define CALDataAdd		0x00500200UL
+//---------------------------------------------//
 
 
 

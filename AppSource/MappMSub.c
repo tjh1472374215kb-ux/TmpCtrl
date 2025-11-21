@@ -231,7 +231,7 @@ void SetCodeInitial(void)
 //		#endif
 //	}
 //}
-
+//--------------------tjh--------------------//
 void SaveParaToRom(void)
 {
 	if(stMenu.u8DatSave>0)
@@ -240,15 +240,12 @@ void SaveParaToRom(void)
 
 		GPIOResetOutput();
 		
-		SaveCodeAtRom0(gParcode1.u32Buff,FMC_Address0);
+		SaveCodeAtRom0(gParcode1.u32Buff,ParmMaxBuff,FMC_Address0);
 		#if TempCtrlType>=TempCtrlWK02	
-		SaveCodeAtRom0(gParcode2.u32Buff,FMC_Address10);
-		SaveCodeAtRom0(gParcode3.u32Buff,FMC_Address20);
-		SaveCodeAtRom0(gParcode4.u32Buff,FMC_Address30);
+		SaveCodeAtRom0(gParcode2.u32Buff,ParmMaxBuff,FMC_Address10);
+		SaveCodeAtRom0(gParcode3.u32Buff,ParmMaxBuff,FMC_Address20);
+		SaveCodeAtRom0(gParcode4.u32Buff,ParmMaxBuff,FMC_Address30);
 		#endif
-	
 		}
-
-
 }
-
+//-------------------------------------------//

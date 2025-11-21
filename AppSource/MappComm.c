@@ -851,6 +851,65 @@ void DoReadnRegister2(void)
 			dtComm.u8ErrCode = 2;
 		}
 	}
+	//------------------------tjh------------------------//
+	else if(dtComm.u16DAddr>=0x5000 && dtComm.u16DAddr<=0x5009)
+	{
+	/*
+		uint16_t tmpBuf[4];
+		
+		tmpBuf[0]=T1TempValue();
+		tmpBuf[1]=T2TempValue();
+		tmpBuf[2]=T3TempValue();
+		tmpBuf[3]=T4TempValue();
+
+		dtComm.uIndex = dtComm.u16DAddr-0x2005;
+		
+		dtComm.u8XLen = dtComm.u8DLen<<1;
+		dtComm.txbuf[2] = dtComm.u8XLen;
+		dtComm.u8XLen = 3;
+
+		do{
+			pAscciiWd.uData=tmpBuf[dtComm.uIndex];
+			dtComm.txbuf[dtComm.u8XLen] = pAscciiWd.uData>>8;
+			dtComm.u8XLen++;
+			dtComm.txbuf[dtComm.u8XLen] = pAscciiWd.uData&0xff;
+			dtComm.u8XLen++;
+			dtComm.uIndex++;
+			dtComm.u8DLen --;
+		}while(dtComm.u8DLen>0);
+	*/
+			
+		if(dtComm.u8DLen==1)
+		{
+			dtComm.u8XLen = dtComm.u8DLen<<1;
+			dtComm.txbuf[2] = dtComm.u8XLen;
+			dtComm.u8XLen = 3;
+			
+			switch(dtComm.u16DAddr)
+			{
+				case 0x5000:pAscciiWd.uData=CALData.Item.cold_temp_offset;		break;
+				case 0x5001:pAscciiWd.uData=CALData.Item.LHA7918_ZERO_OFFSET1;	break;
+				case 0x5002:pAscciiWd.uData=CALData.Item.LHA7918_ZERO_OFFSET2;	break;
+				case 0x5003:pAscciiWd.uData=CALData.Item.LHA7918_ZERO_OFFSET3;	break;
+				case 0x5004:pAscciiWd.uData=CALData.Item.LHA7918_CAL1;			break;
+				case 0x5005:pAscciiWd.uData=CALData.Item.LHA7918_CAL2;			break;
+				case 0x5006:pAscciiWd.uData=CALData.Item.LHA7918_CAL3;			break;
+				case 0x5007:pAscciiWd.uData=CALData.Item.V_ref;					break;
+				case 0x5008:pAscciiWd.uData=CALData.Item.Res_ref;				break;
+				case 0x5009:pAscciiWd.uData=CALData.Item.MCU_Vref;				break;
+				default:break;
+			}
+			dtComm.txbuf[dtComm.u8XLen] = pAscciiWd.uData>>8;
+			dtComm.u8XLen++;
+			dtComm.txbuf[dtComm.u8XLen] = pAscciiWd.uData&0xff;
+			dtComm.u8XLen++;	
+		}
+		else 
+		{
+			dtComm.u8ErrCode = 2;
+		}	
+	}
+	//---------------------------------------------------//
 	else if(dtComm.u16DAddr>=0x6000&&dtComm.u16DAddr<=0x6010)
 	{
 		uint16_t index;
@@ -902,11 +961,11 @@ void DoReadnRegister2(void)
 		if(dtComm.u8ErrCode>0){//error...
 			dtComm.txbuf[1]=0x83;
 			dtComm.txbuf[2]=dtComm.u8ErrCode;
-			uchsum =CalcCRCChksum(dtComm.txbuf,3);
+			uchsum =CalcCRC Chksum(dtComm.txbuf,3);
 			dtComm.txbuf[3]=uchsum&0xff;
 			dtComm.txbuf[4]=uchsum>>8;
 			DoSendData(5);
-		}
+		} 
 		else{
 			uchsum = CalcCRCChksum(dtComm.txbuf,dtComm.u8XLen);
 			
@@ -1013,20 +1072,20 @@ void DoWrite1Register2(void)
 	{
 		switch(dtComm.u16DAddr)
 		{
-			case 0x5000:CALData.cold_temp_offset = 	dtComm.u16DValue;		break;
-			case 0x5001:CALData.LHA7918_ZERO_OFFSET1 = dtComm.u16DValue;	break;
-			case 0x5002:CALData.LHA7918_ZERO_OFFSET2 = dtComm.u16DValue;	break;
-			case 0x5003:CALData.LHA7918_ZERO_OFFSET3 = dtComm.u16DValue;	break;
-			case 0x5004:CALData.LHA7918_CAL1 = dtComm.u16DValue;			break;
-			case 0x5005:CALData.LHA7918_CAL2 = dtComm.u16DValue;			break;
-			case 0x5006:CALData.LHA7918_CAL3 = dtComm.u16DValue;			break;
-			case 0x5007:CALData.V_ref = dtComm.u16DValue;					break;
-			case 0x5008:CALData.Res_ref = dtComm.u16DValue;					break;
-			case 0x5009:CALData.MCU_Vref = dtComm.u16DValue;				break;
+			case 0x5000:CALData.Item.cold_temp_offset = 	dtComm.u16DValue;	break;
+			case 0x5001:CALData.Item.LHA7918_ZERO_OFFSET1 = dtComm.u16DValue;	break;
+			case 0x5002:CALData.Item.LHA7918_ZERO_OFFSET2 = dtComm.u16DValue;	break;
+			case 0x5003:CALData.Item.LHA7918_ZERO_OFFSET3 = dtComm.u16DValue;	break;
+			case 0x5004:CALData.Item.LHA7918_CAL1 = dtComm.u16DValue;			break;
+			case 0x5005:CALData.Item.LHA7918_CAL2 = dtComm.u16DValue;			break;
+			case 0x5006:CALData.Item.LHA7918_CAL3 = dtComm.u16DValue;			break;
+			case 0x5007:CALData.Item.V_ref = dtComm.u16DValue;					break;
+			case 0x5008:CALData.Item.Res_ref = dtComm.u16DValue;				break;
+			case 0x5009:CALData.Item.MCU_Vref = dtComm.u16DValue;				break;
 			default:break;
 		}
 		//标定数据写入Flash
-		
+		SaveCodeAtRom0(CALData.u32Buff,CALDataMaxBuff,CALDataAdd);
 	}
 	//---------------------------------------------------//
 	

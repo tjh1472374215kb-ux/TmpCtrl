@@ -324,11 +324,14 @@ void MappPowerOn(void)
 		{
 			uint16_t tmpdata;
 			
-			ReadCodeAtRom0(gParcode1.u32Buff,FMC_Address0);
+			ReadCodeAtRom0(gParcode1.u32Buff,ParmMaxBuff,FMC_Address0);
 			
-			ReadCodeAtRom0(gParcode2.u32Buff,FMC_Address10);
-			ReadCodeAtRom0(gParcode3.u32Buff,FMC_Address20);
-			ReadCodeAtRom0(gParcode4.u32Buff,FMC_Address30);	
+			ReadCodeAtRom0(gParcode2.u32Buff,ParmMaxBuff,FMC_Address10);
+			ReadCodeAtRom0(gParcode3.u32Buff,ParmMaxBuff,FMC_Address20);
+			ReadCodeAtRom0(gParcode4.u32Buff,ParmMaxBuff,FMC_Address30);	
+			//----------------------tjh----------------------//
+			ReadCodeAtRom0(CALData.u32Buff,CALDataMaxBuff,CALDataAdd);
+			//-----------------------------------------------//
 			tmpdata=GetParaChkSum(gParcode.u16Buff);
 
 			if(tmpdata==gParcode.Item.uCheckSum0)
@@ -346,7 +349,7 @@ void MappPowerOn(void)
 			uint16_t ui;		
 			ParCode tmpcode[4];
 
-			ReadCodeAtRom1(tmpcode[0].u32Buff,FMC_Address1);
+			ReadCodeAtRom1(tmpcode[0].u32Buff,ParmMaxBuff,FMC_Address1);
 			for(ui=0;ui<ParmMaxBuff;ui++)
 			{
 				if(gParcode1.u32Buff[ui]!=tmpcode[0].u32Buff[ui])
@@ -354,10 +357,10 @@ void MappPowerOn(void)
 			}
 			if(ui<ParmMaxBuff)
 			{
-				SaveCodeAtRom1(gParcode1.u32Buff,FMC_Address1);
+				SaveCodeAtRom1(gParcode1.u32Buff,ParmMaxBuff,FMC_Address1);
 			}
 			
-			ReadCodeAtRom1(tmpcode[1].u32Buff,FMC_Address11);
+			ReadCodeAtRom1(tmpcode[1].u32Buff,ParmMaxBuff,FMC_Address11);
 			for(ui=0;ui<ParmMaxBuff;ui++)
 			{
 				if(gParcode2.u32Buff[ui]!=tmpcode[1].u32Buff[ui])
@@ -365,9 +368,9 @@ void MappPowerOn(void)
 			}
 			if(ui<ParmMaxBuff)
 			{
-				SaveCodeAtRom1(gParcode2.u32Buff,FMC_Address11);
+				SaveCodeAtRom1(gParcode2.u32Buff,ParmMaxBuff,FMC_Address11);
 			}	
-			ReadCodeAtRom1(tmpcode[2].u32Buff,FMC_Address21);
+			ReadCodeAtRom1(tmpcode[2].u32Buff,ParmMaxBuff,FMC_Address21);
 			for(ui=0;ui<ParmMaxBuff;ui++)
 			{
 				if(gParcode3.u32Buff[ui]!=tmpcode[2].u32Buff[ui])
@@ -375,10 +378,10 @@ void MappPowerOn(void)
 			}
 			if(ui<ParmMaxBuff)
 			{
-				SaveCodeAtRom1(gParcode3.u32Buff,FMC_Address21);
+				SaveCodeAtRom1(gParcode3.u32Buff,ParmMaxBuff,FMC_Address21);
 			}
 
-			ReadCodeAtRom1(tmpcode[3].u32Buff,FMC_Address31);
+			ReadCodeAtRom1(tmpcode[3].u32Buff,ParmMaxBuff,FMC_Address31);
 			for(ui=0;ui<ParmMaxBuff;ui++)
 			{
 				if(gParcode4.u32Buff[ui]!=tmpcode[3].u32Buff[ui])
@@ -386,8 +389,8 @@ void MappPowerOn(void)
 			}
 			if(ui<ParmMaxBuff)
 			{
-				SaveCodeAtRom1(gParcode4.u32Buff,FMC_Address31);
-			}
+				SaveCodeAtRom1(gParcode4.u32Buff,ParmMaxBuff,FMC_Address31);
+			}			
 			dtMain.U8InitStp=4;
 		}
 			break;
@@ -399,10 +402,10 @@ void MappPowerOn(void)
 
 			if(tmpdata==gParcode.Item.uCheckSum0)
 			{	
-				SaveCodeAtRom0(gParcode1.u32Buff,FMC_Address0);
-				SaveCodeAtRom0(gParcode2.u32Buff,FMC_Address10);
-				SaveCodeAtRom0(gParcode3.u32Buff,FMC_Address20);
-				SaveCodeAtRom0(gParcode4.u32Buff,FMC_Address30);
+				SaveCodeAtRom0(gParcode1.u32Buff,ParmMaxBuff,FMC_Address0);
+				SaveCodeAtRom0(gParcode2.u32Buff,ParmMaxBuff,FMC_Address10);
+				SaveCodeAtRom0(gParcode3.u32Buff,ParmMaxBuff,FMC_Address20);
+				SaveCodeAtRom0(gParcode4.u32Buff,ParmMaxBuff,FMC_Address30);
 				
 				dtMain.U8InitStp=4;
 			}
