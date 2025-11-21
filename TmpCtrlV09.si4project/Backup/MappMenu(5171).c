@@ -1,0 +1,1136 @@
+/******************************************************************************
+* @file  MappMenu.c
+* @author Of JSCC
+* @version  V1.0.0
+* @date  05/06/2025
+* @brief  This file provides all the Menu firmware functions.
+******************************************************************************
+* <h2><center>&copy; COPYRIGHT 2025 xiaots</center></h2>
+*/ 
+
+#include "MappMain.h"
+#include "MappMenu.h"
+#include "MappShow.h"
+#include "MappCode.h"
+#include "MappComm.h"
+
+#include "MCtrlMain.h"
+
+MainMenu stMenu;
+
+#include "MappMSet.c"
+#include "MappMSub.c"
+
+/************************************************************
+*function		: MappMainMenu
+*description	: deal with the key event and parameter setting.
+*On Entry	: key value
+*On Exit		: none
+************************************************************/
+void MappMainMenu(void)
+{
+	 //no key in.
+	if(!GetMsgIfKeyIn()) 
+		return;
+	
+	//waiting for time.
+	if(stMenu.u8Wait1S) 
+		return;
+	
+	//2025.10.18 tjh
+	switch(stMenu.u8MenuID){
+		
+		#if TempCtrlType<TempCtrlWK02
+		case MENU_MAINSHOW:
+			Menu_MainShow();
+			break;
+		#else
+		case MENU_MAINSHOW:
+			Menu_WKMainShow();
+			break;
+		case MENU_CHANSEL:
+			Menu_ChannelSel();
+			break;
+		#endif
+		
+		case MENU_MAINPSWD:
+			Menu_MainPswd();
+			break;
+		case MENU_MAINFUNC:
+			Menu_MainFunc();
+			break;
+		case MENU_SUBFUNC:
+			Menu_SubFunc();
+			break;
+		default:
+			break;
+	}	
+}
+
+/************************************************************
+*function		: Menu_MainShow
+*description	: the menu for main show events
+*On Entry	: key value
+*On Exit		: none
+************************************************************/
+void Menu_MainShow(void)
+{
+	switch(GetMsgKeyData()){
+		case KEY_MODE:
+			if(GetMsgKeyCnt()>LongKey_50)
+			{
+				stMenu.u8MenuID=MENU_MAINPSWD;
+				stMenu.u16Pswd=100;
+				stMenu.u8Timeout = 20;
+				DispMenuPswd(100);
+				
+			}
+			break;
+		case KEY_UP:
+			if(dtMain.uError>0) break;
+			//run for InnerTemp...
+			if(GetInnerTempFlag()>0)
+				break;
+			
+			if(gParcode.Item.TmpSetLock==2)
+			{
+				long temSet,temMax;
+					
+				stMenu.TempFlag = 1;
+				stMenu.TempTmr = 60;
+
+				temSet = gParcode.Item.TempSetVal;
+				
+				if(GetMsgKeyCnt()>LongKey_50)
+				{
+					temSet+=500;
+				}
+				else if(GetMsgKeyCnt()>LongKey_05)
+				{
+					temSet+=50;
+				}
+				else
+				{
+					if(temSet<10000)
+						temSet+=5;
+					else
+						temSet+=10;
+				}
+
+				if(gParcode.Item.TemperatxUnit==2)
+				{
+					temMax = gParcode.Item.TmpUpLimit*18+320;
+
+					if(temSet>temMax)
+						temSet=temMax;
+
+					gParcode.Item.TempSetVal = temSet;
+
+					temSet = (temSet-320)*5/9;
+				}
+				else
+				{
+					temMax=gParcode.Item.TmpUpLimit*10;
+
+					if(temSet>temMax)
+						temSet=temMax;
+
+					gParcode.Item.TempSetVal = temSet;
+				}
+
+				stMenu.u8DatSave = 1;
+				SetOutpTmpToRef(temSet);
+				DispShowFrc2(gParcode.Item.TempSetVal,1);
+			}
+			else if(stMenu.LockFlag > 0)
+			{
+				stMenu.LockTmr=60;
+				
+				if(GetMsgKeyCnt()>LongKey_50)
+				{
+					stMenu.LockNum +=100;
+				}
+				else if(GetMsgKeyCnt()>LongKey_05)
+				{
+					stMenu.LockNum +=10;
+				}
+				else
+				{
+					stMenu.LockNum ++;
+				}
+
+				if(stMenu.LockNum>9999)
+					stMenu.LockNum=9999;
+				
+				if(stMenu.LockHTmr<20)
+					DispMenuNum1(stMenu.LockNum);
+			}
+			else
+			{
+				if(stMenu.LockNum==0)
+				{
+					long temSet,temMax;
+					
+					stMenu.TempFlag = 1;
+					stMenu.TempTmr = 60;
+					stMenu.LockTmr = 60;
+					
+					temSet = gParcode.Item.TempSetVal;
+				
+					if(GetMsgKeyCnt()>LongKey_50)
+					{
+						temSet+=500;
+					}
+					else if(GetMsgKeyCnt()>LongKey_05)
+					{
+						temSet+=50;
+					}
+					else
+					{
+						if(temSet<10000)
+							temSet+=5;
+						else
+							temSet+=10;
+					}
+
+					if(gParcode.Item.TemperatxUnit==2)
+					{
+						temMax = gParcode.Item.TmpUpLimit*18+320;
+
+						if(temSet>temMax)
+							temSet=temMax;
+
+						gParcode.Item.TempSetVal = temSet;
+
+						temSet = (temSet-320)*5/9;
+					}
+					else
+					{
+						temMax=gParcode.Item.TmpUpLimit*10;
+
+						if(temSet>temMax)
+							temSet=temMax;
+
+						gParcode.Item.TempSetVal = temSet;
+					}
+
+					stMenu.u8DatSave = 1;
+					
+					SetOutpTmpToRef(temSet);
+					if(stMenu.TempHTmr<20)
+						DispShowFrc2(gParcode.Item.TempSetVal,1);
+				}
+				else
+				{
+					stMenu.LockFlag = 1;
+					stMenu.LockNum =123;
+					stMenu.LockTmr = 60;
+					DispMenuNum1(stMenu.LockNum);
+				}
+			}
+			break;
+		case KEY_DOWN:
+			if(dtMain.uError>0) break;
+			//run for InnerTemp...
+			if(GetInnerTempFlag()>0)
+				break;
+			
+			if(gParcode.Item.TmpSetLock==2)
+			{
+				long temSet,temMin;
+					
+				stMenu.TempFlag = 1;
+				stMenu.TempTmr = 60;
+
+				if(GetMsgKeyCnt()>LongKey_50)
+				{
+					if(gParcode.Item.TempSetVal>-1500)
+						gParcode.Item.TempSetVal-=500;
+				}
+				else if(GetMsgKeyCnt()>LongKey_05){
+					if(gParcode.Item.TempSetVal>-1950)
+						gParcode.Item.TempSetVal-=50;
+				}
+				else
+				{
+					if(gParcode.Item.TempSetVal>-1000)
+						gParcode.Item.TempSetVal-=5;
+					else
+						gParcode.Item.TempSetVal-=10;
+				}
+
+				temSet = gParcode.Item.TempSetVal;
+				
+				if(gParcode.Item.TemperatxUnit==2)
+				{
+					temMin = gParcode.Item.TmpDnLimit*18+320;
+
+					if(temSet<temMin)
+						temSet=temMin;
+
+					gParcode.Item.TempSetVal = temSet;
+
+					temSet = (temSet-320)*5/9;
+				}
+				else
+				{
+					temMin=gParcode.Item.TmpDnLimit*10;
+
+					if(temSet<temMin)
+						temSet=temMin;
+
+					gParcode.Item.TempSetVal = temSet;
+				}
+
+				stMenu.u8DatSave = 1;
+				SetOutpTmpToRef(temSet);
+				DispShowFrc2(gParcode.Item.TempSetVal,1);
+			}
+			else if(stMenu.LockFlag > 0)
+			{
+				stMenu.LockTmr=60;
+				
+				if(GetMsgKeyCnt()>LongKey_50)
+				{
+					if(stMenu.LockNum>100)
+						stMenu.LockNum -=100;
+					else
+						stMenu.LockNum = 0;
+				}
+				else if(GetMsgKeyCnt()>LongKey_05)
+				{
+					if(stMenu.LockNum>10)
+						stMenu.LockNum -=10;
+					else
+						stMenu.LockNum = 0;
+				}
+				else
+				{
+					if(stMenu.LockNum>0)
+						stMenu.LockNum --;
+				}
+				
+				if(stMenu.LockHTmr<20)
+					DispMenuNum1(stMenu.LockNum);
+			}
+			else
+			{
+				if(stMenu.LockNum==0)
+				{
+					long temSet,temMin;
+					
+					stMenu.TempFlag = 1;
+					stMenu.TempTmr = 60;
+					stMenu.LockTmr = 0;
+					
+					if(GetMsgKeyCnt()>LongKey_50)
+					{
+						if(gParcode.Item.TempSetVal>-1500)
+							gParcode.Item.TempSetVal-=500;
+					}
+					else if(GetMsgKeyCnt()>LongKey_05)
+					{
+						if(gParcode.Item.TempSetVal>-1950)
+							gParcode.Item.TempSetVal-=50;
+					}
+					else
+					{
+						if(gParcode.Item.TempSetVal>-1000)
+							gParcode.Item.TempSetVal-=5;
+						else
+							gParcode.Item.TempSetVal-=10;
+					}
+				
+					temSet = gParcode.Item.TempSetVal;
+				
+					if(gParcode.Item.TemperatxUnit==2)
+					{
+						temMin = gParcode.Item.TmpDnLimit*18+320;
+
+						if(temSet<temMin)
+							temSet=temMin;
+
+						gParcode.Item.TempSetVal = temSet;
+
+						temSet = (temSet-320)*5/9;
+					}
+					else
+					{
+						temMin=gParcode.Item.TmpDnLimit*10;
+
+						if(temSet<temMin)
+							temSet=temMin;
+
+						gParcode.Item.TempSetVal = temSet;
+					}
+
+					stMenu.u8DatSave = 1;
+					SetOutpTmpToRef(temSet);
+					if(stMenu.TempHTmr<20)
+						DispShowFrc2(gParcode.Item.TempSetVal,1);
+				}
+				else
+				{
+					stMenu.LockFlag = 1;
+					stMenu.LockNum =123;
+					stMenu.LockTmr = 60;
+					DispMenuNum1(stMenu.LockNum);
+				}
+			}
+			break;
+		case KEY_ENTER:
+			//added at 2025.09.18 xts
+			if(GetMsgKeyCnt()!=4) break;
+			
+			if(stMenu.LockFlag>0&&stMenu.LockNum==0)
+			{
+				stMenu.LockFlag = 0;
+
+				stMenu.TempFlag = 1;
+				stMenu.TempTmr = 60;
+				
+				DispMenuNum1(stMenu.LockNum);
+				
+				//SetOutpTmpToRef(gParcode.Item.TempSetVal);
+				DispShowFrc2(gParcode.Item.TempSetVal,1);
+			}
+			else
+			{	//Manual Control
+				if(gParcode.Item.XRunSwitch==1&&gParcode.Item.CtrlMethod==2)
+				{
+					if(GetOutputFlag()>0)
+						SetOutputSwitch(0);
+					else
+						SetOutputSwitch(1);
+				}
+			}
+			break;
+		default:
+			break;
+	}
+}
+void Menu_WKMainShow(void)
+{
+	switch(GetMsgKeyData())
+	{
+		case KEY_MODE:
+			if(GetMsgKeyCnt()>LongKey_05)
+			{
+			
+			}
+			
+			if(GetMsgKeyCnt()>LongKey_50)
+			{
+				stMenu.u8MenuID=MENU_CHANSEL;
+				stMenu.MenuSelFlag=1;
+				
+			}			
+			break;
+
+		case KEY_UP:
+			break;
+
+		case KEY_DOWN:
+			break;
+
+		case KEY_ENTER:
+			break;
+
+		default:
+			break;
+		
+	}
+}
+
+void Menu_ChannelSel(void)
+{
+	switch(GetMsgKeyData())
+	{
+		case KEY_MODE:
+			
+			if(GetMsgKeyCnt()==4){
+				stMenu.MenuSelFlag=0;				
+				stMenu.u8MenuID=MENU_MAINSHOW;
+			}
+		break;
+
+		case KEY_UP:
+			stMenu.MenuNum++;
+			if(stMenu.MenuNum==4)	stMenu.MenuNum=0;					
+			break;
+
+		case KEY_DOWN:
+			if(stMenu.MenuNum>0 && stMenu.MenuNum<=3)
+			{
+				stMenu.MenuNum--;
+			}
+			else stMenu.MenuNum=3;
+			break;
+
+		case KEY_ENTER:
+			stMenu.u8MenuID=MENU_MAINPSWD;
+			stMenu.MenuSelFlag=0;
+			stMenu.u16Pswd=100;
+			stMenu.u8Timeout = 20;
+			DispWKxxMenuPswd(100,stMenu.MenuNum);		
+			break;
+
+		default:
+			break;
+	}
+}
+
+
+/************************************************************
+*function		: Menu_MainShow
+*description	: the menu for main show events
+*On Entry	: key value
+*On Exit		: none
+************************************************************/
+void Menu_MainPswd(void)
+{
+	stMenu.u8Timeout = 10;
+	
+	switch(GetMsgKeyData())
+	{
+		case KEY_MODE:
+			if(GetMsgKeyCnt()==4){
+				stMenu.u8Timeout = 0;
+				stMenu.MenuSelFlag=0;	
+				stMenu.u8MenuID=MENU_MAINSHOW;
+			}
+			break;
+		case KEY_ENTER:
+			//check if real password?
+			if(stMenu.u16Pswd==123)
+			{
+				stMenu.u8MenuID=MENU_MAINFUNC;
+				stMenu.u8FuncID = 1;
+			#if TempCtrlType < TempCtrlWK02
+				DispMenuFunc(stMenu.u8FuncID);
+			#else
+				DispWKxxMenuFunc(stMenu.u8FuncID,stMenu.MenuNum);
+			#endif					
+			}
+			else if(stMenu.u16Pswd==789)
+			{
+				stMenu.u8MenuID=MENU_MAINFUNC;
+				stMenu.u8FuncID = emqPID01Kp;
+			#if TempCtrlType < TempCtrlWK02
+				DispMenuFunc(stMenu.u8FuncID);
+			#else
+				DispWKxxMenuFunc(stMenu.u8FuncID,stMenu.MenuNum);
+			#endif				
+				
+			}
+			break;
+		case KEY_UP:
+			if(GetMsgKeyCnt()>LongKey_05){
+				if(stMenu.u16Pswd<989)
+					stMenu.u16Pswd+=10;
+				else
+					stMenu.u16Pswd=999;
+			}
+			else{
+				if(stMenu.u16Pswd<999)
+					stMenu.u16Pswd++;
+				else
+					stMenu.u16Pswd=999;
+			}
+			#if TempCtrlType < TempCtrlWK02
+				DispMenuPswd(stMenu.u16Pswd);
+			#else
+				DispWKxxMenuPswd(stMenu.u16Pswd,stMenu.MenuNum);
+			#endif
+			break;
+		case KEY_DOWN:
+			if(GetMsgKeyCnt()>LongKey_05){
+				if(stMenu.u16Pswd>10)
+					stMenu.u16Pswd-=10;
+				else
+					stMenu.u16Pswd=0;
+			}
+			else{
+				if(stMenu.u16Pswd>0)
+					stMenu.u16Pswd--;
+			}
+		
+			#if TempCtrlType < TempCtrlWK02
+				DispMenuPswd(stMenu.u16Pswd);
+			#else
+				DispWKxxMenuPswd(stMenu.u16Pswd,stMenu.MenuNum);
+			#endif
+			break;
+		default:
+			break;
+	}
+}
+/************************************************************
+*function 	: Menu_MainFunc
+*description	: the menu for function item show event
+*On Entry : key value
+*On Exit		: none
+************************************************************/
+void Menu_MainFunc(void)
+{
+	stMenu.u8Timeout = 10;
+	
+	switch(GetMsgKeyData()){
+		case KEY_MODE:
+			if(GetMsgKeyCnt()!=4) break;
+			stMenu.u8Timeout = 0;
+			stMenu.u8MenuID=MENU_CHANSEL;
+
+			break;
+		case KEY_ENTER:
+			if(GetMsgKeyCnt()!=4) break;
+			
+			stMenu.u8MenuID=MENU_SUBFUNC;
+		
+			stMenu.u16Para = gParcode.u16Buff[stMenu.u8FuncID];
+
+			stMenu.u8DatDot = GetDotBitno(stMenu.u8FuncID);
+			stMenu.u16DatMax = GetMaxPara(stMenu.u8FuncID);
+			stMenu.u16DatMin = GetMinPara(stMenu.u8FuncID);
+
+			if(stMenu.u8FuncID==emInnerTemp)
+			{
+				stMenu.u16DatMin=gParcode.u16Buff[emTmpDnLimit];
+				stMenu.u16DatMax=gParcode.u16Buff[emTmpUpLimit];
+			}
+			else if(stMenu.u8FuncID==emTmpUpLimit)
+			{
+				if(stMenu.u16DatMin<gParcode.u16Buff[emTmpDnLimit])
+					stMenu.u16DatMin=gParcode.u16Buff[emTmpDnLimit];
+			}
+			else if(stMenu.u8FuncID==emTmpDnLimit)
+			{
+				if(stMenu.u16DatMax>gParcode.u16Buff[emTmpUpLimit])
+					stMenu.u16DatMax=gParcode.u16Buff[emTmpUpLimit];
+			}
+			else if(stMenu.u8FuncID==emUpLmtWarn)
+			{
+				if(stMenu.u16DatMin<gParcode.u16Buff[emDnLmtWarn])
+					stMenu.u16DatMin=gParcode.u16Buff[emDnLmtWarn];
+			}
+			else if(stMenu.u8FuncID==emDnLmtWarn)
+			{
+				if(stMenu.u16DatMax>gParcode.u16Buff[emUpLmtWarn])
+					stMenu.u16DatMax=gParcode.u16Buff[emUpLmtWarn];
+			}
+			else if(stMenu.u8FuncID==emUpErrWarn)
+			{
+				if(stMenu.u16DatMin<gParcode.u16Buff[emDnErrWarn])
+					stMenu.u16DatMin=gParcode.u16Buff[emDnErrWarn];
+			}
+			else if(stMenu.u8FuncID==emDnErrWarn)
+			{
+				if(stMenu.u16DatMax>gParcode.u16Buff[emUpErrWarn])
+					stMenu.u16DatMax=gParcode.u16Buff[emUpErrWarn];
+			}
+			else if(stMenu.u8FuncID==emHeatAnlgMax)
+			{
+				if(stMenu.u16DatMin<gParcode.u16Buff[emHeatAnlgMin])
+					stMenu.u16DatMin=gParcode.u16Buff[emHeatAnlgMin];
+			}
+			else if(stMenu.u8FuncID==emHeatAnlgMin)
+			{
+				if(stMenu.u16DatMax>gParcode.u16Buff[emHeatAnlgMax])
+					stMenu.u16DatMax=gParcode.u16Buff[emHeatAnlgMax];
+			}
+			else if(stMenu.u8FuncID==emCoolAnlgMax)
+			{
+				if(stMenu.u16DatMin<gParcode.u16Buff[emCoolAnlgMin])
+					stMenu.u16DatMin=gParcode.u16Buff[emCoolAnlgMin];
+			}
+			else if(stMenu.u8FuncID==emCoolAnlgMin)
+			{
+				if(stMenu.u16DatMax>gParcode.u16Buff[emCoolAnlgMax])
+					stMenu.u16DatMax=gParcode.u16Buff[emCoolAnlgMax];
+			}
+			
+			#if TempCtrlType<TempCtrlWK02
+				if(stMenu.u8FuncID==emWarnSwitch)
+					DispMenuNum2(WarnOutSwTab[stMenu.u16Para]);
+				else
+					DispShowFrc2(stMenu.u16Para,stMenu.u8DatDot);
+
+			#else
+				if(stMenu.u8FuncID==emWarnSwitch)
+					DispWKxxMenuNum2(WarnOutSwTab[stMenu.u16Para],stMenu.MenuNum);
+				else
+					DispWKxxFrc2(stMenu.u16Para,stMenu.u8DatDot,stMenu.MenuNum);
+			#endif
+			
+			break;		
+		case KEY_UP:
+			if(stMenu.u16Pswd==123)
+			{
+				if(stMenu.u8FuncID<emuMnVertion)
+					stMenu.u8FuncID++;
+			}
+			else if(stMenu.u16Pswd==789)
+			{
+				if(stMenu.u8FuncID<emqPID12Kd)
+					stMenu.u8FuncID++;
+			}
+			#if TempCtrlType<TempCtrlWK02 
+				DispMenuFunc(stMenu.u8FuncID);
+			#else
+				DispWKxxMenuFunc(stMenu.u8FuncID,stMenu.MenuNum);
+			#endif
+			
+			break;
+		case KEY_DOWN:
+			if(stMenu.u16Pswd==123)
+			{
+			
+				#if TempCtrlType<TempCtrlWK02 
+				if(stMenu.u8FuncID>1)
+					stMenu.u8FuncID--;
+				#else 
+					if(stMenu.u8FuncID>0)
+					stMenu.u8FuncID--;
+				#endif
+				
+			}
+			else if(stMenu.u16Pswd==789)
+			{
+				if(stMenu.u8FuncID>emqPID01Kp)
+					stMenu.u8FuncID--;
+			}
+			#if TempCtrlType<TempCtrlWK02 
+				DispMenuFunc(stMenu.u8FuncID);
+			#else
+				DispWKxxMenuFunc(stMenu.u8FuncID,stMenu.MenuNum);
+			#endif	
+			
+			break;
+		default:
+			break;
+	}
+}
+/************************************************************
+*function		: Menu_SubFunc
+*description	: the menu for parameter setting event
+*On Entry	: key value
+*On Exit		: none
+************************************************************/
+void Menu_SubFunc(void)
+{
+	stMenu.u8Timeout = 10;
+	
+	switch(GetMsgKeyData()){
+		case KEY_MODE:
+			if(GetMsgKeyCnt()!=4) break;
+			stMenu.u8MenuID=MENU_MAINFUNC;
+		
+			#if TempCtrlType<TempCtrlWK02 
+				DispMenuFunc(stMenu.u8FuncID);
+			#else
+				DispWKxxMenuFunc(stMenu.u8FuncID,stMenu.MenuNum);
+			#endif		
+			
+			break;
+		case KEY_ENTER:
+			if(GetMsgKeyCnt()!=4) break;		
+			stMenu.u8Wait1S = 10;
+		  stMenu.uSetError = 0;
+		
+			SetParameterCode(stMenu.u8FuncID);
+		
+			#if TempCtrlType<TempCtrlWK02 
+				if(stMenu.uSetError)
+					DispMenuEnd(0);
+				else
+					DispMenuEnd(1)
+			#else
+				if(stMenu.uSetError)
+					DispWKxxMenuEnd(0,stMenu.MenuNum);
+				else
+					DispWKxxMenuEnd(1,stMenu.MenuNum);
+			#endif	
+		
+			if(stMenu.u16Pswd==123)
+			{
+				if(stMenu.u8FuncID<emuMnVertion)
+					stMenu.u8FuncID++;
+			}
+			else if(stMenu.u16Pswd==789)
+			{
+				if(stMenu.u8FuncID<emqPID12Kd)
+					stMenu.u8FuncID++;
+			}
+			
+			SaveParaToRom();			
+
+			break;
+		case KEY_UP:
+			if(GetIfRWFlag(stMenu.u8FuncID)) 
+				break;
+
+			if(GetMsgKeyCnt()>LongKey_50)
+			{
+				stMenu.u16Para+=100;
+			}
+			else if(GetMsgKeyCnt()>LongKey_05)
+			{
+				stMenu.u16Para+=10;
+			}
+			else
+			{
+				stMenu.u16Para++;
+			}
+
+			#if TempCtrlType<TempCtrlWK02 
+			if(stMenu.u8FuncID==emWarnSwitch)
+				DispMenuNum2(WarnOutSwTab[stMenu.u16Para]);
+			else
+				DispShowFrc2(stMenu.u16Para,stMenu.u8DatDot);
+			#else
+			if(stMenu.u8FuncID==emWarnSwitch)
+				DispWKxxMenuNum2(WarnOutSwTab[stMenu.u16Para],stMenu.MenuNum);
+			else
+				DispWKxxFrc2(stMenu.u16Para,stMenu.u8DatDot,stMenu.MenuNum);
+			#endif	
+			
+			break;
+		case KEY_DOWN:
+			if(GetIfRWFlag(stMenu.u8FuncID)) 
+				break;
+
+			if(GetMsgKeyCnt()>LongKey_50)
+			{
+				if(stMenu.u16Para>(stMenu.u16DatMin+100))
+					stMenu.u16Para-=100;
+				else
+					stMenu.u16Para = stMenu.u16DatMin;
+			}
+			else if(GetMsgKeyCnt()>LongKey_05){
+				if(stMenu.u16Para>(stMenu.u16DatMin+10))
+					stMenu.u16Para-=10;
+				else
+					stMenu.u16Para = stMenu.u16DatMin;
+			}
+			else
+			{
+				if(stMenu.u16Para>stMenu.u16DatMin)
+					stMenu.u16Para--;
+			}
+			
+			#if TempCtrlType<TempCtrlWK02 
+				if(stMenu.u8FuncID==emWarnSwitch)
+					DispMenuNum2(WarnOutSwTab[stMenu.u16Para]);
+				else
+					DispShowFrc2(stMenu.u16Para,stMenu.u8DatDot);
+			#else
+				if(stMenu.u8FuncID==emWarnSwitch)
+					DispWKxxMenuNum2(WarnOutSwTab[stMenu.u16Para],stMenu.MenuNum);
+				else
+					DispWKxxFrc2(stMenu.u16Para,stMenu.u8DatDot,stMenu.MenuNum);
+			#endif	
+			
+			break;
+		default:
+ 			break;
+	}
+}
+/************************************************************
+*function		: MenuTime100MS
+*description	: supply 100ms for menu events.
+*On Entry	: none
+*On Exit		: none
+************************************************************/
+void MappMenu100MS(void)
+{
+	if(stMenu.u8Wait1S>0)
+	{
+		stMenu.u8Wait1S--;
+		
+		if(stMenu.u8Wait1S==0)
+		{
+			stMenu.u8MenuID=MENU_MAINFUNC;
+			
+			
+			#if TempCtrlType<TempCtrlWK02 
+				DispMenuFunc(stMenu.u8FuncID);
+			#else		
+				DispWKxxMenuFunc(stMenu.u8FuncID,stMenu.MenuNum);
+			#endif
+		}
+	}
+
+	if((stMenu.u8MenuID==1 || stMenu.u8MenuID==5)
+		&&dtMain.uError==0)	
+
+	{
+		
+		if(stMenu.MenuSelFlag>0)
+		{
+			for(uint8_t i=0;i<4;i++){
+				if(stMenu.MenuNum-i != 0){
+					DispWKxxMenuOff1(i);
+					DispWKxxMenuOff2(i);				
+				}
+			}
+
+			
+			
+			if(stMenu.MenuSelHTmr<20)
+			{
+				stMenu.MenuSelHTmr++;
+				if(stMenu.MenuSelHTmr==20)
+					stMenu.MenuSelLTmr=0;
+				DispWKxxFrc1(tCtrlOutParm.GetTempT1Val,1,stMenu.MenuNum);
+				DispWKxxFrc2(gParcode.Item.TempSetVal,1,stMenu.MenuNum);
+				
+			}	
+			else if(stMenu.MenuSelLTmr<5)
+			{
+				stMenu.MenuSelLTmr++;
+				if(stMenu.MenuSelLTmr==5)
+					stMenu.MenuSelHTmr=0;
+				DispWKxxMenuOff1(stMenu.MenuNum);
+				DispWKxxMenuOff2(stMenu.MenuNum);
+			}			
+		}		
+		
+	
+		else if(stMenu.TempFlag>0)
+		{
+			if(stMenu.TempHTmr<20)
+			{
+				stMenu.TempHTmr++;
+				if(stMenu.TempHTmr==20)
+					stMenu.TempLTmr=0;
+
+				//DispShowFrc2(gParcode.Item.TempSetVal,1);
+				DispWKxxFrc2(gParcode.Item.TempSetVal,1,0);
+
+				//added at 2025.09.18 xts
+				if(gParcode.Item.TmpSetLock==1)
+					SetLockFlag(1);
+				else
+					SetLockFlag(0);
+			}
+			else if(stMenu.TempLTmr<5)
+			{
+				stMenu.TempLTmr++;
+				if(stMenu.TempLTmr==5)
+					stMenu.TempHTmr=0;
+				
+				DispWKxxMenuOff2(stMenu.MenuNum);
+
+				//added at 2025.07.30
+				SetLockFlag(0);
+			}
+		}
+		else
+		{
+			if(gParcode.Item.TemperatxUnit==2)
+			{
+				long tmpdata;
+
+				tmpdata = (long)tCtrlOutParm.GetTempT1Val*9/5 + 320;
+				
+				if(gParcode.Item.CtrlMethod==2&&
+					 gParcode.Item.XRunSwitch==1&&
+						GetOutputFlag()==0)
+				{
+					//added at 2025.07.30
+					if(stMenu.StopHTmr<20)
+					{
+						stMenu.StopHTmr++;
+						if(stMenu.StopHTmr==20)
+							stMenu.StopLTmr=0;
+						//DispShowFrc1(tmpdata,1);
+						DispWKxxFrc1(tmpdata,1,0);
+					}
+					else if(stMenu.StopLTmr<5)
+					{
+						stMenu.StopLTmr++;
+						if(stMenu.StopLTmr==5)
+							stMenu.StopHTmr=0;
+						
+						DispMenuOff1();
+					}
+				}
+				else
+				{
+					//DispShowFrc1(tmpdata,1);
+					DispWKxxFrc1(tmpdata,1,0);
+				}
+
+				if(GetInnerTempFlag()>0)
+				{
+					tmpdata = (long)gParcode.Item.InnerTemp*9/5 + 320;
+
+					//added at 2025.07.30
+					if(stMenu.TempHTmr<20)
+					{
+						stMenu.TempHTmr++;
+						if(stMenu.TempHTmr==20)
+							stMenu.TempLTmr=0;
+						//DispShowFrc2(tmpdata,1);
+						
+					}
+					else if(stMenu.TempLTmr<5)
+					{
+						stMenu.TempLTmr++;
+						if(stMenu.TempLTmr==5)
+							stMenu.TempHTmr=0;
+						
+						DispMenuOff2();
+					}
+				}
+				else
+				{
+					//DispShowFrc2(gParcode.Item.TempSetVal,1);
+					DispWKxxFrc2(gParcode.Item.TempSetVal,1,0);
+				}
+			}
+			else
+			{
+				if(gParcode.Item.CtrlMethod==2&&
+					 gParcode.Item.XRunSwitch==1&&
+						GetOutputFlag()==0)
+				{
+					//added at 2025.07.30
+					if(stMenu.StopHTmr<20)
+					{
+						stMenu.StopHTmr++;
+						if(stMenu.StopHTmr==20)
+							stMenu.StopLTmr=0;
+						//DispShowFrc1(tCtrlOutParm.GetTempT1Val,1);
+						DispWKxxFrc1(tCtrlOutParm.GetTempT1Val,1,0);
+					}
+					else if(stMenu.StopLTmr<5)
+					{
+						stMenu.StopLTmr++;
+						if(stMenu.StopLTmr==5)
+							stMenu.StopHTmr=0;
+						
+						DispWKxxMenuOff1(stMenu.MenuNum);
+					}
+				}
+				else
+				{
+					//DispShowFrc1(tCtrlOutParm.GetTempT1Val,1);
+					DispWKxxFrc1(tCtrlOutParm.GetTempT1Val,1,0);
+					DispWKxxFrc1(tCtrlOutParm.GetTempT1Val,1,1);
+					DispWKxxFrc1(tCtrlOutParm.GetTempT1Val,1,2);
+					DispWKxxFrc1(tCtrlOutParm.GetTempT1Val,1,3);
+				}
+				
+				if(GetInnerTempFlag()>0)
+				{
+					//added at 2025.07.30
+					if(stMenu.TempHTmr<20)
+					{
+						stMenu.TempHTmr++;
+						if(stMenu.TempHTmr==20)
+							stMenu.TempLTmr=0;
+						//DispShowFrc2(gParcode.Item.InnerTemp,1);
+						DispWKxxFrc2(gParcode.Item.InnerTemp,1,0);
+					}
+					else if(stMenu.TempLTmr<5)
+					{
+						stMenu.TempLTmr++;
+						if(stMenu.TempLTmr==5)
+							stMenu.TempHTmr=0;
+						
+						DispMenuOff2();
+					}
+				}
+				else
+				{
+					//DispShowFrc2(gParcode.Item.TempSetVal,1);
+					DispWKxxFrc2(gParcode.Item.TempSetVal,1,0);
+					DispWKxxFrc2(gParcode.Item.TempSetVal,1,1);
+					DispWKxxFrc2(gParcode.Item.TempSetVal,1,2);
+					DispWKxxFrc2(gParcode.Item.TempSetVal,1,3);
+				}
+			}
+		}
+	}
+}
+
+/************************************************************
+*function		: MenuTime1000MS
+*description	: supply 1000ms for menu events.
+*On Entry	: none
+*On Exit		: none
+************************************************************/
+void MenuTime1000MS(void)
+{
+	if(stMenu.u8Timeout>0)
+	{
+		stMenu.u8Timeout--;
+		
+		if(stMenu.u8Timeout==0)
+		{
+			
+			stMenu.u8MenuID=1;
+		}
+	}
+
+	if(stMenu.LockTmr>0)
+	{
+		stMenu.LockTmr--;
+
+		if(stMenu.LockTmr==0)
+		{
+			stMenu.LockFlag = 0;
+			//added at 2025.07.30
+			stMenu.LockNum =123;
+			
+			if(gParcode.Item.TemperatxUnit==2)
+			{
+				long tmpdata;
+			
+				tmpdata = (long)tCtrlOutParm.GetTempT1Val*9/5 + 320;
+
+				DispShowFrc1(tmpdata,1);
+			}
+			else
+			{
+				DispShowFrc1(tCtrlOutParm.GetTempT1Val,1);
+			}
+		}
+	}
+
+	if(stMenu.TempTmr>0)
+	{
+		stMenu.TempTmr--;
+
+		if(stMenu.TempTmr==0)
+		{
+			stMenu.TempFlag = 0;
+
+			DispShowFrc2(gParcode.Item.TempSetVal,1);
+
+			//added at 2025.09.18 xts
+			if(gParcode.Item.TmpSetLock==1)
+				SetLockFlag(1);
+			else
+				SetLockFlag(0);
+		}
+	}
+}
+/************************************************************
+*function		: MappMenu_Init
+*description	: initial data about menu parameters.
+*On Entry	: none
+*On Exit		: none
+************************************************************/
+void MappMenu_Init(void)
+{
+	stMenu.u8MenuID = 1;
+	stMenu.u8FuncID = 0;
+	stMenu.u8Timeout = 0;
+	stMenu.u8Wait1S = 0;
+	stMenu.u8DatSave = 0;
+	stMenu.LockFlag = 0;
+	stMenu.LockNum = 123;
+}
+

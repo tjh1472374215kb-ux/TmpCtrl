@@ -10,7 +10,6 @@
 
 #include "MainDefine.h"
 #include "MappShow.h"
-#include "MappMenu.h"
 
 typedef struct{
     uint8_t     u8KeyState;   //2025.10.15 by
@@ -27,8 +26,6 @@ typedef struct{
 
 SCAN_PARA dtScan;
 
-extern MainMenu stMenu;
-	
 uint8_t gLedBuff[9];
 uint8_t gLedBuff2[8];
 uint8_t gLedBuff3[8];
@@ -42,7 +39,6 @@ void drvWKxxLightLed(uint8_t Buffx);
 *On Entry	: none
 *On Exit		: none
 ************************************************************/
-#if TempCtrlType>=TempCtrlWK02
 void DoWKxxLedKeyScan(void)
 {
     static uint8_t count = 0;
@@ -189,9 +185,6 @@ void DoWKxxLedKeyScan(void)
                     dtScan.uDatKey=dtScan.uKeyin;
 					dtScan.uKeyDly = 150;
                     dtScan.uKeyBox = 1;
-
-					stMenu.uKeySV=1;
-
                 }
             }
         }
@@ -208,18 +201,15 @@ void DoWKxxLedKeyScan(void)
         if(dtScan.uKeyTmr==14){
             dtScan.uKeybk = 0;
             dtScan.uKeyCnt=0;
-			dtScan.uKeyCntTemp=0;
-
-			stMenu.uKeySV=0;
-
+		dtScan.uKeyCntTemp=0;
         }
     }
 
     //key delay during the key issue.
     if(dtScan.uKeyDly>0)
         dtScan.uKeyDly--;
+    
 }
-#endif
 
 void DoLedKeyScan(void)
 {
@@ -348,7 +338,6 @@ void SPI_Delay(void)
 	uint8_t count=3;
 	while(count--);
 }
-#if TempCtrlType>=TempCtrlWK02
 void drvWKxxLightLed(uint8_t Buffx)
 {
     uint8_t ui;
@@ -390,7 +379,6 @@ void drvWKxxLightLed(uint8_t Buffx)
     HC_SPICS_L;
     SPI_Delay();
 }
-#endif
 void drvLightLed(uint8_t u8outs)
 {
 	uint8_t ui;//Bit; 
@@ -416,7 +404,6 @@ void drvLightLed(uint8_t u8outs)
 	SPI_Delay();
 	HC_SPICS_L;
 }
-
 /************************************************************
 *function		: MsgIfKeyIn
 *description	: judge if key in?
@@ -426,7 +413,6 @@ void drvLightLed(uint8_t u8outs)
 uint8_t GetMsgIfKeyIn(void)
 {
 	if(dtScan.uKeyBox>0){
-		
 		dtScan.uKeyBox=0;
 		return 1;
 	}

@@ -3,7 +3,7 @@
 ************************************************************/
 void SetControlMode(void)
 {
-	stMenu.MenuClr=1;	
+
 }
 
 void SetSensorType(void)

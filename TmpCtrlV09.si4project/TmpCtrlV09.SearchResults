@@ -1,0 +1,18 @@
+---- TempHTmr Matches (17 in 2 files) ----
+Menu_MainShow in MappMenu.c (AppSource) : 					if(stMenu.TempHTmr<20)
+Menu_MainShow in MappMenu.c (AppSource) : 					if(stMenu.TempHTmr<20)
+Menu_WKMainShow in MappMenu.c (AppSource) : 				if(stMenu.TempHTmr<20)
+Menu_WKMainShow in MappMenu.c (AppSource) : 				if(stMenu.TempHTmr<20)
+MappMenu100MS in MappMenu.c (AppSource) : 			if(stMenu.TempHTmr<20)
+MappMenu100MS in MappMenu.c (AppSource) : 				stMenu.TempHTmr++;
+MappMenu100MS in MappMenu.c (AppSource) : 				if(stMenu.TempHTmr==20)
+MappMenu100MS in MappMenu.c (AppSource) : 					stMenu.TempHTmr=0;
+MappMenu100MS in MappMenu.c (AppSource) : 					if(stMenu.TempHTmr<20)
+MappMenu100MS in MappMenu.c (AppSource) : 						stMenu.TempHTmr++;
+MappMenu100MS in MappMenu.c (AppSource) : 						if(stMenu.TempHTmr==20)
+MappMenu100MS in MappMenu.c (AppSource) : 							stMenu.TempHTmr=0;
+MappMenu100MS in MappMenu.c (AppSource) : 					if(stMenu.TempHTmr<20)
+MappMenu100MS in MappMenu.c (AppSource) : 						stMenu.TempHTmr++;
+MappMenu100MS in MappMenu.c (AppSource) : 						if(stMenu.TempHTmr==20)
+MappMenu100MS in MappMenu.c (AppSource) : 							stMenu.TempHTmr=0;
+{anonMainMenu} in MappMenu.h (AppSource) : 	uint16_t TempHTmr;

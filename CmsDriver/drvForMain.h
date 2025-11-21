@@ -1,6 +1,5 @@
 
 
-
 #include "CMS32M67xx.h"
 
 #define OSC_EXTERNAL_CLOCK	0
@@ -8,6 +7,12 @@
 #define SysClockFreq	64000000UL
 
 #define PeriodPwm SysClockFreq/40000
+
+
+//#define FMC_Address0	0x00500200UL
+//#define FMC_Address1	0x00500400UL
+//#define FMC_Address2	0x0001FC00UL
+
 
 #define FMC_Address0	0x00010000UL
 #define FMC_Address1	0x00010200UL
@@ -30,21 +35,8 @@
 #define gLedBuffx(n)    *(GetLedBuffx()+n)
 #define tShowBitx       (*GetShowBitx())
 
-
-#define TempCtrlWF48		1
-#define TempCtrlWF48C		2
-#define TempCtrlWF72		3
-#define TempCtrlWF96		4
-#define TempCtrlWF49		5
-#define TempCtrlWF72R		6
-#define TempCtrlWF96R		7
-#define TempCtrlWF49R		8
-#define TempCtrlWK02		9
-#define TempCtrlWK04		10
-
-#define TempCtrlType	TempCtrlWK02
-
 #if (TempCtrlType == TempCtrlWK02 || TempCtrlType == TempCtrlWK04)
+
 #define SCAN_SEL1_H	(PORT->PSET3 = 0x01)
 #define SCAN_SEL1_L	(PORT->PCLR3 = 0x01)
 
@@ -89,7 +81,7 @@
 #define HC_SPICK_H	(PORT->PSET2 = 0x10)
 #define HC_SPICK_L	(PORT->PCLR2 = 0x10)
 
-/* LHA片选鹿芙艩*/
+/* LHA片选管脚 */
 #define LHA_CS1_H   (PORT->PSET0 = 0x40)
 #define LHA_CS1_L   (PORT->PCLR0 = 0x40)
 
@@ -104,7 +96,7 @@
 
 #define LHA_MISO_I	(PORT->P1&0x02)
 
-/* 模式转禄禄 */
+/* 模式转换 */
 #define LHA_SET1_H  (PORT->PSET0 = 0x01)
 #define LHA_SET1_L  (PORT->PCLR0 = 0x01)
 
@@ -231,10 +223,10 @@ uint8_t GetMsgIfKeyIn(void);
 uint8_t GetMsgKeyData(void);
 uint16_t GetMsgKeyCnt(void);
 
-#if TempCtrlType >= TempCtrlWK02
+//
 void DoWKxxLedKeyScan(void);
 void DoWKxxBitScan(void);
-#endif 
+
 
 //added at 2025.09.20 by
 void ADC_Start(void);

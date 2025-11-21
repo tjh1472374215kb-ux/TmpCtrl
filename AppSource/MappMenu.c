@@ -39,18 +39,20 @@ void MappMainMenu(void)
 	
 	//2025.10.18 tjh
 	switch(stMenu.u8MenuID){
-#if TempCtrlType<TempCtrlWK02
-		case MENU_MAINSHOW:
-			Menu_MainShow();
-			break;
-#else
-		case MENU_MAINSHOW:
-			Menu_WKMainShow();
-			break;
-		case MENU_CHANSEL:
-			Menu_ChannelSel();
-			break;
-#endif
+		
+		#if TempCtrlType<TempCtrlWK02
+			case MENU_MAINSHOW:
+				Menu_MainShow();
+				break;
+		#else
+			case MENU_MAINSHOW:
+				Menu_WKMainShow();
+				break;
+			case MENU_CHANSEL:
+				Menu_ChannelSel();
+				break;
+		#endif
+		
 		case MENU_MAINPSWD:
 			Menu_MainPswd();
 			break;
@@ -81,6 +83,7 @@ void Menu_MainShow(void)
 				stMenu.u16Pswd=100;
 				stMenu.u8Timeout = 20;
 				DispMenuPswd(100);
+				
 			}
 			break;
 		case KEY_UP:
@@ -88,6 +91,7 @@ void Menu_MainShow(void)
 			//run for InnerTemp...
 			if(GetInnerTempFlag()>0)
 				break;
+			
 			if(gParcode.Item.TmpSetLock==2)
 			{
 				long temSet,temMax;
@@ -416,10 +420,10 @@ void Menu_WKMainShow(void)
 				stMenu.SVSelFlag=1;
 				stMenu.MenuSelFlag=0;
 				stMenu.MenuNum=0;
-//				stMenu.u8Timeout = 20;
-				stMenu.u8MenuID=MENU_CHANSEL;
-			}
+				stMenu.u8MenuID=MENU_CHANSEL;	
+			}			
 			break;
+
 		case KEY_UP:
 		{
 			if(stMenu.SVValFlag)
@@ -463,6 +467,7 @@ void Menu_WKMainShow(void)
 		}
 		case KEY_DOWN:
 		{
+
 			if(stMenu.SVValFlag)
 			{	
 				stMenu.TempFlag = 1;
@@ -524,10 +529,13 @@ void Menu_WKMainShow(void)
 				stMenu.SVValFlag=0;
 				stMenu.TempFlag = 0;
 			}
+
+			
 			break;
 
 		default:
 			break;
+		
 	}
 }
 
@@ -539,120 +547,44 @@ void Menu_ChannelSel(void)
 				if(GetMsgKeyCnt()==4){
 				stMenu.MenuSelFlag=0; 	
 				stMenu.SVSelFlag=0;
-				stMenu.MenuClr=1;	
 				stMenu.u8MenuID=MENU_MAINSHOW;
 				}
+
 			if(GetMsgKeyCnt()>LongKey_50)
 			{
 				stMenu.MenuSelFlag=1;
 				stMenu.SVSelFlag=0;
 				stMenu.MenuNum=0;
-//				stMenu.u8MenuID=MENU_CHANSEL;	
+				stMenu.u8MenuID=MENU_CHANSEL;	
 			}		
 		break;
 
 		case KEY_UP:
 			if(GetMsgKeyCnt()==4)
 			{
-				stMenu.SVtemp=1;
-				//2025.10.25-tjh
-				if(TempCtrlType==TempCtrlWK02)
-				{
-					if(gParcode.Item.ControlMode==2)
-						stMenu.MenuNumMax=1;
-					else 
-						stMenu.MenuNumMax=2;
-				}
-				else{//TempCtrlType==TempCtrlWK04
-					switch(gParcode.Item.ControlMode){
-						case 1:stMenu.MenuNumMax=4;break;
-						case 2:stMenu.MenuNumMax=3;break;
-						case 3:stMenu.MenuNumMax=2;break;
-						case 4:stMenu.MenuNumMax=4;break;
-						case 5:stMenu.MenuNumMax=3;break;
-						case 6:stMenu.MenuNumMax=4;break;
-						default:break;
-					}
-				}				
-#if TempCtrlType==TempCtrlWK02
-					if(stMenu.MenuNum>0 && stMenu.MenuNum<=stMenu.MenuNumMax)
-						stMenu.MenuNum--;
-					else 
-						stMenu.MenuNum=stMenu.MenuNumMax-1;
-					
-					if(stMenu.SVSelFlag)
-					{
-						if(gParcode.Item.ControlMode==3)
-							stMenu.MenuNum--;
-					}
-#else //TempCtrlType==TempCtrlWK04
-					if(stMenu.MenuNum>0 && stMenu.MenuNum<=stMenu.MenuNumMax)	
-						stMenu.MenuNum--;
-					else 
-						stMenu.MenuNum=stMenu.MenuNumMax-1;
-
-					if(stMenu.SVSelFlag)
-					{
-						if(gParcode.Item.ControlMode>=4)
-						{
-							if(stMenu.MenuNum==1)
-								stMenu.MenuNum--;
-							
-							if(gParcode.Item.ControlMode==6)
-							{
-								if(stMenu.MenuNum==3)
-									stMenu.MenuNum--;
-							}
-						}
-					}
-#endif
+				stMenu.MenuNum++;
+				
+				#if TempCtrlType==TempCtrlWK02
+					if(stMenu.MenuNum==2)	stMenu.MenuNum=0;
+				#else
+					if(stMenu.MenuNum==4)	stMenu.MenuNum=0;	
+				#endif
+				
 				break;
 			}
+
 		case KEY_DOWN:
+
 			if(GetMsgKeyCnt()==4)
 			{
-				stMenu.SVtemp=1;
-				//2025.10.25-tjh	
-				if(TempCtrlType==TempCtrlWK02)
-				{
-					if(gParcode.Item.ControlMode==2)
-						stMenu.MenuNumMax=1;
-					else
-						stMenu.MenuNumMax=2;
-				}
-				else{ //TempCtrlType==TempCtrlWK04
-					switch(gParcode.Item.ControlMode){
-						case 1:stMenu.MenuNumMax=4;break;
-						case 2:stMenu.MenuNumMax=3;break;
-						case 3:stMenu.MenuNumMax=2;break;
-						case 4:stMenu.MenuNumMax=4;break;
-						case 5:stMenu.MenuNumMax=3;break;
-						case 6:stMenu.MenuNumMax=4;break;
-						default:break;
-					}
-				}
+			#if TempCtrlType==TempCtrlWK02
 				
-				stMenu.MenuNum++;
-				if(stMenu.SVSelFlag)
-				{
-					if(gParcode.Item.ControlMode>=4)
-					{
-						if(stMenu.MenuNum==1)
-							stMenu.MenuNum++;
-						if(gParcode.Item.ControlMode==6)
-						{
-							if(stMenu.MenuNum==3)	
-								stMenu.MenuNum++;
-						}
-					}
-				}
-				if(stMenu.SVSelFlag)
-				{
-					if(TempCtrlType==TempCtrlWK02&&gParcode.Item.ControlMode==3)
-						stMenu.MenuNum++;
-				}
-				if(stMenu.MenuNum==stMenu.MenuNumMax)
-					stMenu.MenuNum=0;
+				if(stMenu.MenuNum>0 && stMenu.MenuNum<=1)	stMenu.MenuNum--;
+				else stMenu.MenuNum=1;
+			#else
+				if(stMenu.MenuNum>0 && stMenu.MenuNum<=3)	stMenu.MenuNum--;
+				else stMenu.MenuNum=3;
+			#endif
 			}
 			break;
 
@@ -712,23 +644,23 @@ void Menu_MainPswd(void)
 			{
 				stMenu.u8MenuID=MENU_MAINFUNC;
 				
-#if TempCtrlType < TempCtrlWK02
+			#if TempCtrlType < TempCtrlWK02
 				stMenu.u8FuncID = 1;
 				DispMenuFunc(stMenu.u8FuncID);
-#else
+			#else
 				stMenu.u8FuncID = 0;
 				DispWKxxMenuFunc(stMenu.u8FuncID,stMenu.MenuNum);
-#endif					
+			#endif					
 			}
 			else if(stMenu.u16Pswd==789)
 			{
 				stMenu.u8MenuID=MENU_MAINFUNC;
 				stMenu.u8FuncID = emqPID01Kp;
-#if TempCtrlType < TempCtrlWK02
+			#if TempCtrlType < TempCtrlWK02
 				DispMenuFunc(stMenu.u8FuncID);
-#else
+			#else
 				DispWKxxMenuFunc(stMenu.u8FuncID,stMenu.MenuNum);
-#endif				
+			#endif				
 				
 			}
 			break;
@@ -787,18 +719,10 @@ void Menu_MainFunc(void)
 		case KEY_MODE:
 			if(GetMsgKeyCnt()!=4) break;
 			stMenu.u8Timeout = 0;
-		
-			if(TempCtrlType<TempCtrlWK02)
-			{
-				stMenu.u8MenuID=MENU_MAINSHOW;
-			}
-			else
-			{
-				stMenu.MenuSelFlag=1;
-				stMenu.u8MenuID=MENU_CHANSEL;		
-			}
+			stMenu.MenuSelFlag=1;
+			stMenu.u8MenuID=MENU_CHANSEL;
+
 			break;
-			
 		case KEY_ENTER:
 			if(GetMsgKeyCnt()!=4) break;
 			
@@ -888,7 +812,7 @@ void Menu_MainFunc(void)
 	#if(TempCtrlType<TempCtrlWK02)
 				if(stMenu.u8FuncID==emInnerTemp2)
 					stMenu.u8FuncID++;
-	#else	//TempCtrlType==TempCtrlWK04
+	#else
 				if(stMenu.u8FuncID==emXRunSwitch)
 					stMenu.u8FuncID+=2;
 				if(stMenu.u8FuncID==emCascadeSwon)
@@ -918,7 +842,7 @@ void Menu_MainFunc(void)
 				if(stMenu.u8FuncID>0)
 					stMenu.u8FuncID--;
 	#if(TempCtrlType<TempCtrlWK02)
-				if(stMenu.u8FuncID==emControlMode)
+				if(stMenu.u8FuncID==emCtrlMethod)
 					stMenu.u8FuncID++;
 				if(stMenu.u8FuncID==emInnerTemp2)
 					stMenu.u8FuncID--;
@@ -984,7 +908,7 @@ void Menu_SubFunc(void)
 				if(stMenu.uSetError)
 					DispMenuEnd(0);
 				else
-					DispMenuEnd(1);
+					DispMenuEnd(1)
 			#else
 				if(stMenu.uSetError)
 					DispWKxxMenuEnd(0,stMenu.MenuNum);
@@ -1107,6 +1031,7 @@ void MappMenu100MS(void)
 		{
 			stMenu.u8MenuID=MENU_MAINFUNC;
 			
+			
 			#if TempCtrlType<TempCtrlWK02 
 				DispMenuFunc(stMenu.u8FuncID);
 			#else		
@@ -1194,43 +1119,23 @@ void MappMenu100MS(void)
 			}			
 		}		
 
-		else if(stMenu.SVSelFlag>0&&stMenu.uKeySV==0)
-		{	
-			
-			if(stMenu.SVtemp)
-			{
-				stMenu.SVtemp=0;
-#if TempCtrlType<TempCtrlWK02 
-				DispShowFrc2(gParcode.Item.TempSetVal,1);
-#elif TempCtrlType==TempCtrlWK02
-				DispWKxxFrc2(gParcode1.Item.TempSetVal,1,0);
-				if(gParcode.Item.ControlMode==1)
-					DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
-#else //TempCtrlType==TempCtrlWK04
-				DispWKxxFrc2(gParcode1.Item.TempSetVal,1,0);
-				if(gParcode.Item.ControlMode<4)
-					DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
-				if(gParcode.Item.ControlMode!=3)
-					DispWKxxFrc2(gParcode3.Item.TempSetVal,1,2);
-				if(gParcode.Item.ControlMode==1 || gParcode.Item.ControlMode==4)
-					DispWKxxFrc2(gParcode4.Item.TempSetVal,1,3);
-#endif
-			}
-								
-			if(stMenu.SVSelHTmr<5)
-			{
-				stMenu.SVSelHTmr++;
-				if(stMenu.SVSelHTmr==5)
-					stMenu.SVSelLTmr=0;
-				DispWKxxFrc2(gParcode.Item.TempSetVal,1,stMenu.MenuNum);	
-			}	
-			else if(stMenu.SVSelLTmr<5)
-			{
-				stMenu.SVSelLTmr++;
-				if(stMenu.SVSelLTmr==5)
-					stMenu.SVSelHTmr=0;
-				DispWKxxMenuOff2(stMenu.MenuNum);
-			}				
+		else if(stMenu.SVSelFlag>0)
+		{
+				if(stMenu.SVSelHTmr<5)
+				{
+					stMenu.SVSelHTmr++;
+					if(stMenu.SVSelHTmr==5)
+						stMenu.SVSelLTmr=0;
+					DispWKxxFrc2(gParcode.Item.TempSetVal,1,stMenu.MenuNum);
+					
+				}	
+				else if(stMenu.SVSelLTmr<5)
+				{
+					stMenu.SVSelLTmr++;
+					if(stMenu.SVSelLTmr==5)
+						stMenu.SVSelHTmr=0;
+					DispWKxxMenuOff2(stMenu.MenuNum);
+				}				
 		}
 		
 		else
@@ -1295,14 +1200,6 @@ void MappMenu100MS(void)
 			}
 			else
 			{
-				if(stMenu.MenuClr)
-				{
-					stMenu.MenuClr=0;
-					for(uint8_t i=0;i<4;i++){
-						DispWKxxMenuOff1(i);
-						DispWKxxMenuOff2(i);				
-					}
-				}
 				if(gParcode.Item.CtrlMethod==2&&
 					 gParcode.Item.XRunSwitch==1&&
 						GetOutputFlag()==0)
@@ -1329,20 +1226,15 @@ void MappMenu100MS(void)
 				{
 					#if TempCtrlType<TempCtrlWK02 
 						DispShowFrc1(tCtrlOutParm.GetTempT1Val,1);
-					
-					#elif TempCtrlType==TempCtrlWK02
+					#else 
 						DispWKxxFrc1(tCtrlOutParm.GetTempT1Val,1,0);
-						if(gParcode.Item.ControlMode!=2)
+//						if(!(gParcode.Item.ControlMode==2))						
 							DispWKxxFrc1(tCtrlOutParm.GetTempT1Val,1,1);
-						
-					#else //TempCtrlType==TempCtrlWK04
-						DispWKxxFrc1(tCtrlOutParm.GetTempT1Val,1,0);
-						DispWKxxFrc1(tCtrlOutParm.GetTempT1Val,1,1);
-						if(gParcode.Item.ControlMode!=3)
+						#if TempCtrlType==TempCtrlWK04
 							DispWKxxFrc1(tCtrlOutParm.GetTempT1Val,1,2);
-						if(gParcode.Item.ControlMode!=2 && gParcode.Item.ControlMode!=3 && gParcode.Item.ControlMode!=5)
-							DispWKxxFrc1(tCtrlOutParm.GetTempT1Val,1,3);
-
+						
+							DispWKxxFrc1(tCtrlOutParm.GetTempT1Val,1,3);	
+						#endif
 					#endif
 				}
 				
@@ -1369,18 +1261,13 @@ void MappMenu100MS(void)
 				{
 					#if TempCtrlType<TempCtrlWK02 
 						DispShowFrc2(gParcode.Item.TempSetVal,1);
-					#elif TempCtrlType==TempCtrlWK02
+					#else
 						DispWKxxFrc2(gParcode1.Item.TempSetVal,1,0);
-						if(gParcode.Item.ControlMode==1)
-							DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
-					#else //TempCtrlType==TempCtrlWK04 
-						DispWKxxFrc2(gParcode1.Item.TempSetVal,1,0);
-						if(gParcode.Item.ControlMode<4)
-							DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
-						if(gParcode.Item.ControlMode!=3)
+						DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
+						#if TempCtrlType==TempCtrlWK04
 							DispWKxxFrc2(gParcode3.Item.TempSetVal,1,2);
-						if(gParcode.Item.ControlMode==1 || gParcode.Item.ControlMode==4)
 							DispWKxxFrc2(gParcode4.Item.TempSetVal,1,3);
+						#endif
 					#endif
 				}
 			}

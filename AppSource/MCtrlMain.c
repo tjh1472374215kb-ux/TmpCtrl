@@ -231,6 +231,7 @@ void SetRxINTmpToFed(int16_t tmp)
 	else if(tCtrlOutParm.GetTempT1Val<(gParcode.Item.DnLmtWarn*10))
 		SetErrorCode(3);
 	
+	
 	TempErrorWarn();
 	
 	SetHeatTmpToFed(tCtrlOutParm.GetTempT1Val);

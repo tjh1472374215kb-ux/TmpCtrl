@@ -5,6 +5,7 @@
 
 #define gParcode	(*GetgParcode())
 
+
 //define parameter code struct
 typedef union{
 	uint32_t u32Buff[29];
@@ -163,6 +164,7 @@ typedef union{
 	}Item;
 }Encryption;
 
+//extern ParCode gParcode;
 
 extern Encryption gEncryption;
 
@@ -178,12 +180,22 @@ extern void SetCodeDefault(void);
 extern void SetCodeInitial(void);
 extern uint16_t GetMenuIndex(uint16_t);
 
+//extern void ReadCodeAtRom0(uint32_t *u32Buff);
+//extern void SaveCodeAtRom0(uint32_t *u32Buff);
+//extern void ReadCodeAtRom1(uint32_t *u32Buff);
+//extern void SaveCodeAtRom1(uint32_t *u32Buff);
 
 //tjh
 extern void SaveCodeAtRom0(uint32_t *u32Buff,uint32_t Add);
 extern void ReadCodeAtRom0(uint32_t *u32Buff,uint32_t Add);
 extern void SaveCodeAtRom1(uint32_t *u32Buff,uint32_t Add);
 extern void ReadCodeAtRom1(uint32_t *u32Buff,uint32_t Add);
+
+
+
+//void ReadCodeAtRom10(uint32_t *u32Buff);
+//void ReadCodeAtRom20(uint32_t *u32Buff);
+//void ReadCodeAtRom30(uint32_t *u32Buff);
 
 extern void ReadCHIPID0Code(void);
 extern void ReadCHIPID1Code(void);
@@ -192,3 +204,4 @@ extern void GetEncryptionCode(void);
 extern uint16_t CheckPassWord(void);
 
 ParCode* GetgParcode(void);
+

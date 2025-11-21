@@ -11,6 +11,3 @@
 .\objects\drvforpanel.o: ..\AppSource\MappShow.h
 .\objects\drvforpanel.o: ..\AppSource\MainDefine.h
 .\objects\drvforpanel.o: ..\CmsDriver\drvForMain.h
-.\objects\drvforpanel.o: ..\AppSource\MappMenu.h
-.\objects\drvforpanel.o: ..\AppSource\MainDefine.h
-.\objects\drvforpanel.o: ..\CmsDriver\drvForMain.h
