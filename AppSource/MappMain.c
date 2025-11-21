@@ -34,7 +34,7 @@ int main(void)
 	
 	GPIOConfiguration();
 
-//	UARTConfiguration();
+	UARTConfiguration();
 	
 	ADCConfiguration();
 #if(TempCtrlType<TempCtrlWK02)
@@ -132,7 +132,7 @@ int main(void)
 	{
 		
 	#if (TempCtrlType>=TempCtrlWF72R)
-//		DoModbusScan();
+		DoModbusScan();
 	#endif
 		
 		if(dtSysTime.uTimeTick>0)
@@ -140,7 +140,7 @@ int main(void)
 			dtSysTime.uTimeTick=0;
 			dtSysTime.uTimeStep++;
 
-//			MappUxComTime();
+			MappUxComTime();
 
 			if(dtMain.uError==0)
 				DoXnScanLoop();

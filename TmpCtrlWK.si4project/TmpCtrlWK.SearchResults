@@ -1,0 +1,30 @@
+---- UART1 Matches (33 in 8 files) ----
+CMS32M67xx.h (CmsDevice) line 73 :   UART1_IRQn                =  12,              /*!< 12 SSP0 IRQ                                                               */
+{anonPORT_Type} in CMS32M67xx.h (CmsDevice) : 	__IOM uint8_t   UART1RXDCFG;                   /*!< (@ 0x0000086E) UART1RXD alternate function pin configuration
+CMS32M67xx.h (CmsDevice) line 1343 : #define UART1_BASE                  0x40064100UL
+CMS32M67xx.h (CmsDevice) line 1396 : #define UART1                       ((UART_T*)             	   UART1_BASE)
+drvForCgc.h (CmsDriver) line 36 : #define CGC_PER12Periph_UART1           ((uint8_t)0x08) /*!< CGC PER2: UART1EN (Bit 3)     */
+drvForMain.c (CmsDriver) line 27 : #define CGC_PER12Periph_UART1           ((uint8_t)0x08) /*!< CGC PER2: UART1EN (Bit 3)     */
+SYSConfiguration in drvForMain.c (CmsDriver) : 	CGC->PER12 |= CGC_PER12Periph_UART1|CGC_PER12Periph_DIV|CGC_PER12Periph_UART0;
+NVICConfiguration in drvForMain.c (CmsDriver) : 	NVIC_EnableIRQ(UART1_IRQn);
+NVICConfiguration in drvForMain.c (CmsDriver) : 	NVIC_SetPriority(UART1_IRQn,4);
+UARTConfiguration in drvForUart.c (CmsDriver) : 	//P24 as UART1_TXD
+UARTConfiguration in drvForUart.c (CmsDriver) : 	//P23 as UART1_RXD
+UARTConfiguration in drvForUart.c (CmsDriver) : 	PORT->UART1RXDCFG = 0x00;
+UARTConfiguration in drvForUart.c (CmsDriver) : 	UART1->LCR = 0x1b;
+UARTConfiguration in drvForUart.c (CmsDriver) : 	UART1->DLR = SysClockFreq/16/38400;
+UARTConfiguration in drvForUart.c (CmsDriver) : 	UART1->IER = 0x01;
+isr_CMS32M67xx.c (CmsDevice) line 106 : void UART1_IRQHandler(void)
+UART1_IRQHandler in isr_CMS32M67xx.c (CmsDevice) : 	NVIC_ClearPendingIRQ(UART1_IRQn);
+MappComm.c (AppSource) line 1059 : *Function 		: void UART1_IRQHandler(void)
+MappComm.c (AppSource) line 1064 : void UART1_IRQHandler(void)
+UART1_IRQHandler in MappComm.c (AppSource) : 	ltempdat = UART1->IIR;
+UART1_IRQHandler in MappComm.c (AppSource) : 		dtComm.rxbuf[dtComm.rxicnt]=UART1->RBR;
+UART1_IRQHandler in MappComm.c (AppSource) : 		if((UART1->LSR&0x04)==0)
+UART1_IRQHandler in MappComm.c (AppSource) : 			ltempdat = UART1->LSR;
+UART1_IRQHandler in MappComm.c (AppSource) : 			UART1->THR = dtComm.txbuf[dtComm.txcnt];
+UART1_IRQHandler in MappComm.c (AppSource) : 			UART1->IER &= 0x0d;
+UART1_IRQHandler in MappComm.c (AppSource) : 		ltempdat = UART1->IIR;
+MappComm.h (AppSource) line 79 : 	#define UARTType	UART1
+startup_CMS32M67xx.c (CmsDevice) line 133 : __weak void UART1_IRQHandler(void)
+startup_CMS32M67xx.c (CmsDevice) line 286 : 	(vect_t) UART1_IRQHandler    ,

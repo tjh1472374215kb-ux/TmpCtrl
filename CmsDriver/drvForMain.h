@@ -25,6 +25,10 @@
 #define FMC_Address31	0x00010F00UL
 #define FMC_Address32	0x0001F600UL
 
+//ADD1代表LHA1，ADD2代表LHA2
+//#define CALDataAdd1	
+//#define CALDataAdd2	
+
 
 
 #define gLedBuffx(n)    *(GetLedBuffx()+n)

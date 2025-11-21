@@ -185,7 +185,17 @@
         <Ww>
           <count>3</count>
           <WinNumber>2</WinNumber>
-          <ItemText>stMenu.ErrorNum</ItemText>
+          <ItemText>tCtrlOutParm.GetTempT1Val</ItemText>
+        </Ww>
+        <Ww>
+          <count>4</count>
+          <WinNumber>2</WinNumber>
+          <ItemText>gParcode1.Item.TempSetVal</ItemText>
+        </Ww>
+        <Ww>
+          <count>5</count>
+          <WinNumber>2</WinNumber>
+          <ItemText>stMenu.u8MenuID</ItemText>
         </Ww>
       </WatchWindow2>
       <MemoryWindow1>

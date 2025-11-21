@@ -15,7 +15,7 @@
 /*********************************/
 void UARTConfiguration(void)
 {
-#if (TempCtrlType<TempCtrlWK02)	
+#if(TempCtrlType<TempCtrlWK02)	
 	//P24 as UART1_TXD
 	PORT->P24CFG = 0x01;
 	//P23 as UART1_RXD

@@ -163,6 +163,8 @@ typedef struct{
 
 extern tADCData ADCData;
 
+
+////---------------------tjh---------------------
 typedef struct{
     int8_t    cold_temp_offset;             //-50~50
     int8_t    LHA7918_ZERO_OFFSET1;         //-20~20
@@ -176,6 +178,25 @@ typedef struct{
     uint16_t  MCU_Vref;                     //2470~2520
     
 }tCALData;
+
+//typedef union{
+//	uint16_t u16Buff[8];
+//	uint32_t u32Buff[4];
+//	struct{
+//   		int8_t    cold_temp_offset;             //-50~50
+//	    int8_t    LHA7918_ZERO_OFFSET1;         //-20~20
+//	    int8_t    LHA7918_ZERO_OFFSET2;         //-20~20
+//	    int8_t    LHA7918_ZERO_OFFSET3;         //-20~20
+//	    uint16_t  LHA7918_CAL1;                 //32440~33096
+//	    uint16_t  LHA7918_CAL2;                 //32440~33096
+//	    uint16_t  LHA7918_CAL3;                 //32440~33096
+//	    uint16_t  V_ref;                        //3252~3384
+//	    uint16_t  Res_ref;                      //23640~24360
+//	    uint16_t  MCU_Vref;                     //2470~2520
+//	}Item;
+//}tCALData;
+////---------------------------------------------
+
 
 extern tCALData CALData;
 

@@ -14,7 +14,6 @@
 #include "MappTest.h"
 #include "MCtrlMain.h"
 
-
 COMM_DATA dtComm;
 AscciiWord pAscciiWd;
 /******************************************************************************
@@ -25,6 +24,7 @@ AscciiWord pAscciiWd;
 *******************************************************************************/
 void DoModbusScan(void)
 {
+	//TX
 	if(dtComm.txlen>0)//if tx data....
 	{
 		/*send datas is finish*/
@@ -32,7 +32,7 @@ void DoModbusScan(void)
 		{
 			uint16_t TimeStamp=0;
 			/*tx buffer is empty*/
-			while(!(UART1->LSR&0x40))
+			while(!(UARTType->LSR&0x40))
 			{
 				TimeStamp++;
 				if(TimeStamp>40000)
@@ -40,12 +40,13 @@ void DoModbusScan(void)
 			}
 			dtComm.txcnt=0;
 			dtComm.txlen=0;
-
+#if(TempCtrlType<TempCtrlWK02)	
 			SetCommFlag(0);
-			
+#endif			
 			P_U1COM_CS_L;
 		}
 	}
+	//RX
 	else if(dtComm.rxicnt!=dtComm.rxocnt)
 	{
 		uint8_t u8tmp;
@@ -93,9 +94,9 @@ void DoModbusScan(void)
 			//it has received a full string data.
 			if(dtComm.u8DataIn>0&&dtComm.u8TxLen>4){
 				dtComm.u8DataIn=0;
-
+#if(TempCtrlType<TempCtrlWK02)	
 				SetCommFlag(0);
-			
+#endif		
 				//get the address
 				dtComm.u8Addr = GetASCiiByte(&dtComm.txbuf[1]);
 				//check the address...
@@ -121,8 +122,9 @@ void DoModbusScan(void)
 			dtComm.u8TxLen++;
 
 			dtComm.uRTUtim2 = 0;
-
+#if(TempCtrlType<TempCtrlWK02)	
 			SetCommFlag(1);
+#endif
 		}
 	}
 	else if(gParcode.Item.uCommMode==2){//RTU format...
@@ -132,8 +134,9 @@ void DoModbusScan(void)
 			/*it has received a string data*/
 			if(dtComm.u8TxLen>4)
 			{
+#if(TempCtrlType<TempCtrlWK02)				
 				SetCommFlag(0);
-				
+#endif		
 				dtComm.u8Addr = dtComm.txbuf[0];
 				//check the address...
 				if(gParcode.Item.uCommAddr==dtComm.u8Addr||dtComm.u8Addr==0){
@@ -174,7 +177,9 @@ void Do485Time10MS(void)
 		dtComm.uErrCnt--;
 		if(dtComm.uErrCnt==0)
 		{
+#if(TempCtrlType<TempCtrlWK02)			
 			SetErrorCode(6);
+#endif
 		}
 	}
 }
@@ -188,12 +193,14 @@ void DoSendData(uint16_t len)
 	
 	//enable output
 	P_U1COM_CS_H;
-
+	
+#if(TempCtrlType<TempCtrlWK02)	
 	SetCommFlag(1);
+#endif
 	
 	//enable tx interrupt
-	UART1->THR = dtComm.txbuf[0];
-	UART1->IER |= 0x02;
+	UARTType->THR = dtComm.txbuf[0];
+	UARTType->IER |= 0x02;
 }
 /************************************************************
 *function		: InitModbusPar
@@ -223,22 +230,22 @@ void SetCommXXFormat(void)
 	switch(gParcode.Item.uCommFormat)
 	{
 		case 1://8,n,1
-			UART1->LCR = 0x03;
+			UARTType->LCR = 0x03;
 			break;
 		case 2://8,e,1
-			UART1->LCR = 0x1b;
+			UARTType->LCR = 0x1b;
 			break;
 		case 3://8,o,1
-			UART1->LCR = 0x0b;
+			UARTType->LCR = 0x0b;
 			break;
 		case 4://8,n,2
-			UART1->LCR = 0x07;
+			UARTType->LCR = 0x07;
 			break;
 		case 5://8,e,2
-			UART1->LCR = 0x1f;
+			UARTType->LCR = 0x1f;
 			break;
 		case 6://8,o,2
-			UART1->LCR = 0x0f;
+			UARTType->LCR = 0x0f;
 			break;
 	}
 }
@@ -255,27 +262,27 @@ void SetCommBaudrate(void)
 	switch(gParcode.Item.uCommSpeed)
 	{
 		case 1:
-			UART1->DLR = (tmpClk+2400)/4800;
+			UARTType->DLR = (tmpClk+2400)/4800;
 			dtComm.uRTUtim0 = 16;
 			break;
 		case 2:
-			UART1->DLR = (tmpClk+4800)/9600;
+			UARTType->DLR = (tmpClk+4800)/9600;
 			dtComm.uRTUtim0 = 8;
 			break;
 		case 3:
-			UART1->DLR = (tmpClk+9600)/19200;
+			UARTType->DLR = (tmpClk+9600)/19200;
 			dtComm.uRTUtim0 = 4;
 			break;
 		case 4:
-			UART1->DLR = (tmpClk+19200)/38400;
+			UARTType->DLR = (tmpClk+19200)/38400;
 			dtComm.uRTUtim0 = 4;
 			break;
 		case 5:
-			UART1->DLR = (tmpClk+28800)/57600;
+			UARTType->DLR = (tmpClk+28800)/57600;
 			dtComm.uRTUtim0 = 4;
 			break;
 		case 6:
-			UART1->DLR = (tmpClk+57600)/115200;
+			UARTType->DLR = (tmpClk+57600)/115200;
 			dtComm.uRTUtim0 = 4;
 			break;
 		default:
@@ -774,11 +781,13 @@ void DoReadnRegister2(void)
 		else 
 			tmpBuf[0]=GetOutputFlag();
 
-		tmpBuf[1]=tCtrlOutParm.GetTempT1Val;
-		tmpBuf[2]=tPmLearn.EstFedTmp;
-		tmpBuf[3]=tPmLearn.EstMaxTmp;
-		tmpBuf[4]=tCtrlOutParm.TempOutPut>>6;
-		
+		//--------------------tjh--------------------//
+		tmpBuf[1]=gParcode1.Item.TempSetVal;
+		tmpBuf[2]=gParcode2.Item.TempSetVal;
+		tmpBuf[3]=gParcode3.Item.TempSetVal;
+		tmpBuf[4]=gParcode4.Item.TempSetVal;
+		//-------------------------------------------//
+
 		dtComm.uIndex = dtComm.u16DAddr-0x2000;
 		
 		dtComm.u8XLen = dtComm.u8DLen<<1;
@@ -795,6 +804,33 @@ void DoReadnRegister2(void)
 			dtComm.u8DLen --;
 		}while(dtComm.u8DLen>0);
 	}
+	//----------------------tjh----------------------//
+	else if(dtComm.u16DAddr>=0x2005&&dtComm.u16DAddr<=0x2008)
+	{
+		uint16_t tmpBuf[4];
+		
+		tmpBuf[0]=T1TempValue();
+		tmpBuf[1]=T2TempValue();
+		tmpBuf[2]=T3TempValue();
+		tmpBuf[3]=T4TempValue();
+
+		dtComm.uIndex = dtComm.u16DAddr-0x2005;
+		
+		dtComm.u8XLen = dtComm.u8DLen<<1;
+		dtComm.txbuf[2] = dtComm.u8XLen;
+		dtComm.u8XLen = 3;
+
+		do{
+			pAscciiWd.uData=tmpBuf[dtComm.uIndex];
+			dtComm.txbuf[dtComm.u8XLen] = pAscciiWd.uData>>8;
+			dtComm.u8XLen++;
+			dtComm.txbuf[dtComm.u8XLen] = pAscciiWd.uData&0xff;
+			dtComm.u8XLen++;
+			dtComm.uIndex++;
+			dtComm.u8DLen --;
+		}while(dtComm.u8DLen>0);
+	}	
+	//-----------------------------------------------//
 	else if(dtComm.u16DAddr==0x3000)
 	{
 		if(dtComm.u8DLen==1)
@@ -923,13 +959,13 @@ void DoWrite1Register2(void)
 				dtComm.u8ErrCode=3;
 		}
 	}
+	//----------------tjh-----------------------------//
 	else if(dtComm.u16DAddr==0x1001)
 	{
-		if(gParcode.Item.CtrlMethod==3)
+		if(gParcode1.Item.CtrlMethod==3)
 		{
-			gParcode.Item.TempSetVal = dtComm.u16DValue;
-			SetOutpTmpToRef(gParcode.Item.TempSetVal);
-			DispShowFrc2(gParcode.Item.TempSetVal,1);
+			gParcode1.Item.TempSetVal = dtComm.u16DValue;
+			SetOutpTmpToRef(gParcode1.Item.TempSetVal);
 		}
 		else
 		{
@@ -938,16 +974,62 @@ void DoWrite1Register2(void)
 	}
 	else if(dtComm.u16DAddr==0x1002)
 	{
-	
+		if(gParcode2.Item.CtrlMethod==3)
+		{
+			gParcode2.Item.TempSetVal = dtComm.u16DValue;
+			SetOutpTmpToRef(gParcode2.Item.TempSetVal);
+		}
+		else
+		{
+			dtComm.u8ErrCode=3;
+		}	
 	}
 	else if(dtComm.u16DAddr==0x1003)
 	{
-		
+		if(gParcode3.Item.CtrlMethod==3)
+		{
+			gParcode3.Item.TempSetVal = dtComm.u16DValue;
+			SetOutpTmpToRef(gParcode3.Item.TempSetVal);
+		}
+		else
+		{
+			dtComm.u8ErrCode=3;
+		}			
 	}
 	else if(dtComm.u16DAddr==0x1004)
 	{
+		if(gParcode4.Item.CtrlMethod==3)
+		{
+			gParcode4.Item.TempSetVal = dtComm.u16DValue;
+			SetOutpTmpToRef(gParcode4.Item.TempSetVal);
+		}
+		else
+		{
+			dtComm.u8ErrCode=3;
+		}			
+	}
+	//--------------------tjh----------------------------//
+	else if(dtComm.u16DAddr >= 0x5000 && dtComm.u16DAddr <= 0x5009)
+	{
+		switch(dtComm.u16DAddr)
+		{
+			case 0x5000:CALData.cold_temp_offset = 	dtComm.u16DValue;		break;
+			case 0x5001:CALData.LHA7918_ZERO_OFFSET1 = dtComm.u16DValue;	break;
+			case 0x5002:CALData.LHA7918_ZERO_OFFSET2 = dtComm.u16DValue;	break;
+			case 0x5003:CALData.LHA7918_ZERO_OFFSET3 = dtComm.u16DValue;	break;
+			case 0x5004:CALData.LHA7918_CAL1 = dtComm.u16DValue;			break;
+			case 0x5005:CALData.LHA7918_CAL2 = dtComm.u16DValue;			break;
+			case 0x5006:CALData.LHA7918_CAL3 = dtComm.u16DValue;			break;
+			case 0x5007:CALData.V_ref = dtComm.u16DValue;					break;
+			case 0x5008:CALData.Res_ref = dtComm.u16DValue;					break;
+			case 0x5009:CALData.MCU_Vref = dtComm.u16DValue;				break;
+			default:break;
+		}
+		//标定数据写入Flash
 		
 	}
+	//---------------------------------------------------//
+	
 	else if(dtComm.u16DAddr>=0x7200&&dtComm.u16DAddr<=0x7207)
 	{
 		uint16_t index;
@@ -1059,16 +1141,19 @@ void DoWritenRegister2(void)
 *Description	: It Receives datas from Interrupt Handler:
 							: 1.data buffer to receive.
 *******************************************************************************/
+#if(TempCtrlType<TempCtrlWK02)	
 void UART1_IRQHandler(void)
 {
 	uint32_t ltempdat;
 
 	ltempdat = UART1->IIR;
-	
+
+	//接收数据有效
 	if(ltempdat&0x04)
 	{
 		dtComm.rxbuf[dtComm.rxicnt]=UART1->RBR;
 
+		//校验位错误标志位？
 		if((UART1->LSR&0x04)==0)
 		{
 			ltempdat = UART1->LSR;
@@ -1078,6 +1163,7 @@ void UART1_IRQHandler(void)
 				dtComm.rxicnt=0;
 		}
 	}
+	//发送保持寄存器空
 	else if(ltempdat&0x02)
 	{
 		if(dtComm.txcnt<dtComm.txlen)
@@ -1096,4 +1182,44 @@ void UART1_IRQHandler(void)
 		ltempdat = UART1->IIR;
 	}
 }
+#else
+void UART0_IRQHandler(void)
+{
+	uint32_t ltempdat;
 
+	ltempdat = UART0->IIR;
+	
+	//接收中断
+	if(ltempdat&0x04)
+	{
+		dtComm.rxbuf[dtComm.rxicnt]=UART0->RBR;
+
+		if((UART0->LSR&0x04)==0)
+		{
+			ltempdat = UART0->LSR;
+			
+			dtComm.rxicnt++;
+			if(dtComm.rxicnt>120)
+				dtComm.rxicnt=0;
+		}
+	}
+	//发送中断
+	else if(ltempdat&0x02)
+	{
+		if(dtComm.txcnt<dtComm.txlen)
+		{
+			UART0->THR = dtComm.txbuf[dtComm.txcnt];
+			dtComm.txcnt++;
+		}
+		else
+		{	
+		// disable tx interrupt.
+			UART0->IER &= 0x0d;
+		}
+	}
+	else
+	{
+		ltempdat = UART0->IIR;
+	}
+}
+#endif

@@ -76,7 +76,8 @@ void SYSConfiguration(void)
 	CGC->RSTM = 1;
 
 	CGC->PER11 |= CGC_PER11Periph_TIMER01|CGC_PER11Periph_CCP|CGC_PER11Periph_EPWM;
-	CGC->PER12 |= CGC_PER12Periph_UART1|CGC_PER12Periph_DIV|CGC_PER12Periph_UART0;
+//	CGC->PER12 |= CGC_PER12Periph_UART1|CGC_PER12Periph_DIV|CGC_PER12Periph_UART0;
+	CGC->PER12 |= CGC_PER12Periph_DIV|CGC_PER12Periph_UART0;
 	CGC->PER13 |= CGC_PER13Periph_ADCEN;
 }
 
@@ -114,7 +115,10 @@ void NVICConfiguration(void)
 	NVIC_EnableIRQ(TIMER0_IRQn);
   NVIC_SetPriority(TIMER0_IRQn, 2); 
 	
-	NVIC_EnableIRQ(UART1_IRQn);
-	NVIC_SetPriority(UART1_IRQn,4);
+//	NVIC_EnableIRQ(UART1_IRQn);
+//	NVIC_SetPriority(UART1_IRQn,4);
+	//tjh
+	NVIC_EnableIRQ(UART0_IRQn);
+	NVIC_SetPriority(UART0_IRQn,4);
 }
 
