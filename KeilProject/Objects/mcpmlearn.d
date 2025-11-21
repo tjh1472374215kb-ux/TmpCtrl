@@ -1,0 +1,11 @@
+.\objects\mcpmlearn.o: ..\AppSource\McPmLearn.c
+.\objects\mcpmlearn.o: ..\AppSource\McPmLearn.h
+.\objects\mcpmlearn.o: ..\AppSource\MainDefine.h
+.\objects\mcpmlearn.o: ..\CmsDriver\drvForMain.h
+.\objects\mcpmlearn.o: ..\CmsDevice\CMS32M67xx.h
+.\objects\mcpmlearn.o: ..\CmsDevice\core_cm0plus.h
+.\objects\mcpmlearn.o: D:\Program\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\mcpmlearn.o: ..\CmsDevice\CMSIS\core_cmInstr.h
+.\objects\mcpmlearn.o: ..\CmsDevice\CMSIS\cmsis_armcc.h
+.\objects\mcpmlearn.o: ..\CmsDevice\CMSIS\core_cmFunc.h
+.\objects\mcpmlearn.o: ..\CmsDevice\system_CMS32M67xx.h
