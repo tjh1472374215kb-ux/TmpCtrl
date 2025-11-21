@@ -13,6 +13,13 @@
 #include "MappShow.h"
 
 CtrlOut_PARM tCtrlOutParm;
+
+//added at 2025.11.04
+CtrlOut_PARM tCtrlOutParm1;
+CtrlOut_PARM tCtrlOutParm2;
+CtrlOut_PARM tCtrlOutParm3;
+CtrlOut_PARM tCtrlOutParm4;
+
 /*---------------------------------------------------------------------
 ;Functional prototype: void DoMainCtrlLoop(void)
 ;
@@ -230,13 +237,36 @@ void SetRxINTmpToFed(int16_t tmp)
 		SetErrorCode(2);
 	else if(tCtrlOutParm.GetTempT1Val<(gParcode.Item.DnLmtWarn*10))
 		SetErrorCode(3);
-	
+	  
 	TempErrorWarn();
 	
 	SetHeatTmpToFed(tCtrlOutParm.GetTempT1Val);
 
 	SetCoolTmpToFed(tCtrlOutParm.GetTempT1Val);
 }
+
+void SetWKxxRxINTmpToFed(int16_t tmp,uint8_t Num)
+{
+//	tCtrlOutParm.GetTempT1Val = tmp + gParcode.Item.ErrCorrectedV;
+//
+//	if(tCtrlOutParm.GetTempT1Val>(gParcode.Item.UpLmtWarn*10))
+//		SetErrorCode(2);
+//	else if(tCtrlOutParm.GetTempT1Val<(gParcode.Item.DnLmtWarn*10))
+//		SetErrorCode(3);
+//	
+//	TempErrorWarn();
+//	
+//	SetHeatTmpToFed(tCtrlOutParm.GetTempT1Val);
+//
+//	SetCoolTmpToFed(tCtrlOutParm.GetTempT1Val);
+
+//	uint8_t Temp;
+//	Temp=stMenu.MenuNum;
+//	stMenu.MenuNum=Num;
+//	
+//	tCtrlOutParm.GetTempT1Val = tmp + gParcode.Item.ErrCorrectedV;
+}
+
 
 void SetRxINTmpToSub(int16_t tmp)
 {

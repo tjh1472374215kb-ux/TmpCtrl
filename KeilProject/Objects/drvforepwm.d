@@ -1,0 +1,9 @@
+.\objects\drvforepwm.o: ..\CmsDriver\drvForEPWM.c
+.\objects\drvforepwm.o: ..\CmsDriver\drvForMain.h
+.\objects\drvforepwm.o: ..\CmsDevice\CMS32M67xx.h
+.\objects\drvforepwm.o: ..\CmsDevice\core_cm0plus.h
+.\objects\drvforepwm.o: D:\Program\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\drvforepwm.o: ..\CmsDevice\CMSIS\core_cmInstr.h
+.\objects\drvforepwm.o: ..\CmsDevice\CMSIS\cmsis_armcc.h
+.\objects\drvforepwm.o: ..\CmsDevice\CMSIS\core_cmFunc.h
+.\objects\drvforepwm.o: ..\CmsDevice\system_CMS32M67xx.h

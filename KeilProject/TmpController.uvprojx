@@ -211,7 +211,7 @@
             <Ra2Chk>0</Ra2Chk>
             <Ra3Chk>0</Ra3Chk>
             <Im1Chk>1</Im1Chk>
-            <Im2Chk>0</Im2Chk>
+            <Im2Chk>1</Im2Chk>
             <OnChipMemories>
               <Ocm1>
                 <Type>0</Type>
@@ -305,8 +305,8 @@
               </OCR_RVCT9>
               <OCR_RVCT10>
                 <Type>0</Type>
-                <StartAddress>0x0</StartAddress>
-                <Size>0x0</Size>
+                <StartAddress>0x20001000</StartAddress>
+                <Size>0x2000</Size>
               </OCR_RVCT10>
             </OnChipMemories>
             <RvctStartVector></RvctStartVector>
@@ -437,6 +437,11 @@
               <FileName>drvForLHA.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\CmsDriver\drvForLHA.c</FilePath>
+            </File>
+            <File>
+              <FileName>drvForEPWM.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\CmsDriver\drvForEPWM.c</FilePath>
             </File>
           </Files>
         </Group>

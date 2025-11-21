@@ -79,3 +79,39 @@ void SetOutpRelay(uint16_t OnOff)
 	SetOut2Flag(OnOff);
 }
 
+
+void SetWKxxOutpDC12V(uint8_t OnOff,uint8_t Num)
+{
+	EPWM->LOCK = 0x55;
+	if(OnOff>0)
+		EPWM->CMPDAT[Num+1] = 0;
+	else
+		EPWM->CMPDAT[Num+1] = PeriodPwm;
+
+	EPWM->CON3 |= (0x3c<<8);
+	EPWM->POEN |= 0x3c;
+	EPWM->LOCK = 0x00;
+
+	
+	SetWKxxOutFlag(OnOff,Num-1);
+}
+
+void SetWKxxOutpDACxV(uint8_t Vdat,uint8_t Num)
+{
+	uint16_t tmpdata;
+
+	//the max input data is 100(10.0V)
+	if(Vdat>100) Vdat =100;
+	
+	tmpdata = (uint32_t)PeriodPwm*(120-Vdat)/120;
+		
+	EPWM->LOCK = 0x55;
+	EPWM->CMPDAT[Num+1] = tmpdata;
+	
+	EPWM->CON3 |= (0x3c<<8);
+	EPWM->POEN |= 0x3c;
+	EPWM->LOCK = 0x00;
+
+	SetWKxxOutFlag(Vdat,Num-1);
+}
+

@@ -3,7 +3,7 @@
 #define ParmMaxItem	55
 #define ParmMaxBuff	29
 
-#define gParcode	(*GetgParcode())
+#define gParcode (*GetgParcode())
 
 //define parameter code struct
 typedef union{

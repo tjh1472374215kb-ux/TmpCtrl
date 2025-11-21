@@ -9,6 +9,7 @@
 ".\objects\drvforpanel.o"
 ".\objects\drvforuart.o"
 ".\objects\drvforlha.o"
+".\objects\drvforepwm.o"
 ".\objects\mappmain.o"
 ".\objects\mappcode.o"
 ".\objects\mappmenu.o"

@@ -33,28 +33,24 @@ int main(void)
 	TMRConfiguration();
 	
 	GPIOConfiguration();
+
 //	UARTConfiguration();
 	
 //	ADCConfiguration();
 //	CCPConfiguration();
 
 	NVICConfiguration();
-
-//	#if TempCtrlType<TempCtrlWK02
-//	DispShowFrc1(1234,1);
-//	DispShowFrc2(5678,1);
-//	#else 
-//	DispWKxxFrc1(1234,1,1);
-//	DispWKxxFrc2(5678,1,1);
-//	#endif
-
-
+#if(TempCtrlType>=TempCtrlWK02)
+	EPWMConfiguration();
+#endif
+	
 	//DispShowLedx(0x08);
 	
 	dtMain.U8PwrOn = 0;
 	dtMain.U8InitStp=0;
 	dtMain.U8InitDly=200;
-	
+
+
 //-------------------------Test Function----------------------------------
 //	tTestPara.MTestStep = 1;
 //
@@ -99,7 +95,7 @@ int main(void)
 
 //--------------------------Power on----------------------------------
 	while(1)
-	{
+	{	
 		if(dtMain.U8PwrOn==0) //power on
 		{
 			if(dtSysTime.uTimeTick>0)
@@ -110,9 +106,12 @@ int main(void)
 				if(dtSysTime.uTimeStep&0x01)
 				{
 					MappPowerOn();
-//					DoLedKeyScan();
+#if (TempCtrlType<TempCtrlWK02)				
+					DoLedKeyScan();
+#else 
+					DoWKxxLedKeyScan();
+#endif
 				}
-
 				if(dtSysTime.uTimeStep&0x03)
 					MappTimeCnt();
 				
@@ -124,6 +123,7 @@ int main(void)
 		{
 			break;
 		}
+		
 	}
 	
 //-----------------------MainLoop----------------------------------------
@@ -146,19 +146,21 @@ int main(void)
 			
 			if(dtSysTime.uTimeStep&0x01)
 			{
-				#if TempCtrlType<=TempCtrlWF96R
+#if TempCtrlType<=TempCtrlWF96R
 				DoLedKeyScan();
-				#else
+#else
 				DoWKxxLedKeyScan();
-				#endif
+#endif
 			}
 			else
 			{
-				#if TempCtrlType<=TempCtrlWF96R
+#if TempCtrlType<=TempCtrlWF96R
 				DoLedBitScan();
-				#else 
+#else 
 				DoWKxxBitScan();
-				#endif 
+#endif 
+//				SetWKOutpDC12V(0,1);
+//				SetWKOutpDACxV(80,2);
 			}
 
 			if(dtSysTime.uTimeStep==1)
@@ -183,36 +185,37 @@ int main(void)
 		if(dtMain.uError>1)
 		{
 //			DoWarnAutoReset();
+			
+			if(dtSysTime.u810MS)
+			{
+				dtSysTime.u810MS=0;
 
-//			if(dtSysTime.u810MS)
-//			{
-//				dtSysTime.u810MS=0;
-
-//				/* ADC数据更新 */
-////         ADCPanelUpdate();       //2025.9.19 by
-//			}
-//			
-//			if(dtSysTime.u8100MS>0)
-//			{
-//				dtSysTime.u8100MS=0;
-//				
-//				//if(dtMain.uError==1)
-//				MappMenu100MS();
-
-//				/* 计算温度值 */
-//                CalcTempValue();       //2025.9.19 by
+				/* ADC数据更新 */
+//				ADCPanelUpdate();		//2025.9.19 by
+			}
+			
+			if(dtSysTime.u8100MS>0)
+			{
+				dtSysTime.u8100MS=0;
+				
+				//if(dtMain.uError==1)
+				MappMenu100MS();
+				
+				
+				/* 计算温度值 */
+//				CalcTempValue();	   //2025.9.19 by
 //				
 //				SetRxINTmpToFed(T1TempValue());
-
+//
 //				SetRxINTmpToSub(T2TempValue());
-//			}
+			}
 
-//			if(dtSysTime.u81000MS>0)
-//			{
-//				dtSysTime.u81000MS=0;
+			if(dtSysTime.u81000MS>0)
+			{
+				dtSysTime.u81000MS=0;
 
-//				//DoMainCtrlLoop();
-//                
+				//DoMainCtrlLoop();
+
 //				if(stMenu.u8MenuID==1)
 //				{
 //					if(dtMain.U8ErrSlip)
@@ -225,8 +228,8 @@ int main(void)
 //						DispErrorCode(0xefff);
 //					}
 //				}
-//			}
-//			//Press Reset Key
+			}
+			//Press Reset Key
 //			if(GetMsgKeyData()==KEY_ENTER&&GetMsgKeyCnt()>100)
 //			{
 //				if(gParcode.Item.WarnReset==2)
@@ -238,6 +241,7 @@ int main(void)
 			if(dtSysTime.u810MS)
 			{
 				dtSysTime.u810MS=0;
+				
 
 				//Do485Time10MS();
 
@@ -251,8 +255,9 @@ int main(void)
 				
 				MappMenu100MS();
 				
+				
 				/* 计算温度值 */
-//          CalcTempValue();       //2025.9.19 by
+//          	CalcTempValue();       //2025.9.19 by
 				
 				//SetRxINTmpToFed(T1TempValue());
 
@@ -544,6 +549,115 @@ void SetErrorCode(uint16_t uError)
 		}
 	}
 }
+
+void SetWKxxErrorCode(uint16_t uError,uint8_t Num)
+{
+	dtMain.uError = uError;
+	
+	uint8_t Temp;
+
+	Temp=stMenu.MenuNum;
+	stMenu.MenuNum=Num;
+	
+	if(dtMain.uError>0)
+	{
+		uint16_t BitError,BakupOut;
+
+		if(stMenu.u8MenuID==1)
+			DispWKxxErrorCode(uError-1,Num);
+
+		BakupOut = GetOutputFlag();
+		
+		SetOutputSwitch(0);
+
+		SetWKxxAlamFlag(1,Num);
+		
+		if(dtMain.uError==2)
+		{
+			BitError = WarnOutSwTab[gParcode.Item.WarnSwitch]/1000;
+			
+			if(BitError>0)
+				switch(Num)
+				{
+					case 0:P_Y1_OUT(1);break;
+					case 1:P_Y2_OUT(1);break;
+					case 2:P_Y3_OUT(1);break;
+					default:P_Y4_OUT(1);break;
+				}
+				
+		}//ERR-2 温度下限报警
+		else if(dtMain.uError==3)
+		{
+			BitError = (WarnOutSwTab[gParcode.Item.WarnSwitch]%1000)/100;
+			
+			if(BitError>0)
+				switch(Num)
+				{
+					case 0:P_Y1_OUT(1);break;
+					case 1:P_Y2_OUT(1);break;
+					case 2:P_Y3_OUT(1);break;
+					default:P_Y4_OUT(1);break;
+				}
+		}//ERR-3 温度偏差上限报警
+		else if(dtMain.uError==4)
+		{
+			BitError = (WarnOutSwTab[gParcode.Item.WarnSwitch]%100)/10;
+			
+			if(BitError>0)
+				switch(Num)
+				{
+					case 0:P_Y1_OUT(1);break;
+					case 1:P_Y2_OUT(1);break;
+					case 2:P_Y3_OUT(1);break;
+					default:P_Y4_OUT(1);break;
+				}
+		}//ERR-4 温度偏差下限报警
+		else if(dtMain.uError==5)
+		{
+			BitError = WarnOutSwTab[gParcode.Item.WarnSwitch]%10;
+			
+			if(BitError>0)
+				switch(Num)
+				{
+					case 0:P_Y1_OUT(1);break;
+					case 1:P_Y2_OUT(1);break;
+					case 2:P_Y3_OUT(1);break;
+					default:P_Y4_OUT(1);break;
+				}
+
+		}//ERR-5/6 传感器断线报警/通信超时报警
+		else if(dtMain.uError==6||dtMain.uError==7)
+		{
+			if(BakupOut>0)
+			{
+				if(gParcode.Item.HeatOutput==2&&gParcode.Item.CtrlStyle==1)
+				{
+					SetWKxxOutpDACxV(gParcode.Item.HeatAnlgErr*10,Num);
+				}
+
+				if(gParcode.Item.CoolOutput==2&&gParcode.Item.CtrlStyle==2)
+				{
+					SetWKxxOutpDACxV(gParcode.Item.CoolAnlgErr*10,Num);
+				}
+			}
+		}
+		stMenu.MenuNum=Temp;
+	}
+	else
+	{
+		P_Y1_OUT(0);
+		P_Y2_OUT(0);
+		P_Y3_OUT(0);
+		P_Y4_OUT(0);
+
+		for(uint8_t i=0;i<4;i++)
+			SetWKxxAlamFlag(0,i);
+		
+		dtMain.uReset = 0;
+
+	}
+}
+
 
 uint16_t GetErrorCode(void)
 {

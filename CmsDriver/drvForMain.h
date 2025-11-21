@@ -42,7 +42,7 @@
 #define TempCtrlWK02		9 
 #define TempCtrlWK04		10
 
-#define TempCtrlType	TempCtrlWF48
+#define TempCtrlType	TempCtrlWK04
 
 #if (TempCtrlType == TempCtrlWK02 || TempCtrlType == TempCtrlWK04)
 #define SCAN_SEL1_H	(PORT->PSET3 = 0x01)
@@ -130,6 +130,11 @@
 #define P_X1_IN			(PORT->P1&0x10)
 #define P_X2_IN			(PORT->P4&0x10)
 
+#define P_Y1_OUT(x)		x?(PORT->PSET5 = 0x01):(PORT->PCLR5 = 0x01)	
+#define P_Y2_OUT(x)		x?(PORT->PSET5 = 0x02):(PORT->PCLR5 = 0x02)
+#define P_Y3_OUT(x)		x?(PORT->PSET5 = 0x04):(PORT->PCLR5 = 0x04)
+#define P_Y4_OUT(x)		x?(PORT->PSET5 = 0x08):(PORT->PCLR5 = 0x08)
+
 #else //if(TempCtrlType == WFxx)
 
 #define SCAN_SEL1_H	(PORT->PSET4 = 0x80)
@@ -178,6 +183,12 @@
 #define P_X1_IN			(PORT->P3&0x01)
 #define P_X2_IN			(PORT->P3&0x02)
 
+//tjh
+#define P_Y1_OUT(x)		;	
+#define P_Y2_OUT(x)		;
+#define P_Y3_OUT(x)		;
+#define P_Y4_OUT(x)		;
+
 #endif
 
 #define SCAN_SEL9_H	(PORT->PSET3 = 0x08)
@@ -214,6 +225,9 @@ void TMRConfiguration(void);
 void UARTConfiguration(void);
 void LVDConfiguration(void);
 void CCPConfiguration(void);
+void EPWMConfiguration(void);
+
+
 
 void GPIOResetOutput(void);
 
