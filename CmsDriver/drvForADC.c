@@ -23,8 +23,16 @@ void ADCConfiguration(void)
 	// 设置ADC 采样时间： 64.5时钟周期
 	ADC->CON |= 0x40UL<<16;
 	
-	// 设置 ADC8/ADC16/ADC17 采样通道
-	ADC->SCAN = (1<<8)|(1<<16)|(1<<17);
+    #if (TempCtrlType == TempCtrlWK02 || TempCtrlType == TempCtrlWK04)
+    
+    ADC->SCAN = (1<<13)|(1<<14);
+    
+    #else /* if (TempCtrlType == TempCtrlWFxx) */
+    
+    // 设置 ADC8/ADC16/ADC17 采样通道
+    ADC->SCAN = (1<<8)|(1<<16)|(1<<17);
+    
+    #endif
     
 	// 设置 ADC 硬件触发控制  触发源为ADC转换结束信号
 	ADC->HWTG = (1<<15)|(1<<12);
@@ -54,7 +62,7 @@ uint32_t ADC_GetResult(uint32_t Channel)
 ************************************************************/
 void ADC_Start(void)
 {
-	  ADC->LOCK = 0x55;           //解锁
+    ADC->LOCK = 0x55;           //解锁
     ADC->CON2 |= (0x0080);      //启动
     ADC->LOCK = 0x00;           //上锁
 }

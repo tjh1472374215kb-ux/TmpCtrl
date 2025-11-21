@@ -64,5 +64,7 @@ void SetOutputSwitch(uint16_t);
 uint16_t GetOutputFlag(void);
 
 extern void SetErrorCode(uint16_t);
+extern void SetWKxxErrorCode(uint16_t uError,uint8_t Num);
+
 extern uint16_t GetErrorCode(void);
 

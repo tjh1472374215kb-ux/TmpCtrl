@@ -10,7 +10,6 @@
 
 
 #include "drvForMain.h"
-#include "MainDefine.h"
 
 /*******************************************************************************
 * Function	: GPIO_Configuration
@@ -52,10 +51,10 @@ void GPIOConfiguration(void)
     PORT->PM0 &= 0x1c;
     //0b000x0000
     PORT->PMC0 = 0x00;
+    PORT->PU0 = 0x01;
     
     
     //0b00111110
-	
     PORT->PM1 &= 0x00;
     PORT->PM1 |= 0x3e;
     //0b00001100
@@ -85,10 +84,10 @@ void GPIOConfiguration(void)
     PORT->PM5 &= 0x00;
     PORT->PM5 |= 0x10;
 	PORT->PMC5 = 0x00;
-    PORT->PU5 = 0x10;
+    PORT->PU5 = 0xf0;
     PORT->PD5 &= 0xef;
     
-		#else 
+    #else
     
     //0bx0xxxx00
 	PORT->PM0 &= 0x3C;
@@ -125,23 +124,23 @@ void GPIOConfiguration(void)
 /*********************************/
 void GPIOResetOutput(void)
 {
-	#if TempCtrlType < TempCtrlWK02
-	    PORT->PCLR0 = 0x43;
-		PORT->PCLR2 = 0x14;
-		PORT->PCLR3 = 0xc8;
-		PORT->PCLR4 = 0xff;
-		PORT->PCLR5 = 0xff;
-
-	#else  
-//	    PORT->PCLR0 = 0xe3;
-		PORT->PCLR0 = 0xc3;	
-		PORT->PCLR1 = 0xc3;
-		PORT->PCLR2 = 0x3f;
-		PORT->PCLR3 = 0xff;
-//		PORT->PCLR4 = 0x00;
-		PORT->PCLR4 = 0x0f;		
-	    PORT->PCLR5 = 0xef;
-		
+    #if (TempCtrlType == TempCtrlWK02 || TempCtrlType == TempCtrlWK04)
+    
+    PORT->PCLR0 = 0xe3;
+	PORT->PCLR1 = 0xc3;
+	PORT->PCLR2 = 0x3f;
+	PORT->PCLR3 = 0xff;
+	PORT->PCLR4 = 0x00;
+    PORT->PCLR5 = 0xef;
+    
+    #else
+    
+    PORT->PCLR0 = 0x43;
+	PORT->PCLR2 = 0x14;
+	PORT->PCLR3 = 0xc8;
+	PORT->PCLR4 = 0xff;
+	PORT->PCLR5 = 0xff;
+    
     #endif
     
 

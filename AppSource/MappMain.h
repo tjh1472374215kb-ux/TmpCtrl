@@ -45,5 +45,6 @@ void MappPowerOn(void);
 
 void ResetErrCode(void);
 void SetErrorCode(uint16_t);
+void SetWKxxErrorCode(uint16_t uError,uint8_t Num);
 uint16_t GetErrorCode(void);
 

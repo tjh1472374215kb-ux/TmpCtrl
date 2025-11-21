@@ -35,6 +35,9 @@ void CalcTempRamp(Temp_Ramp* v);
 void SetOutpTmpToRef(int16_t tmp);
 void SetRxINTmpToFed(int16_t tmp);
 void SetRxINTmpToSub(int16_t tmp);
+//added at 2025.11.07 tjh
+void SetWKxxRxINTmpToFed(int16_t tmp,uint8_t Num);
+
 
 void SetHeatTmpToRef(int16_t tmp);
 void SetHeatTmpToFed(int16_t tmp);

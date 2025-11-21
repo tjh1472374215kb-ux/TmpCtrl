@@ -21,6 +21,7 @@ typedef struct{
 	uint8_t MenuNumMax;				//通道数量最大值
 	uint8_t MenuClr;
 	uint8_t SVtemp;					//SV通道选择时保证其他SV亮
+	uint8_t ErrorNum;
 	
 	uint8_t u8DatSave;
 	uint8_t uSetError;

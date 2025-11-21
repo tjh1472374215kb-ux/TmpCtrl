@@ -189,6 +189,12 @@
 #define P_Y3_OUT(x)		;
 #define P_Y4_OUT(x)		;
 
+#define LHA_CS1_H   ;
+#define LHA_CS1_L   ;
+										;
+#define LHA_CS2_H   ;
+#define LHA_CS2_L   ;
+
 #endif
 
 #define SCAN_SEL9_H	(PORT->PSET3 = 0x08)

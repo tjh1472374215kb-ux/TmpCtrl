@@ -79,4 +79,23 @@ void Sensor_Mode_Select(uint8_t mode)
     
 }
 
+void SetWFxxMode(uint8_t mode)
+{
+    /* SET1、SET2引脚置1 */
+    
+    if(mode == TC_MODE)
+    {
+        DBG->DBGSTOPCR = 0;                 //启用SWD接口
+    }
+    
+    /* SET1、SET2引脚置0 */
+    
+    else if(mode == RTD_MODE)
+    {
+        DBG->DBGSTOPCR |= 1 << 24;          //禁用SWD接口
+        PORT->PM0 &= 0xF3;
+        PORT->PCLR0 = 0x0C;
+    }
+}
+
 

@@ -36,15 +36,13 @@ int main(void)
 
 //	UARTConfiguration();
 	
-//	ADCConfiguration();
+	ADCConfiguration();
 //	CCPConfiguration();
 
 	NVICConfiguration();
 #if(TempCtrlType>=TempCtrlWK02)
 	EPWMConfiguration();
 #endif
-	
-	//DispShowLedx(0x08);
 	
 	dtMain.U8PwrOn = 0;
 	dtMain.U8InitStp=0;
@@ -95,7 +93,7 @@ int main(void)
 
 //--------------------------Power on----------------------------------
 	while(1)
-	{	
+	{
 		if(dtMain.U8PwrOn==0) //power on
 		{
 			if(dtSysTime.uTimeTick>0)
@@ -106,11 +104,13 @@ int main(void)
 				if(dtSysTime.uTimeStep&0x01)
 				{
 					MappPowerOn();
+					
 #if (TempCtrlType<TempCtrlWK02)				
 					DoLedKeyScan();
 #else 
 					DoWKxxLedKeyScan();
 #endif
+					
 				}
 				if(dtSysTime.uTimeStep&0x03)
 					MappTimeCnt();
@@ -123,7 +123,6 @@ int main(void)
 		{
 			break;
 		}
-		
 	}
 	
 //-----------------------MainLoop----------------------------------------
@@ -131,7 +130,7 @@ int main(void)
 	{
 		
 	#if (TempCtrlType>=TempCtrlWF72R)
-		DoModbusScan();
+//		DoModbusScan();
 	#endif
 		
 		if(dtSysTime.uTimeTick>0)
@@ -146,6 +145,7 @@ int main(void)
 			
 			if(dtSysTime.uTimeStep&0x01)
 			{
+				
 #if TempCtrlType<=TempCtrlWF96R
 				DoLedKeyScan();
 #else
@@ -159,8 +159,6 @@ int main(void)
 #else 
 				DoWKxxBitScan();
 #endif 
-//				SetWKOutpDC12V(0,1);
-//				SetWKOutpDACxV(80,2);
 			}
 
 			if(dtSysTime.uTimeStep==1)
@@ -182,7 +180,7 @@ int main(void)
 			}
 		}
 		
-		if(dtMain.uError>1)
+		if(dtMain.uError>0)
 		{
 //			DoWarnAutoReset();
 			
@@ -190,8 +188,7 @@ int main(void)
 			{
 				dtSysTime.u810MS=0;
 
-				/* ADC数据更新 */
-//				ADCPanelUpdate();		//2025.9.19 by
+				ADCPanelUpdate();		//2025.9.19 by
 			}
 			
 			if(dtSysTime.u8100MS>0)
@@ -203,38 +200,75 @@ int main(void)
 				
 				
 				/* 计算温度值 */
-//				CalcTempValue();	   //2025.9.19 by
-//				
-//				SetRxINTmpToFed(T1TempValue());
-//
-//				SetRxINTmpToSub(T2TempValue());
+				CalcTempValue();	   //2025.9.19 by
+				
+#if TempCtrlType<TempCtrlWK02
+				SetRxINTmpToFed(T1TempValue());
+				SetRxINTmpToSub(T2TempValue());
+
+#else
+				SetWKxxRxINTmpToFed(T1TempValue(),0);
+				SetWKxxRxINTmpToFed(T2TempValue(),1);
+				SetWKxxRxINTmpToFed(T3TempValue(),2);
+				SetWKxxRxINTmpToFed(T4TempValue(),3);
+#endif
 			}
 
 			if(dtSysTime.u81000MS>0)
 			{
 				dtSysTime.u81000MS=0;
 
-				//DoMainCtrlLoop();
+//				//DoMainCtrlLoop();
 
-//				if(stMenu.u8MenuID==1)
-//				{
-//					if(dtMain.U8ErrSlip)
-//					{
-//						dtMain.U8ErrSlip=0;
-//						DispErrorCode(dtMain.uError-1);
-//					}
-//					else{
-//						dtMain.U8ErrSlip=1;
-//						DispErrorCode(0xefff);
-//					}
-//				}
+				if(stMenu.u8MenuID==1)
+				{
+					if(dtMain.U8ErrSlip)
+					{
+						dtMain.U8ErrSlip=0;
+#if TempCtrlType<TempCtrlWK02
+						DispErrorCode(dtMain.uError-1);
+
+#else
+						uint8_t temp=1;
+						for(uint8_t i=0;i<4;i++)
+						{
+							if((stMenu.ErrorNum & (temp<<i)) ==(temp<<i))
+								DispWKxxErrorCode(dtMain.uError-1,i);
+						} 
+#endif
+					}
+					else
+					{
+						dtMain.U8ErrSlip=1;
+#if TempCtrlType<TempCtrlWK02
+						DispErrorCode(0xefff);
+#else
+						uint8_t temp2=1;
+						for(uint8_t i=0;i<4;i++)
+						{
+							if((stMenu.ErrorNum & (temp2<<i)) ==(temp2<<i))
+								DispWKxxErrorCode(0xefff,i);
+						}
+#endif
+					}
+				}
 			}
 			//Press Reset Key
-//			if(GetMsgKeyData()==KEY_ENTER&&GetMsgKeyCnt()>100)
-//			{
-//				if(gParcode.Item.WarnReset==2)
-//					SetErrorCode(0);
-//			}
+			if(GetMsgKeyData()==KEY_ENTER&&GetMsgKeyCnt()==100)
+			{
+				if(gParcode.Item.WarnReset==2)
+#if TempCtrlType<TempCtrlWK02				
+					SetErrorCode(0);
+#else	
+					for(uint8_t i=0;i<4;i++)
+					{
+						SetWKxxErrorCode(0,i);
+						SetWKxxAlamFlag(0,i);
+					}
+
+					stMenu.ErrorNum=0;
+#endif
+			}
 		}
 		else
 		{
@@ -245,8 +279,7 @@ int main(void)
 
 				//Do485Time10MS();
 
-				/* ADC数据更新 */
-//        		ADCPanelUpdate();       //2025.9.19 by
+        		ADCPanelUpdate();       //2025.9.19 by
 			}
 
 			if(dtSysTime.u8100MS)
@@ -254,16 +287,23 @@ int main(void)
 				dtSysTime.u8100MS=0;
 				
 				MappMenu100MS();
-				
-				
+
 				/* 计算温度值 */
-//          	CalcTempValue();       //2025.9.19 by
-				
-				//SetRxINTmpToFed(T1TempValue());
+       			CalcTempValue();       //2025.9.19 by
 
-				//SetRxINTmpToSub(T2TempValue());
+
+#if TempCtrlType<TempCtrlWK02
+				SetRxINTmpToFed(T1TempValue());
+				SetRxINTmpToSub(T2TempValue());
+
+#else
+				SetWKxxRxINTmpToFed(T1TempValue(),0);
+				SetWKxxRxINTmpToFed(T2TempValue(),1);
+				SetWKxxRxINTmpToFed(T3TempValue(),2);
+				SetWKxxRxINTmpToFed(T4TempValue(),3);
+#endif
 			}
-
+			
 			if(dtSysTime.u81000MS)
 			{
 				dtSysTime.u81000MS=0;
@@ -332,7 +372,6 @@ void MappPowerOn(void)
 			
 			ReadCodeAtRom0(gParcode1.u32Buff,FMC_Address0);
 
-			ReadCodeAtRom0(gParcode2.u32Buff,FMC_Address10);
 			ReadCodeAtRom0(gParcode2.u32Buff,FMC_Address10);
 			ReadCodeAtRom0(gParcode3.u32Buff,FMC_Address20);
 			ReadCodeAtRom0(gParcode4.u32Buff,FMC_Address30);
@@ -453,7 +492,7 @@ void MappPowerOn(void)
 			dtMain.U8InitStp++;
 			break;
 		case 13:
-//			LHA7918_Init();
+			LHA7918_Init();
 			dtMain.U8PwrOn=1;
 			dtMain.U8InitStp++;
 			dtMain.LHAInitTmr=0;
@@ -559,16 +598,26 @@ void SetWKxxErrorCode(uint16_t uError,uint8_t Num)
 	Temp=stMenu.MenuNum;
 	stMenu.MenuNum=Num;
 	
+	//used to judge which channel error
+	switch(Num)
+	{
+		case 0:stMenu.ErrorNum|=1;break;
+		case 1:stMenu.ErrorNum|=2;break;
+		case 2:stMenu.ErrorNum|=4;break;
+		case 3:stMenu.ErrorNum|=8;break;
+		default:break;
+	}
+	
 	if(dtMain.uError>0)
 	{
 		uint16_t BitError,BakupOut;
 
-		if(stMenu.u8MenuID==1)
+		if(stMenu.u8MenuID==1 &&dtMain.U8ErrSlip==0)
 			DispWKxxErrorCode(uError-1,Num);
 
-		BakupOut = GetOutputFlag();
+//		BakupOut = GetOutputFlag();
 		
-		SetOutputSwitch(0);
+//		SetOutputSwitch(0);
 
 		SetWKxxAlamFlag(1,Num);
 		
@@ -584,7 +633,6 @@ void SetWKxxErrorCode(uint16_t uError,uint8_t Num)
 					case 2:P_Y3_OUT(1);break;
 					default:P_Y4_OUT(1);break;
 				}
-				
 		}//ERR-2 温度下限报警
 		else if(dtMain.uError==3)
 		{
@@ -650,10 +698,10 @@ void SetWKxxErrorCode(uint16_t uError,uint8_t Num)
 		P_Y3_OUT(0);
 		P_Y4_OUT(0);
 
-		for(uint8_t i=0;i<4;i++)
-			SetWKxxAlamFlag(0,i);
 		
+
 		dtMain.uReset = 0;
+		stMenu.MenuNum=Temp;
 
 	}
 }
