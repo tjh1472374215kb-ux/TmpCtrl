@@ -4,6 +4,7 @@
 void SetControlMode(void)
 {
 	stMenu.MenuClr=1;	
+	LHA_Config_Set();
 }
 
 void SetSensorType(void)

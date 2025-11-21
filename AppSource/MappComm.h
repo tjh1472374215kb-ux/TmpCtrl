@@ -70,4 +70,9 @@ void SetCommBaudrate(void);
 void DoSendData(uint16_t len);
 
 extern void SetErrorCode(uint16_t);
+//tjh
 extern void SetWKxxErrorCode(uint16_t uError,uint8_t Num);
+void SetRxINTmpToFedWFWK(void);
+void DoErrSlipScan(void);
+
+

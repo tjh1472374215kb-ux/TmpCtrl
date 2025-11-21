@@ -416,7 +416,7 @@ void Menu_WKMainShow(void)
 				stMenu.SVSelFlag=1;
 				stMenu.MenuSelFlag=0;
 				stMenu.MenuNum=0;
-//				stMenu.u8Timeout = 20;
+				//stMenu.u8Timeout = 20;
 				stMenu.u8MenuID=MENU_CHANSEL;
 			}
 			break;
@@ -536,19 +536,22 @@ void Menu_ChannelSel(void)
 	switch(GetMsgKeyData())
 	{
 		case KEY_MODE:
-				if(GetMsgKeyCnt()==4){
+			//press MODE to return the MAINSHOW Menu
+			if(GetMsgKeyCnt()==4)
+			{
 				stMenu.MenuSelFlag=0; 	
 				stMenu.SVSelFlag=0;
 				stMenu.MenuClr=1;	
 				stMenu.u8MenuID=MENU_MAINSHOW;
-				}
+			}
+			//to judge press MODE for long or short 
 			if(GetMsgKeyCnt()>LongKey_50)
 			{
 				stMenu.MenuSelFlag=1;
 				stMenu.SVSelFlag=0;
 				stMenu.MenuNum=0;
 			}		
-		break;
+			break;
 
 		case KEY_UP:
 			if(GetMsgKeyCnt()==4)
@@ -558,12 +561,18 @@ void Menu_ChannelSel(void)
 				if(TempCtrlType==TempCtrlWK02)
 				{
 					if(gParcode1.Item.ControlMode==1)
+					{
 						stMenu.MenuNumMax=2;
+					}
 					else 
+					{
 						stMenu.MenuNumMax=1;
+					}
 				}
-				else{//TempCtrlType==TempCtrlWK04
-					switch(gParcode1.Item.ControlMode){
+				else//TempCtrlType==TempCtrlWK04
+				{
+					switch(gParcode1.Item.ControlMode)
+					{
 						case 1:stMenu.MenuNumMax=4;break;
 						case 2:stMenu.MenuNumMax=3;break;
 						case 3:stMenu.MenuNumMax=2;break;
@@ -572,30 +581,45 @@ void Menu_ChannelSel(void)
 						case 6:stMenu.MenuNumMax=4;break;
 						default:break;
 					}
-				}				
-#if TempCtrlType==TempCtrlWK02
+				}			
+				if(TempCtrlType==TempCtrlWK02)
+				{
 					if(stMenu.MenuNum>0 && stMenu.MenuNum<=stMenu.MenuNumMax)
-						stMenu.MenuNum--;
-					else 
-						stMenu.MenuNum=stMenu.MenuNumMax-1;
-#else //TempCtrlType==TempCtrlWK04
-					if(stMenu.MenuNum>0 && stMenu.MenuNum<=stMenu.MenuNumMax)	
-						stMenu.MenuNum--;
-					else 
-						stMenu.MenuNum=stMenu.MenuNumMax-1;
-
-					if(gParcode1.Item.ControlMode>=4)
 					{
-						if(stMenu.MenuNum==1)
-							stMenu.MenuNum--;
-							
-						if(gParcode1.Item.ControlMode==6)
-						{
-							if(stMenu.MenuNum==3)
-								stMenu.MenuNum--;
-						}
+						stMenu.MenuNum--;
 					}
-#endif
+					else
+					{
+						stMenu.MenuNum=stMenu.MenuNumMax-1;
+					}
+				}
+				else	//TempCtrlType==TempCtrlWK04
+				{
+					if(stMenu.MenuNum>0 && stMenu.MenuNum<=stMenu.MenuNumMax)
+					{
+						stMenu.MenuNum--;
+					}
+					else
+					{
+						stMenu.MenuNum=stMenu.MenuNumMax-1;
+					}
+				}
+
+				if(gParcode1.Item.ControlMode>=4)
+				{
+					if(stMenu.MenuNum==1)
+					{
+						stMenu.MenuNum--;
+					}		
+					if(gParcode1.Item.ControlMode==6)
+					{
+						if(stMenu.MenuNum==3)
+						{
+							stMenu.MenuNum--;
+						}
+							
+					}
+				}
 				break;
 			}
 		case KEY_DOWN:
@@ -606,12 +630,18 @@ void Menu_ChannelSel(void)
 				if(TempCtrlType==TempCtrlWK02)
 				{
 					if(gParcode1.Item.ControlMode==1)
+					{
 						stMenu.MenuNumMax=2;
+					}
 					else
+					{
 						stMenu.MenuNumMax=1;
+					}
 				}
-				else{ //TempCtrlType==TempCtrlWK04
-					switch(gParcode1.Item.ControlMode){
+				else	//TempCtrlType==TempCtrlWK04
+				{ 
+					switch(gParcode1.Item.ControlMode)
+					{
 						case 1:stMenu.MenuNumMax=4;break;
 						case 2:stMenu.MenuNumMax=3;break;
 						case 3:stMenu.MenuNumMax=2;break;
@@ -626,15 +656,22 @@ void Menu_ChannelSel(void)
 				if(gParcode1.Item.ControlMode>=4)
 				{
 					if(stMenu.MenuNum==1)
+					{
 						stMenu.MenuNum++;
+					}
+					
 					if(gParcode1.Item.ControlMode==6)
 					{
 						if(stMenu.MenuNum==3)	
+						{
 							stMenu.MenuNum++;
+						}
 					}
 				}
 				if(stMenu.MenuNum==stMenu.MenuNumMax)
+				{
 					stMenu.MenuNum=0;
+				}
 			}
 			break;
 
@@ -655,7 +692,6 @@ void Menu_ChannelSel(void)
 				stMenu.SVValFlag=1;
 				stMenu.TempFlag = 1;
 				stMenu.u8MenuID=MENU_MAINSHOW;
-				
 			}
 		default:
 			break;
@@ -676,16 +712,20 @@ void Menu_MainPswd(void)
 	switch(GetMsgKeyData())
 	{
 		case KEY_MODE:
-			if(GetMsgKeyCnt()==4){
+			if(GetMsgKeyCnt()==4)
+			{
 				stMenu.u8Timeout = 0;
 				stMenu.MenuSelFlag=0;
-				#if TempCtrlType < TempCtrlWK02
+				//tjh
+				if(TempCtrlType<TempCtrlWK02)
+				{
 					stMenu.u8MenuID=MENU_MAINSHOW;
-				#else
-					//tjh
+				}
+				else
+				{
 					stMenu.MenuSelFlag=1;
 					stMenu.u8MenuID=MENU_CHANSEL;
-				#endif
+				}
 			}
 			break;
 		case KEY_ENTER:
@@ -693,65 +733,93 @@ void Menu_MainPswd(void)
 			if(stMenu.u16Pswd==123)
 			{
 				stMenu.u8MenuID=MENU_MAINFUNC;
-#if TempCtrlType<TempCtrlWK02
-				stMenu.u8FuncID = 1;
-				DispMenuFunc(stMenu.u8FuncID);
-#else
-				if(stMenu.MenuNum==0)
-					stMenu.u8FuncID = 0;
-				else 
+
+				if(TempCtrlType<TempCtrlWK02)
+				{
 					stMenu.u8FuncID = 1;
-				DispWKxxMenuFunc(stMenu.u8FuncID,stMenu.MenuNum);
-#endif					
+					DispMenuFunc(stMenu.u8FuncID);
+				}
+				else	//TempCtrlType==TempCtrlWK02/WK04
+				{
+					//to judge which menu shows F-01/F-02 at start
+					if(stMenu.MenuNum==0)
+					{
+						stMenu.u8FuncID = 0;
+					}
+					else
+					{
+						stMenu.u8FuncID = 1;
+					}
+
+					DispWKxxMenuFunc(stMenu.u8FuncID,stMenu.MenuNum);
+				}					
 			}
 			else if(stMenu.u16Pswd==789)
 			{
 				stMenu.u8MenuID=MENU_MAINFUNC;
 				stMenu.u8FuncID = emqPID01Kp;
-#if TempCtrlType<TempCtrlWK02
-				DispMenuFunc(stMenu.u8FuncID);
-#else
-				DispWKxxMenuFunc(stMenu.u8FuncID,stMenu.MenuNum);
-#endif				
+
+				if(TempCtrlType<TempCtrlWK02)
+				{
+					DispMenuFunc(stMenu.u8FuncID);
+				}
+				else
+				{
+					DispWKxxMenuFunc(stMenu.u8FuncID,stMenu.MenuNum);
+				}	
 			}
 			break;
+			
 		case KEY_UP:
-			if(GetMsgKeyCnt()>LongKey_05){
+			if(GetMsgKeyCnt()>LongKey_05)
+			{
 				if(stMenu.u16Pswd<989)
 					stMenu.u16Pswd+=10;
 				else
 					stMenu.u16Pswd=999;
 			}
-			else{
+			else
+			{
 				if(stMenu.u16Pswd<999)
 					stMenu.u16Pswd++;
 				else
 					stMenu.u16Pswd=999;
 			}
-#if TempCtrlType<TempCtrlWK02
+
+			if(TempCtrlType<TempCtrlWK02)
+			{
 				DispMenuPswd(stMenu.u16Pswd);
-#else
+			}
+			else
+			{
 				DispWKxxMenuPswd(stMenu.u16Pswd,stMenu.MenuNum);
-#endif
+			}
 			break;
+			
 		case KEY_DOWN:
-			if(GetMsgKeyCnt()>LongKey_05){
+			if(GetMsgKeyCnt()>LongKey_05)
+			{
 				if(stMenu.u16Pswd>10)
 					stMenu.u16Pswd-=10;
 				else
 					stMenu.u16Pswd=0;
 			}
-			else{
+			else
+			{
 				if(stMenu.u16Pswd>0)
 					stMenu.u16Pswd--;
 			}
-		
-#if TempCtrlType<TempCtrlWK02
+
+			if(TempCtrlType<TempCtrlWK02)
+			{
 				DispMenuPswd(stMenu.u16Pswd);
-#else
+			}
+			else
+			{
 				DispWKxxMenuPswd(stMenu.u16Pswd,stMenu.MenuNum);
-#endif
+			}
 			break;
+			
 		default:
 			break;
 	}
@@ -770,7 +838,8 @@ void Menu_MainFunc(void)
 		case KEY_MODE:
 			if(GetMsgKeyCnt()!=4) break;
 			stMenu.u8Timeout = 0;
-		
+
+			//tjh
 			if(TempCtrlType<TempCtrlWK02)
 			{
 				stMenu.u8MenuID=MENU_MAINSHOW;
@@ -848,91 +917,157 @@ void Menu_MainFunc(void)
 				if(stMenu.u16DatMax>gParcode.u16Buff[emCoolAnlgMax])
 					stMenu.u16DatMax=gParcode.u16Buff[emCoolAnlgMax];
 			}
-#if TempCtrlType<TempCtrlWK02
+
+			//tjh
+			if(TempCtrlType<TempCtrlWK02)
+			{
 				if(stMenu.u8FuncID==emWarnSwitch)
+				{
 					DispMenuNum2(WarnOutSwTab[stMenu.u16Para]);
+				}
 				else
+				{
 					DispShowFrc2(stMenu.u16Para,stMenu.u8DatDot);
-#else
+				}
+			}
+			else
+			{
 				if(stMenu.u8FuncID==emWarnSwitch)
+				{
 					DispWKxxMenuNum2(WarnOutSwTab[stMenu.u16Para],stMenu.MenuNum);
+				}
 				else
+				{
 					DispWKxxFrc2(stMenu.u16Para,stMenu.u8DatDot,stMenu.MenuNum);
-#endif
+				}
+			}		
+			break;	
 			
-			break;		
 		case KEY_UP:
 			if(stMenu.u16Pswd==123)
 			{
+				//to select which FuncID cannot choose according to the series
 				if(stMenu.u8FuncID<emuMnVertion)
+				{
 					stMenu.u8FuncID++;
-#if(TempCtrlType<TempCtrlWK02)
-				if(stMenu.u8FuncID==emInnerTemp2)
-					stMenu.u8FuncID++;
-#else	//TempCtrlType==TempCtrlWK04
-				if(stMenu.u8FuncID==emXRunSwitch)
-					stMenu.u8FuncID+=2;
-				if(stMenu.u8FuncID==emCascadeSwon)
-					stMenu.u8FuncID++;
-				if(stMenu.u8FuncID==emTemperatxUnit)
-					stMenu.u8FuncID++;
-	#if(TempCtrlType==TempCtrlWK04)
-				if(stMenu.u8FuncID==emInnerTemp)
-					stMenu.u8FuncID+=2;
-	#endif
-#endif
+				}
+				
+				//tjh
+				if(TempCtrlType<TempCtrlWK02)
+				{
+					if(stMenu.u8FuncID==emInnerTemp2)
+					{
+						stMenu.u8FuncID++;
+					}
+				}
+				else	//TempCtrlType==TempCtrlWK02/WK04
+				{
+					if(stMenu.u8FuncID==emXRunSwitch)
+					{
+						stMenu.u8FuncID+=2;
+					}
+					if(stMenu.u8FuncID==emCascadeSwon)
+					{
+						stMenu.u8FuncID++;
+					}
+					if(stMenu.u8FuncID==emTemperatxUnit)
+					{
+						stMenu.u8FuncID++;
+					}
+
+					if(TempCtrlType==TempCtrlWK04)
+					{
+						if(stMenu.u8FuncID==emInnerTemp)
+						{
+							stMenu.u8FuncID+=2;
+						}
+					}
+				}
 			}
 			else if(stMenu.u16Pswd==789)
 			{
 				if(stMenu.u8FuncID<emqPID12Kd)
 					stMenu.u8FuncID++;
 			}
-#if TempCtrlType<TempCtrlWK02 
+			if(TempCtrlType<TempCtrlWK02)
+			{
 				DispMenuFunc(stMenu.u8FuncID);
-#else
+			}
+			else
+			{
 				DispWKxxMenuFunc(stMenu.u8FuncID,stMenu.MenuNum);
-#endif
+			}
 			break;
+			
 		case KEY_DOWN:
 			if(stMenu.u16Pswd==123)
 			{
 				if(stMenu.u8FuncID>0)
+				{
 					stMenu.u8FuncID--;
-				
-#if(TempCtrlType<TempCtrlWK02)
-				if(stMenu.u8FuncID==emControlMode)
-					stMenu.u8FuncID++;
-				if(stMenu.u8FuncID==emInnerTemp2)
-					stMenu.u8FuncID--;
-#else 
-				if(stMenu.MenuNum!=0)
+				}
+
+				if(TempCtrlType<TempCtrlWK02)
 				{
 					if(stMenu.u8FuncID==emControlMode)
+					{
 						stMenu.u8FuncID++;
+					}
+					if(stMenu.u8FuncID==emInnerTemp2)
+					{
+						stMenu.u8FuncID--;
+					}
 				}
-				if(stMenu.u8FuncID==emTmpSetLock)
-					stMenu.u8FuncID-=2;
-				if(stMenu.u8FuncID==emCascadeSwon)
-					stMenu.u8FuncID--;
-				if(stMenu.u8FuncID==emTemperatxUnit)
-					stMenu.u8FuncID--;
-	#if(TempCtrlType==TempCtrlWK04)
-				if(stMenu.u8FuncID==emInnerTemp2)
-					stMenu.u8FuncID-=2;
-	#endif
-#endif
+				else	//TempCtrlType==TempCtrlWK02/WK04
+				{
+					if(stMenu.MenuNum)
+					{
+						if(stMenu.u8FuncID==emControlMode)
+						{
+							stMenu.u8FuncID++;
+						}
+					}
+					if(stMenu.u8FuncID==emTmpSetLock)
+					{
+						stMenu.u8FuncID-=2;
+					}
+					if(stMenu.u8FuncID==emCascadeSwon)
+					{
+						stMenu.u8FuncID--;
+					}
+					if(stMenu.u8FuncID==emTemperatxUnit)
+					{
+						stMenu.u8FuncID--;
+					}
+
+					if(TempCtrlType==TempCtrlWK04)
+					{
+						if(stMenu.u8FuncID==emInnerTemp2)
+						{
+							stMenu.u8FuncID-=2;
+						}
+					}
+				}
 			}
+			
 			else if(stMenu.u16Pswd==789)
 			{
 				if(stMenu.u8FuncID>emqPID01Kp)
+				{
 					stMenu.u8FuncID--;
+				}
 			}
-#if TempCtrlType<TempCtrlWK02 
+
+			if(TempCtrlType<TempCtrlWK02)
+			{
 				DispMenuFunc(stMenu.u8FuncID);
-#else
+			}
+			else
+			{
 				DispWKxxMenuFunc(stMenu.u8FuncID,stMenu.MenuNum);
-#endif	
+			}
 			break;
+			
 		default:
 			break;
 	}
@@ -947,36 +1082,53 @@ void Menu_SubFunc(void)
 {
 	stMenu.u8Timeout = 10;
 	
-	switch(GetMsgKeyData()){
+	switch(GetMsgKeyData())
+	{
 		case KEY_MODE:
 			if(GetMsgKeyCnt()!=4) break;
 			stMenu.u8MenuID=MENU_MAINFUNC;
-		
-#if TempCtrlType<TempCtrlWK02 
+
+			if(TempCtrlType<TempCtrlWK02)
+			{
 				DispMenuFunc(stMenu.u8FuncID);
-#else
+			}
+			else
+			{
 				DispWKxxMenuFunc(stMenu.u8FuncID,stMenu.MenuNum);
-#endif		
+			}	
 			break;
+			
 		case KEY_ENTER:
 			if(GetMsgKeyCnt()!=4) break;		
 			stMenu.u8Wait1S = 10;
-		  stMenu.uSetError = 0;
+		  	stMenu.uSetError = 0;
 		
 			SetParameterCode(stMenu.u8FuncID);
-		
-#if TempCtrlType<TempCtrlWK02 
+
+			//tjh
+			if(TempCtrlType<TempCtrlWK02)
+			{
 				if(stMenu.uSetError)
+				{
 					DispMenuEnd(0);
+				}
 				else
+				{
 					DispMenuEnd(1);
-#else
+				}
+			}
+			else
+			{
 				if(stMenu.uSetError)
+				{
 					DispWKxxMenuEnd(0,stMenu.MenuNum);
+				}
 				else
+				{
 					DispWKxxMenuEnd(1,stMenu.MenuNum);
-#endif	
-		
+				}
+			}
+				
 			if(stMenu.u16Pswd==123)
 			{
 				if(stMenu.u8FuncID<emuMnVertion)
@@ -988,6 +1140,8 @@ void Menu_SubFunc(void)
 					stMenu.u8FuncID++;
 			}
 			
+			//tjh
+			//to make sure it can save to ROM whether WF or WK
 			SaveParaToRom();			
 
 			break;
@@ -1009,24 +1163,39 @@ void Menu_SubFunc(void)
 			}
 			if(stMenu.u16Para>stMenu.u16DatMax)
 				stMenu.u16Para=stMenu.u16DatMax;
-			
-#if TempCtrlType<TempCtrlWK02 
-			if(stMenu.u8FuncID==emWarnSwitch)
-				DispMenuNum2(WarnOutSwTab[stMenu.u16Para]);
+
+			if(TempCtrlType<TempCtrlWK02)
+			{
+				if(stMenu.u8FuncID==emWarnSwitch)
+				{
+					DispMenuNum2(WarnOutSwTab[stMenu.u16Para]);
+				}
+				else
+				{
+					DispShowFrc2(stMenu.u16Para,stMenu.u8DatDot);
+				}
+			}
 			else
-				DispShowFrc2(stMenu.u16Para,stMenu.u8DatDot);
-#else
-			if(stMenu.u8FuncID==emCtrlMethod)
-				if(stMenu.u16Para==2)
-					stMenu.u16Para=3;
-				
-			if(stMenu.u8FuncID==emWarnSwitch)
-				DispWKxxMenuNum2(WarnOutSwTab[stMenu.u16Para],stMenu.MenuNum);
-			else
-				DispWKxxFrc2(stMenu.u16Para,stMenu.u8DatDot,stMenu.MenuNum);
-#endif	
-			
+			{
+				if(stMenu.u8FuncID==emCtrlMethod)
+				{
+					if(stMenu.u16Para==2)
+					{
+						stMenu.u16Para=3;
+					}
+				}
+
+				if(stMenu.u8FuncID==emWarnSwitch)
+				{
+					DispWKxxMenuNum2(WarnOutSwTab[stMenu.u16Para],stMenu.MenuNum);
+				}
+				else
+				{
+					DispWKxxFrc2(stMenu.u16Para,stMenu.u8DatDot,stMenu.MenuNum);
+				}
+			}			
 			break;
+			
 		case KEY_DOWN:
 			if(GetIfRWFlag(stMenu.u8FuncID)) 
 				break;
@@ -1038,7 +1207,8 @@ void Menu_SubFunc(void)
 				else
 					stMenu.u16Para = stMenu.u16DatMin;
 			}
-			else if(GetMsgKeyCnt()>LongKey_05){
+			else if(GetMsgKeyCnt()>LongKey_05)
+			{
 				if(stMenu.u16Para>(stMenu.u16DatMin+10))
 					stMenu.u16Para-=10;
 				else
@@ -1051,23 +1221,39 @@ void Menu_SubFunc(void)
 			}
 			if(stMenu.u16Para<stMenu.u16DatMin)
 				stMenu.u16Para=stMenu.u16DatMin;
-			
-			#if TempCtrlType<TempCtrlWK02 
+
+			if(TempCtrlType<TempCtrlWK02)
+			{
 				if(stMenu.u8FuncID==emWarnSwitch)
+				{
 					DispMenuNum2(WarnOutSwTab[stMenu.u16Para]);
+				}
 				else
+				{
 					DispShowFrc2(stMenu.u16Para,stMenu.u8DatDot);
-			#else
+				}
+			}
+			else
+			{
 				if(stMenu.u8FuncID==emCtrlMethod)
+				{
 					if(stMenu.u16Para==2)
+					{
 						stMenu.u16Para=1;
-				
+					}
+				}
+
 				if(stMenu.u8FuncID==emWarnSwitch)
+				{
 					DispWKxxMenuNum2(WarnOutSwTab[stMenu.u16Para],stMenu.MenuNum);
+				}
 				else
+				{
 					DispWKxxFrc2(stMenu.u16Para,stMenu.u8DatDot,stMenu.MenuNum);
-			#endif	
+				}
+			}
 			break;
+			
 		default:
  			break;
 	}
@@ -1088,11 +1274,10 @@ void MappMenu100MS(void)
 		{
 			stMenu.u8MenuID=MENU_MAINFUNC;
 			
-			#if TempCtrlType<TempCtrlWK02 
+			if(TempCtrlType<TempCtrlWK02) 
 				DispMenuFunc(stMenu.u8FuncID);
-			#else		
+			else		
 				DispWKxxMenuFunc(stMenu.u8FuncID,stMenu.MenuNum);
-			#endif
 		}
 	}
 
@@ -1125,43 +1310,56 @@ void MappMenu100MS(void)
 			{
 				stMenu.TempHTmr++;
 				if(stMenu.TempHTmr==20)
+				{
 					stMenu.TempLTmr=0;
-				
-				#if TempCtrlType<TempCtrlWK02
+				}
+				if(TempCtrlType<TempCtrlWK02)
+				{
 					DispShowFrc2(gParcode.Item.TempSetVal,1);
-				#else
+				}
+				else
+				{
 					DispWKxxFrc2(gParcode.Item.TempSetVal,1,stMenu.MenuNum);
-				#endif
+				}
 			}
 			else if(stMenu.TempLTmr<5)
 			{
 				stMenu.TempLTmr++;
 				if(stMenu.TempLTmr==5)
+				{
 					stMenu.TempHTmr=0;
-				
-				#if TempCtrlType<TempCtrlWK02
+				}
+				if(TempCtrlType<TempCtrlWK02)
+				{
 					DispMenuOff2();
 					//added at 2025.07.30
 					SetLockFlag(0);
-				#else
-					DispWKxxMenuOff2(stMenu.MenuNum);
-				#endif		
+				}
+				else
+				{
+					DispWKxxMenuOff2(stMenu.MenuNum);	
+				}
 			}
 		}
-		//This is For WK Series
+		//This is For WK Series--choose which menu do we select
 		else if(stMenu.MenuSelFlag>0)
 		{
-			for(uint8_t i=0;i<4;i++){
-				if(stMenu.MenuNum-i != 0){
+			for(uint8_t i=0;i<4;i++)
+			{
+				if(stMenu.MenuNum-i)
+				{
 					DispWKxxMenuOff1(i);
 					DispWKxxMenuOff2(i);				
 				}
-			}		
+			}	
+			
 			if(stMenu.MenuSelHTmr<20)
 			{
 				stMenu.MenuSelHTmr++;
 				if(stMenu.MenuSelHTmr==20)
+				{
 					stMenu.MenuSelLTmr=0;
+				}
 				
 				switch(stMenu.MenuNum)
 				{
@@ -1176,47 +1374,39 @@ void MappMenu100MS(void)
 			{
 				stMenu.MenuSelLTmr++;
 				if(stMenu.MenuSelLTmr==5)
+				{
 					stMenu.MenuSelHTmr=0;
+				}
 				DispWKxxMenuOff1(stMenu.MenuNum);
 				DispWKxxMenuOff2(stMenu.MenuNum);
 			}			
 		}		
-
+		//This is For WK Series--choose which Set Value was selected
 		else if(stMenu.SVSelFlag>0&&stMenu.uKeySV==0)
 		{	
-			
 			if(stMenu.SVtemp)
 			{
 				stMenu.SVtemp=0;
-#if TempCtrlType<TempCtrlWK02 
-				DispShowFrc2(gParcode.Item.TempSetVal,1);
-#elif TempCtrlType==TempCtrlWK02
-				DispWKxxFrc2(gParcode1.Item.TempSetVal,1,0);
-				if(gParcode1.Item.ControlMode==1)
-					DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
-#else //TempCtrlType==TempCtrlWK04
-				DispWKxxFrc2(gParcode1.Item.TempSetVal,1,0);
-				if(gParcode1.Item.ControlMode<4)
-					DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
-				if(gParcode1.Item.ControlMode!=3)
-					DispWKxxFrc2(gParcode3.Item.TempSetVal,1,2);
-				if(gParcode1.Item.ControlMode==1 || gParcode1.Item.ControlMode==4)
-					DispWKxxFrc2(gParcode4.Item.TempSetVal,1,3);
-#endif
+
+				DispFrc1WFWK();
 			}
 								
 			if(stMenu.SVSelHTmr<5)
 			{
 				stMenu.SVSelHTmr++;
 				if(stMenu.SVSelHTmr==5)
+				{
 					stMenu.SVSelLTmr=0;
+				}
 				DispWKxxFrc2(gParcode.Item.TempSetVal,1,stMenu.MenuNum);	
 			}	
 			else if(stMenu.SVSelLTmr<5)
 			{
 				stMenu.SVSelLTmr++;
 				if(stMenu.SVSelLTmr==5)
+				{
 					stMenu.SVSelHTmr=0;
+				}
 				DispWKxxMenuOff2(stMenu.MenuNum);
 			}				
 		}
@@ -1238,14 +1428,18 @@ void MappMenu100MS(void)
 					{
 						stMenu.StopHTmr++;
 						if(stMenu.StopHTmr==20)
+						{
 							stMenu.StopLTmr=0;
+						}
 						DispShowFrc1(tmpdata,1);
 					}
 					else if(stMenu.StopLTmr<5)
 					{
 						stMenu.StopLTmr++;
 						if(stMenu.StopLTmr==5)
+						{
 							stMenu.StopHTmr=0;
+						}
 						DispMenuOff1();
 					}
 				}
@@ -1263,7 +1457,9 @@ void MappMenu100MS(void)
 					{
 						stMenu.TempHTmr++;
 						if(stMenu.TempHTmr==20)
+						{
 							stMenu.TempLTmr=0;
+						}
 						DispShowFrc2(tmpdata,1);
 						
 					}
@@ -1271,8 +1467,9 @@ void MappMenu100MS(void)
 					{
 						stMenu.TempLTmr++;
 						if(stMenu.TempLTmr==5)
+						{
 							stMenu.TempHTmr=0;
-						
+						}
 						DispMenuOff2();
 					}
 				}
@@ -1286,7 +1483,8 @@ void MappMenu100MS(void)
 				if(stMenu.MenuClr)
 				{
 					stMenu.MenuClr=0;
-					for(uint8_t i=0;i<4;i++){
+					for(uint8_t i=0;i<4;i++)
+					{
 						DispWKxxMenuOff1(i);
 						DispWKxxMenuOff2(i);				
 					}
@@ -1300,7 +1498,9 @@ void MappMenu100MS(void)
 					{
 						stMenu.StopHTmr++;
 						if(stMenu.StopHTmr==20)
+						{
 							stMenu.StopLTmr=0;
+						}
 						
 						DispShowFrc1(tCtrlOutParm.GetTempT1Val,1);		
 					}
@@ -1308,29 +1508,40 @@ void MappMenu100MS(void)
 					{
 						stMenu.StopLTmr++;
 						if(stMenu.StopLTmr==5)
+						{
 							stMenu.StopHTmr=0;
-						
+						}
 						DispMenuOff1();
 					}
 				}
-				else
+				else	//MAINSHOW
 				{
-#if TempCtrlType<TempCtrlWK02 
-					DispShowFrc1(tCtrlOutParm.GetTempT1Val,1);
-				
-#elif TempCtrlType==TempCtrlWK02
-					DispWKxxFrc1(T1TempValue(),1,0);
-					if(gParcode1.Item.ControlMode!=2)
+					if(TempCtrlType<TempCtrlWK02)
+					{
+						DispShowFrc1(tCtrlOutParm.GetTempT1Val,1);
+					}
+					else if(TempCtrlType==TempCtrlWK02)
+					{
+						DispWKxxFrc1(T1TempValue(),1,0);
+						if(gParcode1.Item.ControlMode!=2)
+						{
+							DispWKxxFrc1(T2TempValue(),1,1);
+						}
+					}
+					else
+					{
+						DispWKxxFrc1(T1TempValue(),1,0);
 						DispWKxxFrc1(T2TempValue(),1,1);
-					
-#else //TempCtrlType==TempCtrlWK04
-					DispWKxxFrc1(T1TempValue(),1,0);
-					DispWKxxFrc1(T2TempValue(),1,1);
-					if(gParcode1.Item.ControlMode!=3)
-						DispWKxxFrc1(T3TempValue(),1,2);
-					if(gParcode1.Item.ControlMode!=2 && gParcode1.Item.ControlMode!=3 && gParcode1.Item.ControlMode!=5)
-						DispWKxxFrc1(T4TempValue(),1,3);
-#endif
+						if(gParcode1.Item.ControlMode!=3)
+						{
+							DispWKxxFrc1(T3TempValue(),1,2);
+						}
+						if(gParcode1.Item.ControlMode!=2 && gParcode1.Item.ControlMode!=3
+							&& gParcode1.Item.ControlMode!=5)
+						{
+							DispWKxxFrc1(T4TempValue(),1,3);
+						}
+					}
 				}
 				
 				if(GetInnerTempFlag()>0)
@@ -1340,67 +1551,74 @@ void MappMenu100MS(void)
 					{
 						stMenu.TempHTmr++;
 						if(stMenu.TempHTmr==20)
+						{
 							stMenu.TempLTmr=0;
-#if TempCtrlType<TempCtrlWK02 				
-						DispShowFrc2(gParcode.Item.InnerTemp,1);
-#elif TempCtrlType==TempCtrlWK02 
-						if(GetInnerTempFlag()==1)
-							DispWKxxFrc2(gParcode1.Item.InnerTemp,1,0);
-						if(GetInnerTempFlag()==2)
-							DispWKxxFrc2(gParcode2.Item.InnerTemp,1,1);
-						if(GetInnerTempFlag()==3){
-							DispWKxxFrc2(gParcode1.Item.InnerTemp,1,0);
-							DispWKxxFrc2(gParcode2.Item.InnerTemp,1,1);
 						}
-#endif
+		
+						if(TempCtrlType<TempCtrlWK02)
+						{
+							DispShowFrc2(gParcode.Item.InnerTemp,1);
+						}
+						else if(TempCtrlType==TempCtrlWK02)
+						{
+							if(GetInnerTempFlag()==1)
+							{
+								DispWKxxFrc2(gParcode1.Item.InnerTemp,1,0);
+							}
+							if(GetInnerTempFlag()==2)
+							{
+								DispWKxxFrc2(gParcode2.Item.InnerTemp,1,1);
+							}
+							if(GetInnerTempFlag()==3)
+							{
+								DispWKxxFrc2(gParcode1.Item.InnerTemp,1,0);
+								DispWKxxFrc2(gParcode2.Item.InnerTemp,1,1);
+							}
+						}
 					}
 					else if(stMenu.TempLTmr<5)
 					{
 						stMenu.TempLTmr++;
 						if(stMenu.TempLTmr==5)
+						{
 							stMenu.TempHTmr=0;
-#if TempCtrlType<TempCtrlWK02
-						DispMenuOff2();
-#elif TempCtrlType==TempCtrlWK02
-						if(GetInnerTempFlag()==1)
-							DispWKxxMenuOff2(0);
-						if(GetInnerTempFlag()==2)
-							DispWKxxMenuOff2(1);
-						if(GetInnerTempFlag()==3){
-							DispWKxxMenuOff2(0);
-							DispWKxxMenuOff2(1);
 						}
-#endif
+
+						if(TempCtrlType<TempCtrlWK02)
+						{
+							DispMenuOff2();
+						}
+						else if(TempCtrlType==TempCtrlWK02)
+						{
+							if(GetInnerTempFlag()==1)
+							{
+								DispWKxxMenuOff2(0);
+							}
+							if(GetInnerTempFlag()==2)
+							{
+								DispWKxxMenuOff2(1);
+							}
+							if(GetInnerTempFlag()==3)
+							{
+								DispWKxxMenuOff2(0);
+								DispWKxxMenuOff2(1);
+
+							}
+						}
 					}
 				}
 				else
 				{
-#if TempCtrlType<TempCtrlWK02 
-						DispShowFrc2(gParcode.Item.TempSetVal,1);
-#elif TempCtrlType==TempCtrlWK02
-						DispWKxxFrc2(gParcode1.Item.TempSetVal,1,0);
-						if(gParcode1.Item.ControlMode==1)
-							DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
-#else //TempCtrlType==TempCtrlWK04 
-						DispWKxxFrc2(gParcode1.Item.TempSetVal,1,0);
-						if(gParcode1.Item.ControlMode<4)
-							DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
-						if(gParcode1.Item.ControlMode!=3)
-							DispWKxxFrc2(gParcode3.Item.TempSetVal,1,2);
-						if(gParcode1.Item.ControlMode==1 || gParcode1.Item.ControlMode==4)
-							DispWKxxFrc2(gParcode4.Item.TempSetVal,1,3);
-#endif
+					DispFrc2WFWK();
 				}
 			}
 		}
 	}
-
 	/*判断是否error
 		1.Yes:判断是否是菜单选择-->Yes:菜单选择闪烁
 				-->判断是否返回主显示-->YES:
 		2.
 	 */
-	
 	else
 	{
 		if(dtMain.uError>0)
@@ -1409,7 +1627,7 @@ void MappMenu100MS(void)
 			{
 				for(uint8_t i=0;i<4;i++)
 				{
-					if(stMenu.MenuNum-i != 0)
+					if(stMenu.MenuNum-i)
 					{
 						DispWKxxMenuOff1(i);
 						DispWKxxMenuOff2(i);				
@@ -1419,7 +1637,9 @@ void MappMenu100MS(void)
 				{
 					stMenu.MenuSelHTmr++;
 					if(stMenu.MenuSelHTmr==20)
+					{
 						stMenu.MenuSelLTmr=0;
+					}
 					
 					switch(stMenu.MenuNum)
 					{
@@ -1434,75 +1654,100 @@ void MappMenu100MS(void)
 				{
 					stMenu.MenuSelLTmr++;
 					if(stMenu.MenuSelLTmr==5)
+					{
 						stMenu.MenuSelHTmr=0;
+					}
 					DispWKxxMenuOff1(stMenu.MenuNum);
 					DispWKxxMenuOff2(stMenu.MenuNum);
 				}			
 			}	
-/**/
 			if(stMenu.u8MenuID==MENU_MAINSHOW)
-			{
-#if TempCtrlType<TempCtrlWK02 
-//				DispShowFrc1(tCtrlOutParm.GetTempT1Val,1);
-				
-#elif TempCtrlType==TempCtrlWK02
-				if((stMenu.ErrorNum&1) != 1)
-					DispWKxxFrc1(T1TempValue(),1,0);
-				
-				if(gParcode1.Item.ControlMode!=2)
+			{		
+				if(TempCtrlType==TempCtrlWK02)
 				{
-					if((stMenu.ErrorNum&2) != 2)
+					//PV
+					if((stMenu.ErrorNum&1)==0)
+					{
+						DispWKxxFrc1(T1TempValue(),1,0);
+					}
+					
+					if(gParcode1.Item.ControlMode!=2)
+					{
+						if((stMenu.ErrorNum>>1&1)==0)
+						{
+							DispWKxxFrc1(T2TempValue(),1,1);
+						}
+					}
+					//SV
+					if((stMenu.ErrorNum&1)==0)
+					{
+						DispWKxxFrc2(gParcode1.Item.TempSetVal,1,0);
+					}
+					if(gParcode1.Item.ControlMode==1)
+					{
+						if((stMenu.ErrorNum>>1&1)==0)
+						{
+							DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
+						}
+					}
+				}
+
+				if(TempCtrlType==TempCtrlWK04)
+				{
+					//PV
+					if((stMenu.ErrorNum&1)==0)
+					{
+						DispWKxxFrc1(T1TempValue(),1,0);
+					}
+					if((stMenu.ErrorNum>>1&1)==0)
+					{
 						DispWKxxFrc1(T2TempValue(),1,1);
-				}	
-#else //TempCtrlType==TempCtrlWK04
-				if((stMenu.ErrorNum&1) != 1)
-					DispWKxxFrc1(T1TempValue(),1,0);
-				if((stMenu.ErrorNum&2) != 2)
-					DispWKxxFrc1(T2TempValue(),1,1);
-				if(gParcode1.Item.ControlMode!=3)
-				{
-					if((stMenu.ErrorNum&4) != 4)
-						DispWKxxFrc1(T3TempValue(),1,2);
-				}
-				if(gParcode1.Item.ControlMode!=2 && gParcode1.Item.ControlMode!=3 && gParcode1.Item.ControlMode!=5)
-				{
-					if((stMenu.ErrorNum&8) != 8)
-						DispWKxxFrc1(T4TempValue(),1,3);
-				}
+					}
+					
+					if(gParcode1.Item.ControlMode!=3)
+					{
+						if((stMenu.ErrorNum>>2&1)==0)
+						{
+							DispWKxxFrc1(T3TempValue(),1,2);
+						}
+					}
+					if(gParcode1.Item.ControlMode!=2 && gParcode1.Item.ControlMode!=3 
+						&& gParcode1.Item.ControlMode!=5)
+					{
+						if((stMenu.ErrorNum>>3&1)==0)
+						{
+							DispWKxxFrc1(T4TempValue(),1,3);
+						}
+					}
 
-#endif	
+					//SV
+					if((stMenu.ErrorNum&1)==0)
+					{
+						DispWKxxFrc2(gParcode1.Item.TempSetVal,1,0);
+					}
+					if(gParcode1.Item.ControlMode<4)
+					{
+						if((stMenu.ErrorNum>>1&1)==0)
+						{
+							DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
 
-
-
-#if TempCtrlType<TempCtrlWK02 
-				DispShowFrc2(gParcode.Item.TempSetVal,1);
-#elif TempCtrlType==TempCtrlWK02
-				if((stMenu.ErrorNum&1) != 1)
-					DispWKxxFrc2(gParcode1.Item.TempSetVal,1,0);
-				if(gParcode1.Item.ControlMode==1)
-				{
-					if((stMenu.ErrorNum&2) != 2)
-						DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
+						}
+					}
+					if(gParcode1.Item.ControlMode!=3)
+					{
+						if((stMenu.ErrorNum>>2&1)==0)
+						{
+							DispWKxxFrc2(gParcode3.Item.TempSetVal,1,2);
+						}
+					}
+					if(gParcode1.Item.ControlMode==1 || gParcode1.Item.ControlMode==4)
+					{
+						if((stMenu.ErrorNum>>3&1)==0)
+						{
+							DispWKxxFrc2(gParcode4.Item.TempSetVal,1,3);
+						}
+					}
 				}
-#else //TempCtrlType==TempCtrlWK04 
-				if((stMenu.ErrorNum&1) != 1)
-					DispWKxxFrc2(gParcode1.Item.TempSetVal,1,0);
-				if(gParcode1.Item.ControlMode<4)
-				{
-					if((stMenu.ErrorNum&2) != 2)
-						DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
-				}
-				if(gParcode1.Item.ControlMode!=3)
-				{
-					if((stMenu.ErrorNum&4) != 4)
-						DispWKxxFrc2(gParcode3.Item.TempSetVal,1,2);
-				}
-				if(gParcode1.Item.ControlMode==1 || gParcode1.Item.ControlMode==4)
-				{
-					if((stMenu.ErrorNum&8) != 8)
-						DispWKxxFrc2(gParcode4.Item.TempSetVal,1,3);
-				}
-#endif
 			}
 		}
 	}
@@ -1560,22 +1805,62 @@ void MenuTime1000MS(void)
 		{
 			stMenu.TempFlag = 0;
 
-			#if TempCtrlType<TempCtrlWK02
+			if(TempCtrlType<TempCtrlWK02)
+			{
 				DispShowFrc2(gParcode.Item.TempSetVal,1);
 				//added at 2025.09.18 xts
 				if(gParcode.Item.TmpSetLock==1)
 					SetLockFlag(1);
 				else
-					SetLockFlag(0);			
-			#else
+					SetLockFlag(0);	
+			}
+			else
+			{
 				DispWKxxFrc2(gParcode.Item.TempSetVal,1,stMenu.MenuNum);
 				stMenu.SVValFlag=0;
 				stMenu.u8MenuID=MENU_MAINSHOW;
-			#endif
-			
-			
+			}
 		}
 	}
+}
+
+void DispFrc1WFWK(void)
+{
+#if TempCtrlType<TempCtrlWK02 
+	DispShowFrc2(gParcode.Item.TempSetVal,1);
+#elif TempCtrlType==TempCtrlWK02
+	DispWKxxFrc2(gParcode1.Item.TempSetVal,1,0);
+	if(gParcode1.Item.ControlMode==1)
+		DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
+#else //TempCtrlType==TempCtrlWK04
+	DispWKxxFrc2(gParcode1.Item.TempSetVal,1,0);
+	if(gParcode1.Item.ControlMode<4)
+		DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
+	if(gParcode1.Item.ControlMode!=3)
+		DispWKxxFrc2(gParcode3.Item.TempSetVal,1,2);
+	if(gParcode1.Item.ControlMode==1 || gParcode1.Item.ControlMode==4)
+		DispWKxxFrc2(gParcode4.Item.TempSetVal,1,3);
+#endif	
+}
+
+void DispFrc2WFWK(void)
+{
+#if TempCtrlType<TempCtrlWK02 
+	DispShowFrc2(gParcode.Item.TempSetVal,1);
+#elif TempCtrlType==TempCtrlWK02
+	DispWKxxFrc2(gParcode1.Item.TempSetVal,1,0);
+	if(gParcode1.Item.ControlMode==1)
+		DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
+#else //TempCtrlType==TempCtrlWK04 
+	DispWKxxFrc2(gParcode1.Item.TempSetVal,1,0);
+	if(gParcode1.Item.ControlMode<4)
+		DispWKxxFrc2(gParcode2.Item.TempSetVal,1,1);
+	if(gParcode1.Item.ControlMode!=3)
+		DispWKxxFrc2(gParcode3.Item.TempSetVal,1,2);
+	if(gParcode1.Item.ControlMode==1 || gParcode1.Item.ControlMode==4)
+		DispWKxxFrc2(gParcode4.Item.TempSetVal,1,3);
+#endif
+
 }
 /************************************************************
 *function		: MappMenu_Init

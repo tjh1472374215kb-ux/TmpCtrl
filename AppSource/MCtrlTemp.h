@@ -19,7 +19,7 @@ typedef struct
 	int16_t	dTDecMax;
 	int16_t	dCalcMax;
 	int16_t	dRemaind;
-	int16_t	qTTimeDt;
+	int16_t	qTTimeDt;				//时间微分
 	
 	int16_t	Equation;
 	uint32_t MaxTmpPU;

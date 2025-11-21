@@ -401,7 +401,7 @@ void MappIOAdcFunc(void)
     
     if(!LHA_MISO_I)
     {
-//        ReadTC1Data();
+        ReadTC1Data();
         
         tTestData.Item.T1Value = (uint16_t)LHAData.RawDataLB[0];
     }

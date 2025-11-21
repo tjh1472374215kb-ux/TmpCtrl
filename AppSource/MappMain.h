@@ -31,11 +31,10 @@ typedef struct{
 	uint16_t uWarning;
 	uint16_t uReset;
 	uint16_t uIndex;
+	
 	uint16_t uCheckR1;
 	uint16_t uCheckR2;
 	uint16_t strBuf[64];
-
-
 }tMainPara;
 
 extern tMainPara dtMain;

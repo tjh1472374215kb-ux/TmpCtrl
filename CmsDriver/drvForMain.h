@@ -183,17 +183,17 @@
 #define P_X1_IN			(PORT->P3&0x01)
 #define P_X2_IN			(PORT->P3&0x02)
 
-//tjh
-#define P_Y1_OUT(x)		;	
+#define P_Y1_OUT(x)		;
 #define P_Y2_OUT(x)		;
 #define P_Y3_OUT(x)		;
 #define P_Y4_OUT(x)		;
 
 #define LHA_CS1_H   ;
 #define LHA_CS1_L   ;
-										;
+
 #define LHA_CS2_H   ;
 #define LHA_CS2_L   ;
+
 
 #endif
 

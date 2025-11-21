@@ -16,7 +16,7 @@
 
 CtrlOut_PARM tCtrlOutParm;
 
-//added at 2025.11.04
+//added at 2025.11.04 tjh
 CtrlOut_PARM tCtrlOutParmWKxx[4];
 //CtrlOut_PARM tCtrlOutParm1;
 //CtrlOut_PARM tCtrlOutParm2;
@@ -308,9 +308,9 @@ void CalcHeatTmpOutput(void)
 			SetErrorCode(5);
 		}
 	}
-		
-	CalcTempRamp(&tHeatRamp);
 	
+	CalcTempRamp(&tHeatRamp);
+
 //-------------------added at 2025.08.22-xts---------------------
 	tmpErr = tHeatRamp.qOutTmp-tHeatRamp.qFedTmp;
 

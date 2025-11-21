@@ -11,8 +11,8 @@ typedef struct{
 	uint8_t u8Timeout;
 	uint8_t u8DatDot;
 	uint8_t LockFlag;
-	uint8_t TempFlag;
-	
+	uint8_t TempFlag;				//SV慢闪--修改SV
+		
 	//2025.10.18 tjh
 	uint8_t MenuNum;				//WK系列的菜单序号：0~3
 	uint8_t MenuSelFlag;			//菜单通道选择标志位
@@ -21,7 +21,7 @@ typedef struct{
 	uint8_t MenuNumMax;				//通道数量最大值
 	uint8_t MenuClr;
 	uint8_t SVtemp;					//SV通道选择时保证其他SV亮
-	uint8_t ErrorNum;
+	uint8_t ErrorNum;				//0000~1111，哪一位=1代表Tn报错
 	
 	uint8_t u8DatSave;
 	uint8_t uSetError;
@@ -66,6 +66,9 @@ void Menu_SubFunc(void);
 //2025.10.20 tjh
 void Menu_WKMainShow(void);
 void Menu_ChannelSel(void);
+void DispFrc1WFWK(void);
+void DispFrc2WFWK(void);
+
 
 
 
