@@ -8,3 +8,9 @@
 .\objects\drvforpanel.o: ..\CmsDevice\CMSIS\cmsis_armcc.h
 .\objects\drvforpanel.o: ..\CmsDevice\CMSIS\core_cmFunc.h
 .\objects\drvforpanel.o: ..\CmsDevice\system_CMS32M67xx.h
+.\objects\drvforpanel.o: ..\AppSource\MappShow.h
+.\objects\drvforpanel.o: ..\AppSource\MainDefine.h
+.\objects\drvforpanel.o: ..\CmsDriver\drvForMain.h
+.\objects\drvforpanel.o: ..\AppSource\MappMenu.h
+.\objects\drvforpanel.o: ..\AppSource\MainDefine.h
+.\objects\drvforpanel.o: ..\CmsDriver\drvForMain.h

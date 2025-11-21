@@ -9,3 +9,6 @@
 .\objects\mappcode.o: ..\CmsDevice\CMSIS\cmsis_armcc.h
 .\objects\mappcode.o: ..\CmsDevice\CMSIS\core_cmFunc.h
 .\objects\mappcode.o: ..\CmsDevice\system_CMS32M67xx.h
+.\objects\mappcode.o: ..\AppSource\MappMenu.h
+.\objects\mappcode.o: ..\AppSource\MainDefine.h
+.\objects\mappcode.o: ..\CmsDriver\drvForMain.h

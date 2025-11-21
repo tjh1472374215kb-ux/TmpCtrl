@@ -33,15 +33,23 @@ int main(void)
 	TMRConfiguration();
 	
 	GPIOConfiguration();
-	UARTConfiguration();
+//	UARTConfiguration();
 	
-	ADCConfiguration();
-	CCPConfiguration();
+//	ADCConfiguration();
+//	CCPConfiguration();
 
 	NVICConfiguration();
-	
-	DispShowFrc1(1234,1);
-	DispShowFrc2(5678,1);
+
+	MappMenu_Init();
+
+//	#if TempCtrlType<TempCtrlWK02
+//	DispShowFrc1(1234,1);
+//	DispShowFrc2(5678,1);
+//	#else 
+//	DispWKxxFrc1(1234,1,1);
+//	DispWKxxFrc2(5678,1,1);
+//	#endif
+
 
 	//DispShowLedx(0x08);
 	
@@ -50,47 +58,46 @@ int main(void)
 	dtMain.U8InitDly=200;
 	
 //-------------------------Test Function----------------------------------
-
-	tTestPara.MTestStep = 1;
-
-	while(1)
-	{
-		if(tTestPara.MTestStep==0)
-		{
-			break;
-		}
-		else
-		{
-			if(tTestPara.MTestStep>1)
-				DoModbusScan();
-
-			if(tTestPara.MTestStep>2)
-				MappIOCntFunc();
-			
-			if(dtSysTime.uTimeTick>0)
-			{
-				dtSysTime.uTimeTick=0;
-				dtSysTime.uTimeStep++;
-
-				MappUxComTime();
-				
-				MappMTestFunc();
-				
-				if(dtSysTime.uTimeStep==1)
-					MappTimeCnt();
-				else if(dtSysTime.uTimeStep==2)
-					DoLedKeyScan();
-				else if(dtSysTime.uTimeStep==3)
-				{
-					//MappUxComTime();
-				}
-				else
-				{
-					dtSysTime.uTimeStep = 0;
-				}
-			}
-		}
-	}
+//	tTestPara.MTestStep = 1;
+//
+//	while(1)
+//	{
+//		if(tTestPara.MTestStep==0)
+//		{
+//			break;
+//		}
+//		else
+//		{
+//			if(tTestPara.MTestStep>1)
+//				DoModbusScan();
+//
+//			if(tTestPara.MTestStep>2)
+//				MappIOCntFunc();
+//			
+//			if(dtSysTime.uTimeTick>0)
+//			{
+//				dtSysTime.uTimeTick=0;
+//				dtSysTime.uTimeStep++;
+//
+//				MappUxComTime();
+//				
+//				MappMTestFunc();
+//				
+//				if(dtSysTime.uTimeStep==1)
+//					MappTimeCnt();
+//				else if(dtSysTime.uTimeStep==2)
+//					DoLedKeyScan();
+//				else if(dtSysTime.uTimeStep==3)
+//				{
+//					//MappUxComTime();
+//				}
+//				else
+//				{
+//					dtSysTime.uTimeStep = 0;
+//				}
+//			}
+//		}
+//	}
 
 //--------------------------Power on----------------------------------
 	while(1)
@@ -105,7 +112,7 @@ int main(void)
 				if(dtSysTime.uTimeStep&0x01)
 				{
 					MappPowerOn();
-					DoLedKeyScan();
+//					DoLedKeyScan();
 				}
 
 				if(dtSysTime.uTimeStep&0x03)
@@ -120,10 +127,11 @@ int main(void)
 			break;
 		}
 	}
-
+	
 //-----------------------MainLoop----------------------------------------
 	while(1)
 	{
+		
 	#if (TempCtrlType>=TempCtrlWF72R)
 		DoModbusScan();
 	#endif
@@ -133,18 +141,26 @@ int main(void)
 			dtSysTime.uTimeTick=0;
 			dtSysTime.uTimeStep++;
 
-			MappUxComTime();
+//			MappUxComTime();
 
 			if(dtMain.uError==0)
-				DoXnScanLoop();
+//				DoXnScanLoop();
 			
 			if(dtSysTime.uTimeStep&0x01)
 			{
+				#if TempCtrlType<=TempCtrlWF96R
 				DoLedKeyScan();
+				#else
+				DoWKxxLedKeyScan();
+				#endif
 			}
 			else
 			{
+				#if TempCtrlType<=TempCtrlWF96R
 				DoLedBitScan();
+				#else 
+				DoWKxxBitScan();
+				#endif 
 			}
 
 			if(dtSysTime.uTimeStep==1)
@@ -166,58 +182,58 @@ int main(void)
 			}
 		}
 		
-		if(dtMain.uError>0)
+		if(dtMain.uError>1)
 		{
 			DoWarnAutoReset();
 
-			if(dtSysTime.u810MS)
-			{
-				dtSysTime.u810MS=0;
+//			if(dtSysTime.u810MS)
+//			{
+//				dtSysTime.u810MS=0;
 
-				/* ADC数据更新 */
-                ADCPanelUpdate();       //2025.9.19 by
-			}
-			
-			if(dtSysTime.u8100MS>0)
-			{
-				dtSysTime.u8100MS=0;
-				
-				//if(dtMain.uError==1)
-				MappMenu100MS();
+//				/* ADC数据更新 */
+////         ADCPanelUpdate();       //2025.9.19 by
+//			}
+//			
+//			if(dtSysTime.u8100MS>0)
+//			{
+//				dtSysTime.u8100MS=0;
+//				
+//				//if(dtMain.uError==1)
+//				MappMenu100MS();
 
-				/* 计算温度值 */
-                CalcTempValue();       //2025.9.19 by
-				
-				SetRxINTmpToFed(T1TempValue());
+//				/* 计算温度值 */
+//                CalcTempValue();       //2025.9.19 by
+//				
+//				SetRxINTmpToFed(T1TempValue());
 
-				SetRxINTmpToSub(T2TempValue());
-			}
+//				SetRxINTmpToSub(T2TempValue());
+//			}
 
-			if(dtSysTime.u81000MS>0)
-			{
-				dtSysTime.u81000MS=0;
+//			if(dtSysTime.u81000MS>0)
+//			{
+//				dtSysTime.u81000MS=0;
 
-				//DoMainCtrlLoop();
-                
-				if(stMenu.u8MenuID==1)
-				{
-					if(dtMain.U8ErrSlip)
-					{
-						dtMain.U8ErrSlip=0;
-						DispErrorCode(dtMain.uError-1);
-					}
-					else{
-						dtMain.U8ErrSlip=1;
-						DispErrorCode(0xefff);
-					}
-				}
-			}
-			//Press Reset Key
-			if(GetMsgKeyData()==KEY_ENTER&&GetMsgKeyCnt()>100)
-			{
-				if(gParcode.Item.WarnReset==2)
-					SetErrorCode(0);
-			}
+//				//DoMainCtrlLoop();
+//                
+//				if(stMenu.u8MenuID==1)
+//				{
+//					if(dtMain.U8ErrSlip)
+//					{
+//						dtMain.U8ErrSlip=0;
+//						DispErrorCode(dtMain.uError-1);
+//					}
+//					else{
+//						dtMain.U8ErrSlip=1;
+//						DispErrorCode(0xefff);
+//					}
+//				}
+//			}
+//			//Press Reset Key
+//			if(GetMsgKeyData()==KEY_ENTER&&GetMsgKeyCnt()>100)
+//			{
+//				if(gParcode.Item.WarnReset==2)
+//					SetErrorCode(0);
+//			}
 		}
 		else
 		{
@@ -225,10 +241,10 @@ int main(void)
 			{
 				dtSysTime.u810MS=0;
 
-				Do485Time10MS();
+				//Do485Time10MS();
 
 				/* ADC数据更新 */
-                ADCPanelUpdate();       //2025.9.19 by
+//        ADCPanelUpdate();       //2025.9.19 by
 			}
 
 			if(dtSysTime.u8100MS)
@@ -236,13 +252,13 @@ int main(void)
 				dtSysTime.u8100MS=0;
 				
 				MappMenu100MS();
-
-				/* 计算温度值 */
-                CalcTempValue();       //2025.9.19 by
 				
-				SetRxINTmpToFed(T1TempValue());
+				/* 计算温度值 */
+//          CalcTempValue();       //2025.9.19 by
+				
+				//SetRxINTmpToFed(T1TempValue());
 
-				SetRxINTmpToSub(T2TempValue());
+				//SetRxINTmpToSub(T2TempValue());
 			}
 
 			if(dtSysTime.u81000MS)
@@ -302,6 +318,7 @@ void MappPowerOn(void)
 				MappMenu_Init();
 
 			//Test Function Define...
+				
 				//SetParaDefault();
 				dtMain.U8InitStp=1;
 			}
@@ -310,8 +327,13 @@ void MappPowerOn(void)
 		{
 			uint16_t tmpdata;
 			
-			ReadCodeAtRom0(gParcode.u32Buff);
+			ReadCodeAtRom0(gParcode1.u32Buff,FMC_Address0);
 
+			ReadCodeAtRom0(gParcode2.u32Buff,FMC_Address10);
+			ReadCodeAtRom0(gParcode2.u32Buff,FMC_Address10);
+			ReadCodeAtRom0(gParcode3.u32Buff,FMC_Address20);
+			ReadCodeAtRom0(gParcode4.u32Buff,FMC_Address30);
+			
 			tmpdata=GetParaChkSum(gParcode.u16Buff);
 
 			if(tmpdata==gParcode.Item.uCheckSum0)
@@ -326,20 +348,50 @@ void MappPowerOn(void)
 			break;
 		case 2:
 		{
-			uint16_t ui;
-			ParCode tmpcode;
-			
-			ReadCodeAtRom1(tmpcode.u32Buff);
+			uint16_t ui;		
+			ParCode tmpcode[4];
 
+			ReadCodeAtRom1(tmpcode[0].u32Buff,FMC_Address1);
 			for(ui=0;ui<ParmMaxBuff;ui++)
 			{
-				if(gParcode.u32Buff[ui]!=tmpcode.u32Buff[ui])
+				if(gParcode1.u32Buff[ui]!=tmpcode[0].u32Buff[ui])
 					break;
 			}
-
 			if(ui<ParmMaxBuff)
 			{
-				SaveCodeAtRom1(gParcode.u32Buff);
+				SaveCodeAtRom1(gParcode1.u32Buff,FMC_Address1);
+			}
+			
+			ReadCodeAtRom1(tmpcode[1].u32Buff,FMC_Address11);
+			for(ui=0;ui<ParmMaxBuff;ui++)
+			{
+				if(gParcode2.u32Buff[ui]!=tmpcode[1].u32Buff[ui])
+					break;
+			}
+			if(ui<ParmMaxBuff)
+			{
+				SaveCodeAtRom1(gParcode2.u32Buff,FMC_Address11);
+			}	
+			ReadCodeAtRom1(tmpcode[2].u32Buff,FMC_Address21);
+			for(ui=0;ui<ParmMaxBuff;ui++)
+			{
+				if(gParcode3.u32Buff[ui]!=tmpcode[2].u32Buff[ui])
+					break;
+			}
+			if(ui<ParmMaxBuff)
+			{
+				SaveCodeAtRom1(gParcode3.u32Buff,FMC_Address21);
+			}
+
+			ReadCodeAtRom1(tmpcode[3].u32Buff,FMC_Address31);
+			for(ui=0;ui<ParmMaxBuff;ui++)
+			{
+				if(gParcode4.u32Buff[ui]!=tmpcode[3].u32Buff[ui])
+					break;
+			}
+			if(ui<ParmMaxBuff)
+			{
+				SaveCodeAtRom1(gParcode4.u32Buff,FMC_Address31);
 			}
 			dtMain.U8InitStp=4;
 		}
@@ -348,27 +400,26 @@ void MappPowerOn(void)
 		{
 			uint16_t tmpdata;
 			
-			ReadCodeAtRom1(gParcode.u32Buff);
-
 			tmpdata=GetParaChkSum(gParcode.u16Buff);
 
 			if(tmpdata==gParcode.Item.uCheckSum0)
-			{
-				SaveCodeAtRom0(gParcode.u32Buff);
-
+			{	
+				SaveCodeAtRom0(gParcode1.u32Buff,FMC_Address0);
+				SaveCodeAtRom0(gParcode2.u32Buff,FMC_Address10);
+				SaveCodeAtRom0(gParcode3.u32Buff,FMC_Address20);
+				SaveCodeAtRom0(gParcode4.u32Buff,FMC_Address30);
+				
 				dtMain.U8InitStp=4;
 			}
 			else
 			{
-				SetErrorCode(1);
-
+//				SetErrorCode(1);
 				dtMain.U8InitStp=11;
 			}
-			
 		}
 			break;
 		case 4:
-			//NVICConfiguration();
+			NVICConfiguration();
 			dtMain.U8InitStp++;
 			break;
 		case 5:
@@ -395,11 +446,11 @@ void MappPowerOn(void)
 			dtMain.U8InitStp++;
 			break;
 		case 12:							//2025.8.22
-			InitPidParm();
+			//InitPidParm();
 			dtMain.U8InitStp++;
 			break;
 		case 13:
-			LHA7918_Init();
+//			LHA7918_Init();
 			dtMain.U8PwrOn=1;
 			dtMain.U8InitStp++;
 			dtMain.LHAInitTmr=0;
@@ -523,6 +574,6 @@ void SysTick_Handler(void)
 ***********************************************************************************************************************/
 void LVI_IRQHandler(void)
 {
-	SaveParaToRom();
+//	SaveParaToRom();
 }
 

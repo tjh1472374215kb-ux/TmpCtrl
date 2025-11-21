@@ -42,13 +42,40 @@ void SetParameterCode(uint16_t uitem)
 		tmpParm = gParcode.u16Buff[uitem];
 
 		gParcode.u16Buff[uitem] = stMenu.u16Para;
+		if(stMenu.u8FuncID == emControlMode||
+			(stMenu.u8FuncID >= emuCommAddr&&stMenu.u8FuncID<emuRstDefault))
+		{
+			gParcode1.u16Buff[uitem] = stMenu.u16Para;
+			gParcode2.u16Buff[uitem] = stMenu.u16Para;
+			gParcode3.u16Buff[uitem] = stMenu.u16Para;
+			gParcode4.u16Buff[uitem] = stMenu.u16Para;
+		}
 		
 		((void(*)(void))(MenuSettingFunc[uitem]))();
 
 		if(stMenu.uSetError>0)
+		{
 			gParcode.u16Buff[uitem] = tmpParm;
-			
+			if(stMenu.u8FuncID == emControlMode||
+				(stMenu.u8FuncID >= emuCommAddr&&stMenu.u8FuncID<emuRstDefault))
+			{
+				gParcode1.u16Buff[uitem] = stMenu.u16Para;
+				gParcode2.u16Buff[uitem] = stMenu.u16Para;
+				gParcode3.u16Buff[uitem] = stMenu.u16Para;
+				gParcode4.u16Buff[uitem] = stMenu.u16Para;
+			}			
+		}
+		
 		gParcode.Item.uCheckSum0=GetParaChkSum(gParcode.u16Buff);
+		
+		if(stMenu.u8FuncID == emControlMode||
+			(stMenu.u8FuncID >= emuCommAddr&&stMenu.u8FuncID<emuRstDefault))
+		{
+			gParcode1.Item.uCheckSum0=GetParaChkSum(gParcode1.u16Buff);
+			gParcode2.Item.uCheckSum0=GetParaChkSum(gParcode2.u16Buff);
+			gParcode3.Item.uCheckSum0=GetParaChkSum(gParcode3.u16Buff);
+			gParcode4.Item.uCheckSum0=GetParaChkSum(gParcode4.u16Buff);
+		}
 	}
 }
 /************************************************************
@@ -216,6 +243,22 @@ void SetCodeInitial(void)
 *function:SaveParaToRom
 *description: 
 ************************************************************/
+//void SaveParaToRom(void)
+//{
+//	if(stMenu.u8DatSave>0)
+//	{
+//		stMenu.u8DatSave=0;
+//
+//		GPIOResetOutput();
+//
+//		#if TempCtrlType<TempCtrlWK02		
+//			SaveCodeAtRom0(gParcode.u32Buff);
+//		#else
+//			SaveCodeAtRom();
+//		#endif
+//	}
+//}
+
 void SaveParaToRom(void)
 {
 	if(stMenu.u8DatSave>0)
@@ -224,7 +267,15 @@ void SaveParaToRom(void)
 
 		GPIOResetOutput();
 		
-		SaveCodeAtRom0(gParcode.u32Buff);
-	}
+		SaveCodeAtRom0(gParcode1.u32Buff,FMC_Address0);
+		#if TempCtrlType>=TempCtrlWK02	
+		SaveCodeAtRom0(gParcode2.u32Buff,FMC_Address10);
+		SaveCodeAtRom0(gParcode3.u32Buff,FMC_Address20);
+		SaveCodeAtRom0(gParcode4.u32Buff,FMC_Address30);
+		#endif
+	
+		}
+
+
 }
 

@@ -971,7 +971,7 @@ void DoWrite1Register2(void)
 		{
 			SaveCHIPID1Code();
 
-			SaveCodeAtRom0(gParcode.u32Buff);
+//			SaveCodeAtRom0(gParcode.u32Buff);
 		}
 	}
 	else

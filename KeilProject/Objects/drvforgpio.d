@@ -7,3 +7,5 @@
 .\objects\drvforgpio.o: ..\CmsDevice\CMSIS\cmsis_armcc.h
 .\objects\drvforgpio.o: ..\CmsDevice\CMSIS\core_cmFunc.h
 .\objects\drvforgpio.o: ..\CmsDevice\system_CMS32M67xx.h
+.\objects\drvforgpio.o: ..\AppSource\MainDefine.h
+.\objects\drvforgpio.o: ..\CmsDriver\drvForMain.h
