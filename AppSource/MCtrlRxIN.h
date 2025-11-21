@@ -33,7 +33,7 @@
 
 typedef struct{
     uint8_t   LHA_Step;
-	uint8_t   LHAOut;			//RawData Fliter Flag which means to start Flitering
+	uint8_t   LHAOut;
 //	uint8_t   LHALBCnt;
 	uint8_t   TempPoint;
 	uint8_t   thermotype;

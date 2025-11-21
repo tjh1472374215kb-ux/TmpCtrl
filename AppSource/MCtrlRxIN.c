@@ -31,6 +31,8 @@ tADCData ADCData;
 tCALData CALData;
 tCONVData CONVData;
 
+
+
 float Cold_Vol_Calc(void);
 uint8_t GetLHAFSR(uint16_t LHA_CONFIG);
 uint8_t GetLHAMUX(uint16_t LHA_CONFIG);
@@ -41,7 +43,6 @@ uint16_t LHA7918_CAL(uint8_t LHA_PGA);
 
 void LHA7918_Init(void)
 {
-
     LHAData.thermotype  = gParcode.Item.SensorType;
     LHAData.CascadeSwon = gParcode.Item.CascadeSwon;
     
@@ -108,7 +109,6 @@ void LHA7918_Init(void)
     CALData.LHA7918_CAL1 = 32768;
     CALData.LHA7918_CAL2 = 32768;
     CALData.LHA7918_CAL3 = 32768;
-	
     CALData.V_ref = 3318;
     CALData.Res_ref = 24000;
     CALData.MCU_Vref = 2495;
@@ -1120,8 +1120,7 @@ void LHA7918_LB(void)
         LHADataTemp = -32768;
     
     CONVData.LHA_AINx_AINx_TCR = LHADataTemp;
-
-	
+    
     /* 转换值温漂补偿后进行精度修正 */
     LHADataTemp = CONVData.LHA_AINx_AINx_TCR * LHA7918_CAL(LHA_FSR) / 32768;
     if(LHADataTemp > 32767)
@@ -1847,7 +1846,7 @@ void TempErrorWarn(void)
        (LHAData.thermotype > 9 && LHAData.CalcVolt[0] <= 2*LHAData.CalcVolt[1]))
         SetErrorCode(12);   //ERROR 11
     
-    if(ADCData.NTCMeasTemp >= 90)
+    if(ADCData.NTCMeasTemp >= 900)
         SetErrorCode(15);   //ERROR 14
     
     

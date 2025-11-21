@@ -160,8 +160,8 @@ void InitTempRamp(void)
 	tCoolRamp.qAccTmp = gParcode.Item.CoolPeriod*gParcode.Item.CoolAccRate;
 	tCoolRamp.qDecTmp = gParcode.Item.CoolPeriod*gParcode.Item.CoolDecRate;
 
-	tCoolRamp.dTAccMax = tHeatRamp.qAccTmp;
-	tCoolRamp.dTDecMax = tHeatRamp.qDecTmp;
+	tCoolRamp.dTAccMax = tCoolRamp.qDecTmp;
+	tCoolRamp.dTDecMax = tCoolRamp.qAccTmp;
 	tCoolRamp.qTTimeDt = 6;
 	tCoolRamp.dRemaind = 0;
 	

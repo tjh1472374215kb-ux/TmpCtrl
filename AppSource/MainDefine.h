@@ -21,7 +21,7 @@
 #define TempCtrlWK02		9
 #define TempCtrlWK04		10
 
-#define TempCtrlType	TempCtrlWF72R
+#define TempCtrlType	TempCtrlWF96R
 
 // key command define
 #define KEY_MODE	1

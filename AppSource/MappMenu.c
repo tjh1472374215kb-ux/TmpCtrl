@@ -553,6 +553,10 @@ void Menu_MainFunc(void)
 			{
 				if(stMenu.u8FuncID<emuMnVertion)
 					stMenu.u8FuncID++;
+	#if(TempCtrlType<TempCtrlWK02)
+				if(stMenu.u8FuncID==emInnerTemp2)
+					stMenu.u8FuncID++;
+	#endif
 			}
 			else if(stMenu.u16Pswd==789)
 			{
@@ -566,6 +570,10 @@ void Menu_MainFunc(void)
 			{
 				if(stMenu.u8FuncID>1)
 					stMenu.u8FuncID--;
+	#if(TempCtrlType<TempCtrlWK02)
+				if(stMenu.u8FuncID==emInnerTemp2)
+					stMenu.u8FuncID--;
+	#endif
 			}
 			else if(stMenu.u16Pswd==789)
 			{
@@ -855,6 +863,7 @@ void MappMenu100MS(void)
 				}
 				else
 				{
+//					DispShowFrc2(10*ADCData.ColdMeasTemp,1);				
 					DispShowFrc2(gParcode.Item.TempSetVal,1);
 				}
 			}

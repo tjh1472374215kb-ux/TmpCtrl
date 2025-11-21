@@ -170,7 +170,27 @@
         <Ww>
           <count>0</count>
           <WinNumber>2</WinNumber>
-          <ItemText>CONVData.LHA_T1Value_64mv,0x0A</ItemText>
+          <ItemText>LHAData.CalcVolt[0]</ItemText>
+        </Ww>
+        <Ww>
+          <count>1</count>
+          <WinNumber>2</WinNumber>
+          <ItemText>LHAData.AdcData[0]</ItemText>
+        </Ww>
+        <Ww>
+          <count>2</count>
+          <WinNumber>2</WinNumber>
+          <ItemText>CONVData.LHA_AINx_AINx_ACC</ItemText>
+        </Ww>
+        <Ww>
+          <count>3</count>
+          <WinNumber>2</WinNumber>
+          <ItemText>CONVData.LHA_AINx_AINx</ItemText>
+        </Ww>
+        <Ww>
+          <count>4</count>
+          <WinNumber>2</WinNumber>
+          <ItemText>LHAData.RawData</ItemText>
         </Ww>
       </WatchWindow2>
       <Tracepoint>

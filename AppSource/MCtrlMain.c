@@ -231,7 +231,6 @@ void SetRxINTmpToFed(int16_t tmp)
 	else if(tCtrlOutParm.GetTempT1Val<(gParcode.Item.DnLmtWarn*10))
 		SetErrorCode(3);
 	
-	
 //	TempErrorWarn();
 	
 	SetHeatTmpToFed(tCtrlOutParm.GetTempT1Val);
@@ -470,112 +469,113 @@ void CalcCoolTmpOutput(void)
 	CalcTempRamp(&tCoolRamp);
 
 	//-------------------added at 2025.08.22-xts---------------------
-	tmpErr = tHeatRamp.qFedTmp-tHeatRamp.qOutTmp;
+	//-------------------revised at 2025.10.14-tjh---------------------
+	tmpErr = tCoolRamp.qFedTmp-tCoolRamp.qOutTmp;
 
 	if(tmpErr>50)//5.0
 	{
 		if(tmpErr>150)//15.0
 		{
-			tCtrlOutParm.TempOutPut = tHeatPic.qOutMax;
+			tCtrlOutParm.TempOutPut = tCoolPic.qOutMax;
 
-			tCtrlOutParm.HeatPidSwi = 0;
+			tCtrlOutParm.CoolPidSwi = 0;
 		}
 		else if(tmpErr>100)//10.0
 		{
 			if(tPmLearn.EstFedTmp<15)//2.0
-				tCtrlOutParm.TempOutPut = tHeatPic.qOutMax;
+				tCtrlOutParm.TempOutPut = tCoolPic.qOutMax;
 			else if(tPmLearn.EstMaxTmp>=40)
 			{
 				if(tPmLearn.UpDownFalg==2)
-					tCtrlOutParm.TempOutPut = 50UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
+					tCtrlOutParm.TempOutPut = 50UL*tCoolPic.qOutMax/tPmLearn.EstMaxTmp;
 				else if(tPmLearn.EstFedTmp<25)
-					tCtrlOutParm.TempOutPut = 30UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
+					tCtrlOutParm.TempOutPut = 30UL*tCoolPic.qOutMax/tPmLearn.EstMaxTmp;
 				else if(tPmLearn.EstFedTmp<35)
-					tCtrlOutParm.TempOutPut = 20UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
+					tCtrlOutParm.TempOutPut = 20UL*tCoolPic.qOutMax/tPmLearn.EstMaxTmp;
 				else
-					tCtrlOutParm.TempOutPut = 10UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
+					tCtrlOutParm.TempOutPut = 10UL*tCoolPic.qOutMax/tPmLearn.EstMaxTmp;
 			}
 			else
 			{
 				if(tPmLearn.UpDownFalg==2)
-					tCtrlOutParm.TempOutPut = (tHeatPic.qOutMax*3)>>2;
+					tCtrlOutParm.TempOutPut = (tCoolPic.qOutMax*3)>>2;
 				else if(tPmLearn.EstFedTmp<25)
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>1;
+					tCtrlOutParm.TempOutPut = tCoolPic.qOutMax>>1;
 				else if(tPmLearn.EstFedTmp<35)
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>2;
+					tCtrlOutParm.TempOutPut = tCoolPic.qOutMax>>2;
 				else
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>3;
+					tCtrlOutParm.TempOutPut = tCoolPic.qOutMax>>3;
 			}
 		}
 		else 
 		{
 			if(tPmLearn.EstFedTmp<10)//2.0
-				tCtrlOutParm.TempOutPut = tHeatPic.qOutMax;
+				tCtrlOutParm.TempOutPut = tCoolPic.qOutMax;
 			else if(tPmLearn.EstMaxTmp>=40)
 			{
 				if(tPmLearn.UpDownFalg==2)
-					tCtrlOutParm.TempOutPut = 50UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
+					tCtrlOutParm.TempOutPut = 50UL*tCoolPic.qOutMax/tPmLearn.EstMaxTmp;
 				else if(tPmLearn.EstFedTmp<20)
-					tCtrlOutParm.TempOutPut = 20UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
+					tCtrlOutParm.TempOutPut = 20UL*tCoolPic.qOutMax/tPmLearn.EstMaxTmp;
 				else if(tPmLearn.EstFedTmp<30)
-					tCtrlOutParm.TempOutPut = 10UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
+					tCtrlOutParm.TempOutPut = 10UL*tCoolPic.qOutMax/tPmLearn.EstMaxTmp;
 				else
-					tCtrlOutParm.TempOutPut = 5UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
+					tCtrlOutParm.TempOutPut = 5UL*tCoolPic.qOutMax/tPmLearn.EstMaxTmp;
 			}
 			else
 			{
 				if(tPmLearn.UpDownFalg==2)
-					tCtrlOutParm.TempOutPut = (tHeatPic.qOutMax*3)>>2;
+					tCtrlOutParm.TempOutPut = (tCoolPic.qOutMax*3)>>2;
 				else if(tPmLearn.EstFedTmp<20)
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>1;
+					tCtrlOutParm.TempOutPut = tCoolPic.qOutMax>>1;
 				else if(tPmLearn.EstFedTmp<30)
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>2;
+					tCtrlOutParm.TempOutPut = tCoolPic.qOutMax>>2;
 				else
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>3;
+					tCtrlOutParm.TempOutPut = tCoolPic.qOutMax>>3;
 			}
 			
-			if(tCtrlOutParm.HeatPidSwi>0)
-				tCtrlOutParm.HeatPidSwi = 2;
+			if(tCtrlOutParm.CoolPidSwi>0)
+				tCtrlOutParm.CoolPidSwi = 2;
 		}
-		tHeatPic.qSatErr = 0;//((long)tCtrlOutParm.TempOutPut<<14)/tHeatPic.iKi;
+		tCoolPic.qSatErr = 0;//((long)tCtrlOutParm.TempOutPut<<14)/tCoolPic.iKi;
 	}
 	else if(tmpErr<-50)//-5.0du
 	{
 		tCtrlOutParm.TempOutPut = 0;
 
-		tHeatPic.qSatErr = 0;
+		tCoolPic.qSatErr = 0;
 	}
 	else
 	//------------------end of file------------------------------------
 	{
-		if(tCtrlOutParm.HeatPidSwi<=1)
+		if(tCtrlOutParm.CoolPidSwi<=1)
 		{
 			if(tmpErr>10&&tPmLearn.UpDownFalg==1)//1.0
 			{
 				if(tPmLearn.EstFedTmp>20)
 					tCtrlOutParm.TempOutPut = 0;
 				else if(tPmLearn.EstMaxTmp>=40)
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>4;
+					tCtrlOutParm.TempOutPut = tCoolPic.qOutMax>>4;
 				else
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>3;
+					tCtrlOutParm.TempOutPut = tCoolPic.qOutMax>>3;
 
-				tCtrlOutParm.HeatPidSwi = 1;
+				tCtrlOutParm.CoolPidSwi = 1;
 			}
 			else
 			{
 				if(tPmLearn.UpDownFalg==2)
 				{
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>2;
+					tCtrlOutParm.TempOutPut = tCoolPic.qOutMax>>2;
 				}
 				else
 				{
 					tCtrlOutParm.TempOutPut = 0;
 				}
-				tHeatPic.qSatErr = ((long)tCtrlOutParm.TempOutPut<<8)/tHeatPic.iKi;
-				tCtrlOutParm.HeatPidSwi = 2;
+				tCoolPic.qSatErr = ((long)tCtrlOutParm.TempOutPut<<8)/tCoolPic.iKi;
+				tCtrlOutParm.CoolPidSwi = 2;
 			}
 		}
-		else //if(tCtrlOutParm.HeatPidSwi>1)
+		else //if(tCtrlOutParm.CoolPidSwi>1)
 		{
 			//tCoolPic.qRef = tCoolRamp.qOutTmp;
 			//tCoolPic.qFdb = tCoolRamp.qFedTmp;
@@ -604,6 +604,7 @@ void CalcCoolTmpOutput(void)
 			#endif
 		}
 	}
+	
 	if(gParcode.Item.CoolOutput==2)
 	{
 		uint16_t tmpdata;
@@ -643,7 +644,7 @@ void SetHeatCoolErrQv(void)
 	tCtrlOutParm.qHeatCoolErr = ((long)gParcode.Item.HeatCoolErr<<15)/TempMaxPU;
 	tCtrlOutParm.qHeatCoolErr *= 10;
 #else
-	tCtrlOutParm.qHeatCoolErr = gParcode.Item.HeatCoolErr*10;
+	tCtrlOutParm.qHeatCoolErr = gParcode.Item.HeatCoolErr;
 #endif
 }
 /******************************************************************************

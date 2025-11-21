@@ -127,7 +127,6 @@ int main(void)
 	#if (TempCtrlType>=TempCtrlWF72R)
 		DoModbusScan();
 	#endif
-		
 		if(dtSysTime.uTimeTick>0)
 		{
 			dtSysTime.uTimeTick=0;
@@ -175,7 +174,7 @@ int main(void)
 				dtSysTime.u810MS=0;
 
 				/* ADC数据更新 */
-                ADCPanelUpdate();       //2025.9.19 by
+				ADCPanelUpdate();       //2025.9.19 by
 			}
 			
 			if(dtSysTime.u8100MS>0)
@@ -186,7 +185,7 @@ int main(void)
 				MappMenu100MS();
 
 				/* 计算温度值 */
-                CalcTempValue();       //2025.9.19 by
+				CalcTempValue();       //2025.9.19 by
 				
 				SetRxINTmpToFed(T1TempValue());
 
@@ -228,7 +227,7 @@ int main(void)
 				Do485Time10MS();
 
 				/* ADC数据更新 */
-                ADCPanelUpdate();       //2025.9.19 by
+				ADCPanelUpdate();       //2025.9.19 by
 			}
 
 			if(dtSysTime.u8100MS)
@@ -238,7 +237,7 @@ int main(void)
 				MappMenu100MS();
 
 				/* 计算温度值 */
-                CalcTempValue();       //2025.9.19 by
+				CalcTempValue();       //2025.9.19 by
 				
 				SetRxINTmpToFed(T1TempValue());
 
@@ -420,24 +419,40 @@ void SetErrorCode(uint16_t uError)
 
 	if(dtMain.uError>0)
 	{
-		uint16_t BitError,BakupOut;
+		uint16_t BitError;//,BakupOut;
 
 		if(stMenu.u8MenuID==1)
 			DispErrorCode(uError-1);
 
-		BakupOut = GetOutputFlag();
-		
-		SetOutputSwitch(0);
-
 		SetAlamFlag(1);
 		
+		if(dtMain.uError==6||dtMain.uError==7)
+		{
+			if(GetOutputFlag()>0)
+			{
+				if(gParcode.Item.HeatOutput==2&&gParcode.Item.CtrlStyle==1)
+				{
+					SetOutpDACxV(gParcode.Item.HeatAnlgErr*10);
+				}
+				else if(gParcode.Item.CoolOutput==2&&gParcode.Item.CtrlStyle==2)
+				{
+					SetOutpDACxV(gParcode.Item.CoolAnlgErr*10);
+				}
+				else
+				{
+					SetOutputSwitch(0);
+				}
+			}
+		}
 		//ERR-1 温度上限报警
-		if(dtMain.uError==2)
+		else if(dtMain.uError==2)
 		{
 			BitError = WarnOutSwTab[gParcode.Item.WarnSwitch]/1000;
 			
 			if(BitError>0)
 				P_RELAY1_H;
+
+			SetOutputSwitch(0);
 		}//ERR-2 温度下限报警
 		else if(dtMain.uError==3)
 		{
@@ -445,6 +460,8 @@ void SetErrorCode(uint16_t uError)
 			
 			if(BitError>0)
 				P_RELAY1_H;
+
+			SetOutputSwitch(0);
 		}//ERR-3 温度偏差上限报警
 		else if(dtMain.uError==4)
 		{
@@ -452,6 +469,8 @@ void SetErrorCode(uint16_t uError)
 			
 			if(BitError>0)
 				P_RELAY1_H;
+
+			SetOutputSwitch(0);
 		}//ERR-4 温度偏差下限报警
 		else if(dtMain.uError==5)
 		{
@@ -459,22 +478,9 @@ void SetErrorCode(uint16_t uError)
 			
 			if(BitError>0)
 				P_RELAY1_H;
-		}//ERR-5/6 传感器断线报警/通信超时报警
-		else if(dtMain.uError==6||dtMain.uError==7)
-		{
-			if(BakupOut>0)
-			{
-				if(gParcode.Item.HeatOutput==2&&gParcode.Item.CtrlStyle==1)
-				{
-					SetOutpDACxV(gParcode.Item.HeatAnlgErr*10);
-				}
 
-				if(gParcode.Item.CoolOutput==2&&gParcode.Item.CtrlStyle==2)
-				{
-					SetOutpDACxV(gParcode.Item.CoolAnlgErr*10);
-				}
-			}
-		}
+			SetOutputSwitch(0);
+		}//ERR-5/6 传感器断线报警/通信超时报警
 	}
 	else
 	{

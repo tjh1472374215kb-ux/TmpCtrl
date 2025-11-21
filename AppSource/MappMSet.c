@@ -225,6 +225,20 @@ void SetCtrlStyle(void)
 	if(gParcode.Item.CtrlStyle==3)
 		stMenu.uSetError = 1;
 	#endif
+	//-----added at 2025.09.25 xts------------------------
+	if(gParcode.Item.CtrlStyle==3)
+	{	//ERROR 12
+		if(gParcode.Item.HeatOutput==gParcode.Item.CoolOutput)
+		{
+			stMenu.uSetError = 1;
+			return;
+		}
+		else if(gParcode.Item.HeatOutput<3&&gParcode.Item.CoolOutput<3)
+		{
+			stMenu.uSetError = 1;
+			return;
+		}
+	}
 }
 
 void SetHeatCoolErr(void)
@@ -250,7 +264,7 @@ void SetHeatOutput(void)
 	#endif
 
 	//-----added at 2025.09.25 xts------------------------
-	if(gParcode.Item.CtrlStyle==3&&tCtrlOutParm.OutpSwitch>0)
+	if(gParcode.Item.CtrlStyle==3)
 	{	//ERROR 12
 		if(gParcode.Item.HeatOutput==gParcode.Item.CoolOutput)
 		{
@@ -333,7 +347,7 @@ void SetCoolOutput(void)
 	}
 	#endif
 
-	if(gParcode.Item.CtrlStyle==3&&tCtrlOutParm.OutpSwitch>0)
+	if(gParcode.Item.CtrlStyle==3)
 	{	//ERROR 12
 		if(gParcode.Item.HeatOutput==gParcode.Item.CoolOutput)
 		{

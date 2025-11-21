@@ -185,9 +185,6 @@ void drvLightLed(uint8_t u8outs)
 	SPI_Delay();
 	HC_SPICS_L;
 }
-//
-
-
 /************************************************************
 *function		: MsgIfKeyIn
 *description	: judge if key in?

@@ -12,11 +12,13 @@
 #include "MappShow.h"
 #include "MappMenu.h"
 #include "MappTest.h"
+
 #include "MCtrlMain.h"
 
-
 COMM_DATA dtComm;
+
 AscciiWord pAscciiWd;
+
 /******************************************************************************
 *Function 		: void MappMainU1COM(void)
 *Description	: It takes Communication With HMI:
