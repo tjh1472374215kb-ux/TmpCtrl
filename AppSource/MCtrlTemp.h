@@ -7,7 +7,8 @@ typedef struct
 {
 	int16_t	qOutTmp; 	 							   
 	int16_t	qSetTmp;
-	
+
+	int16_t	qNearVT;
 	int16_t	qRefTmp;
 	int16_t	qFedTmp;
 	
@@ -22,6 +23,8 @@ typedef struct
 	int16_t	qTTimeDt;
 	
 	int16_t	Equation;
+	int16_t	NearFlag;
+	
 	uint32_t MaxTmpPU;
 	uint32_t MaxOutPU;
 }Temp_Ramp;

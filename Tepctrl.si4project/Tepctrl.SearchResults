@@ -1,0 +1,5 @@
+---- SetHeatTmpToRef Matches (4 in 3 files) ----
+SetOutpTmpToRef in MCtrlMain.c (AppSource) : 	SetHeatTmpToRef(tCtrlOutParm.SetTempValue);
+MCtrlTemp.c (AppSource) line 72 : ;Functional prototype: void SetHeatTmpToRef( void )
+MCtrlTemp.c (AppSource) line 80 : void SetHeatTmpToRef(int16_t tmp)
+MCtrlTemp.h (AppSource) line 42 : void SetHeatTmpToRef(int16_t tmp);

@@ -133,22 +133,22 @@ void InitPidParm(void)
 	tSubT2Pic.qOutMax = 4096;
 	tSubT2Pic.qOutMin = 0;
 
-	tHeatPid.iKp = ((long)gParcode.Item.qPID01Kp<<PidQBit)/1000;
-	tHeatPid.iKi = ((long)gParcode.Item.qPID01Ki<<PidQBit)/1000;
-	tHeatPid.iKd = (tHeatPid.iKi>>1);
+	tHeatPid.iKp = ((long)gParcode.Item.qPID01Kp<<PidQBit)/100;
+	tHeatPid.iKi = ((long)gParcode.Item.qPID01Ki<<PidQBit)/100;
+	tHeatPid.iKd = ((long)gParcode.Item.qPID01Kd<<PidQBit)/100;
 
 	tHeatPid.qOutMax = 4096;
 	tHeatPid.qOutMin = 0;
-	tHeatPid.qErrMax = 16;
-	tHeatPid.qErrMin = -16;
+	tHeatPid.qErrMax = 800;
+	tHeatPid.qErrMin = -800;
 	
-	tCoolPid.iKp = ((long)gParcode.Item.qPID02Kp<<PidQBit)/1000;
-	tCoolPid.iKi = ((long)gParcode.Item.qPID02Ki<<PidQBit)/1000;
-	tCoolPid.iKd = (tCoolPid.iKi>>1);
+	tCoolPid.iKp = ((long)gParcode.Item.qPID02Kp<<PidQBit)/100;
+	tCoolPid.iKi = ((long)gParcode.Item.qPID02Ki<<PidQBit)/100;
+	tCoolPid.iKd = ((long)gParcode.Item.qPID02Kd<<PidQBit)/100;
 	
 	tCoolPid.qOutMax = 4096;
 	tCoolPid.qOutMin = 0;
-	tCoolPid.qErrMax = 1000;
-	tCoolPid.qErrMin = -1000;
+	tCoolPid.qErrMax = 800;
+	tCoolPid.qErrMin = -800;
 }
 

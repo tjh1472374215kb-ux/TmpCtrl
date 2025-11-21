@@ -29,24 +29,24 @@ typedef struct
 {
 	int16_t qRef;   			 
 	int16_t qFdb;
-	int16_t qErr;
 	
-	uint16_t	iKp;
-	uint16_t	iKi;
-	uint16_t	iKd;
-	
-	int16_t	qErrP0;
-	int16_t	qErrI0;
-	int16_t	qErrD0;
-	int16_t	qErrP1;
-	int16_t	qErrD1;
-	int16_t	qErrD2;
-	int16_t	qOutput;
+	int32_t	iKp;
+	int32_t	iKi;
+	int32_t	iKd;
 
-	int16_t	qOutMax;
-	int16_t	qOutMin;
-	int16_t	qErrMax;
-	int16_t	qErrMin;
+	int32_t qErr;
+	int32_t	qErrP0;
+	int32_t	qErrI0;
+	int32_t	qErrD0;
+	int32_t	qErrP1;
+	int32_t	qErrD1;
+	int32_t	qErrD2;
+	int32_t	qOutput;
+
+	int32_t	qOutMax;
+	int32_t	qOutMin;
+	int32_t	qErrMax;
+	int32_t	qErrMin;
 }tPIDParm;
 
 extern tPICParm tHeatPic,tCoolPic;

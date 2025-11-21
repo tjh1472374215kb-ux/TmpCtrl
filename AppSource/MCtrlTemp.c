@@ -39,7 +39,6 @@ void CalcTempRamp(Temp_Ramp* v)
 		if(v->qOutTmp >= v->qSetTmp)
 		{
 			v->qOutTmp = v->qSetTmp;
-
 			v->Equation = 1;
 		}
 		else
@@ -83,6 +82,10 @@ void SetHeatTmpToRef(int16_t tmp)
 	//tHeatRamp.qRefTmp = ((long)(tmp+TempMinPU)<<15)/tHeatRamp.MaxTmpPU;
 
 	tHeatRamp.qRefTmp = tmp;
+
+	tHeatRamp.qNearVT = tmp-100;
+
+	tHeatRamp.NearFlag = 0;
 }
 
 void SetHeatTmpToFed(int16_t tmp)
@@ -105,6 +108,10 @@ void SetCoolTmpToRef(int16_t tmp)
 {
 	//tCoolRamp.qRefTmp = ((long)(tmp+TempMinPU)<<15)/tCoolRamp.MaxTmpPU;
 	tCoolRamp.qRefTmp = tmp;
+
+	tCoolRamp.qNearVT = tmp+100;//5.0du
+
+	tHeatRamp.NearFlag = 0;
 }
 
 void SetCoolTmpToFed(int16_t tmp)

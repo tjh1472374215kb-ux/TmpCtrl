@@ -23,7 +23,8 @@ XnFilterCnt tXnFilter;
 void DoXnScanLoop(void)
 {
 #if(TempCtrlType==TempCtrlWF96||TempCtrlType==TempCtrlWF96R||\
-		TempCtrlType==TempCtrlWF49||TempCtrlType==TempCtrlWF49R)
+		TempCtrlType==TempCtrlWF49||TempCtrlType==TempCtrlWF49R||\
+		TempCtrlType==TempCtrlWK02)
 
 	if(P_X1_IN == 0)
 	{
@@ -51,7 +52,7 @@ void DoXnScanLoop(void)
 		}
 		tXnFilter.InMX1HCnt=0;
 	}
-
+#if TempCtrlType<TempCtrlWK02
 	if(P_X2_IN == 0)
 	{
 		if(tXnFilter.InMX2HCnt<IO_FILFER)
@@ -78,6 +79,35 @@ void DoXnScanLoop(void)
 		}
 		tXnFilter.InMX2HCnt=0;
 	}
+#else
+	if(P_X2_IN == 0)
+	{
+		if(tXnFilter.InMX1HCnt<IO_FILFER)
+		{
+			tXnFilter.InMX1HCnt++;
+			if(tXnFilter.InMX1HCnt==IO_FILFER)
+			{
+				tXnFilter.InnerTemp = 0;
+			}
+		}
+		tXnFilter.InMX1LCnt= 0;
+	}
+	else
+	{
+		if(tXnFilter.InMX1LCnt<IO_FILFER)
+		{
+			tXnFilter.InMX1LCnt++;
+			if(tXnFilter.InMX1LCnt==IO_FILFER)
+			{
+				tXnFilter.InnerTemp = 1;
+
+				SetOutpTmpToRef(gParcode.Item.InnerTemp);
+			}
+		}
+		tXnFilter.InMX1HCnt=0;
+	}
+
+#endif
 #endif
 }
 

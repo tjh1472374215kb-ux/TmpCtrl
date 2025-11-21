@@ -12,8 +12,6 @@
 #define FMC_Address1	0x00500400UL
 #define FMC_Address2	0x0001FC00UL
 
-#define CalData_Address	0x00500600UL
-
 #define SCAN_SEL1_H	(PORT->PSET4 = 0x80)
 #define SCAN_SEL1_L	(PORT->PCLR4 = 0x80)
 

@@ -260,8 +260,11 @@ void SetRxINTmpToSub(int16_t tmp)
 void CalcHeatTmpOutput(void)
 {
 	int16_t tmpErr;
-		
-	tHeatRamp.qSetTmp=tHeatRamp.qRefTmp;
+
+	if(tHeatRamp.NearFlag>0)
+		tHeatRamp.qSetTmp=tHeatRamp.qRefTmp;
+	else
+		tHeatRamp.qSetTmp=tHeatRamp.qNearVT;
 
 	if(tHeatRamp.Equation==1)
 	{
@@ -278,7 +281,35 @@ void CalcHeatTmpOutput(void)
 	}
 		
 	CalcTempRamp(&tHeatRamp);
+
+	//if(tHeatRamp.qFedTmp>=tHeatRamp.qNearVT)
+		tHeatRamp.NearFlag = 1;
+
+#if 1
+	tHeatPid.qRef = tHeatRamp.qOutTmp;
+	tHeatPid.qFdb = tHeatRamp.qFedTmp;
 	
+	CalcPidFunc(&tHeatPid);
+
+	#if(TempCtrlType==TempCtrlWF96||TempCtrlType==TempCtrlWF96R||\
+			TempCtrlType==TempCtrlWF49||TempCtrlType==TempCtrlWF49R)
+	if(gParcode.Item.CascadeSwon==2)
+	{
+		tSubT2Pid.qRef = tHeatPid.qOutput;
+		tSubT2Pid.qFdb = tCtrlOutParm.qTempT2Value;
+	
+		CalcPidFunc(&tSubT2Pid);
+
+		tCtrlOutParm.TempOutPut = tSubT2Pid.qOutput;
+	}
+	else
+	{
+		tCtrlOutParm.TempOutPut = tHeatPid.qOutput;
+	}
+	#else
+	tCtrlOutParm.TempOutPut = tHeatPid.qOutput;
+	#endif
+#else
 //-------------------added at 2025.08.22-xts---------------------
 	tmpErr = tHeatRamp.qOutTmp-tHeatRamp.qFedTmp;
 
@@ -412,7 +443,7 @@ void CalcHeatTmpOutput(void)
 			#endif
 		}
 	}
-	
+#endif
 	if(gParcode.Item.HeatOutput==2)
 	{
 		uint16_t tmpdata;
