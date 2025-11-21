@@ -314,7 +314,7 @@ uint16_t GetMenuIndex(uint16_t uaddr)
 void SetCodeDefault(void)
 {
 	uint16_t ui;
-	
+
 	for(ui=0;ui<ParmMaxItem;ui++)
 		gParcode.u16Buff[ui]=ParaCodeTAB[ui][0];
 }

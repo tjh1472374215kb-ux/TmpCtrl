@@ -39,10 +39,10 @@
 #define TempCtrlWF72R		6
 #define TempCtrlWF96R		7
 #define TempCtrlWF49R		8
-#define TempCtrlWK02		9
+#define TempCtrlWK02		9 
 #define TempCtrlWK04		10
 
-#define TempCtrlType	TempCtrlWK02
+#define TempCtrlType	TempCtrlWF48
 
 #if (TempCtrlType == TempCtrlWK02 || TempCtrlType == TempCtrlWK04)
 #define SCAN_SEL1_H	(PORT->PSET3 = 0x01)
@@ -126,7 +126,6 @@
 
 #define P_U1COM_CS_H 	(PORT->PSET1 = 0x80)
 #define P_U1COM_CS_L 	(PORT->PCLR1 = 0x80)
-
 
 #define P_X1_IN			(PORT->P1&0x10)
 #define P_X2_IN			(PORT->P4&0x10)

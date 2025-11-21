@@ -40,8 +40,6 @@ int main(void)
 
 	NVICConfiguration();
 
-	MappMenu_Init();
-
 //	#if TempCtrlType<TempCtrlWK02
 //	DispShowFrc1(1234,1);
 //	DispShowFrc2(5678,1);
@@ -144,7 +142,7 @@ int main(void)
 //			MappUxComTime();
 
 			if(dtMain.uError==0)
-//				DoXnScanLoop();
+				DoXnScanLoop();
 			
 			if(dtSysTime.uTimeStep&0x01)
 			{
@@ -184,7 +182,7 @@ int main(void)
 		
 		if(dtMain.uError>1)
 		{
-			DoWarnAutoReset();
+//			DoWarnAutoReset();
 
 //			if(dtSysTime.u810MS)
 //			{
@@ -244,7 +242,7 @@ int main(void)
 				//Do485Time10MS();
 
 				/* ADC数据更新 */
-//        ADCPanelUpdate();       //2025.9.19 by
+//        		ADCPanelUpdate();       //2025.9.19 by
 			}
 
 			if(dtSysTime.u8100MS)

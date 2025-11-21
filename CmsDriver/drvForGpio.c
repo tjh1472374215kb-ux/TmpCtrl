@@ -55,11 +55,12 @@ void GPIOConfiguration(void)
     
     
     //0b00111110
+	
     PORT->PM1 &= 0x00;
     PORT->PM1 |= 0x3e;
     //0b00001100
     PORT->PMC1 = 0x0c;
-    PORT->PD1  = 0x10;
+//    PORT->PD1  = 0x10;
     
     
     //0bxx000000

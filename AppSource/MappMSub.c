@@ -42,40 +42,13 @@ void SetParameterCode(uint16_t uitem)
 		tmpParm = gParcode.u16Buff[uitem];
 
 		gParcode.u16Buff[uitem] = stMenu.u16Para;
-		if(stMenu.u8FuncID == emControlMode||
-			(stMenu.u8FuncID >= emuCommAddr&&stMenu.u8FuncID<emuRstDefault))
-		{
-			gParcode1.u16Buff[uitem] = stMenu.u16Para;
-			gParcode2.u16Buff[uitem] = stMenu.u16Para;
-			gParcode3.u16Buff[uitem] = stMenu.u16Para;
-			gParcode4.u16Buff[uitem] = stMenu.u16Para;
-		}
 		
 		((void(*)(void))(MenuSettingFunc[uitem]))();
 
 		if(stMenu.uSetError>0)
-		{
-			gParcode.u16Buff[uitem] = tmpParm;
-			if(stMenu.u8FuncID == emControlMode||
-				(stMenu.u8FuncID >= emuCommAddr&&stMenu.u8FuncID<emuRstDefault))
-			{
-				gParcode1.u16Buff[uitem] = stMenu.u16Para;
-				gParcode2.u16Buff[uitem] = stMenu.u16Para;
-				gParcode3.u16Buff[uitem] = stMenu.u16Para;
-				gParcode4.u16Buff[uitem] = stMenu.u16Para;
-			}			
-		}
+			gParcode.u16Buff[uitem] = tmpParm;		
 		
 		gParcode.Item.uCheckSum0=GetParaChkSum(gParcode.u16Buff);
-		
-		if(stMenu.u8FuncID == emControlMode||
-			(stMenu.u8FuncID >= emuCommAddr&&stMenu.u8FuncID<emuRstDefault))
-		{
-			gParcode1.Item.uCheckSum0=GetParaChkSum(gParcode1.u16Buff);
-			gParcode2.Item.uCheckSum0=GetParaChkSum(gParcode2.u16Buff);
-			gParcode3.Item.uCheckSum0=GetParaChkSum(gParcode3.u16Buff);
-			gParcode4.Item.uCheckSum0=GetParaChkSum(gParcode4.u16Buff);
-		}
 	}
 }
 /************************************************************

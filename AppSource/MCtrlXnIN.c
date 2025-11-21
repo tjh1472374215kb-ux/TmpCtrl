@@ -23,7 +23,8 @@ XnFilterCnt tXnFilter;
 void DoXnScanLoop(void)
 {
 #if(TempCtrlType==TempCtrlWF96||TempCtrlType==TempCtrlWF96R||\
-		TempCtrlType==TempCtrlWF49||TempCtrlType==TempCtrlWF49R)
+		TempCtrlType==TempCtrlWF49||TempCtrlType==TempCtrlWF49R||\
+		TempCtrlType==TempCtrlWK02)
 
 	if(P_X1_IN == 0)
 	{
@@ -45,13 +46,15 @@ void DoXnScanLoop(void)
 			if(tXnFilter.InMX1LCnt==IO_FILFER)
 			{
 				tXnFilter.InnerTemp = 1;
+				if(P_X2_IN != 0)
+					tXnFilter.InnerTemp = 3;
 
-				SetOutpTmpToRef(gParcode.Item.InnerTemp);
+				SetOutpTmpToRef(gParcode1.Item.InnerTemp);
 			}
 		}
 		tXnFilter.InMX1HCnt=0;
 	}
-
+#if	TempCtrlType<TempCtrlWK02
 	if(P_X2_IN == 0)
 	{
 		if(tXnFilter.InMX2HCnt<IO_FILFER)
@@ -78,6 +81,37 @@ void DoXnScanLoop(void)
 		}
 		tXnFilter.InMX2HCnt=0;
 	}
+#else 
+	if(P_X2_IN == 0)
+	{
+		if(tXnFilter.InMX2HCnt<IO_FILFER)
+		{
+			tXnFilter.InMX2HCnt++;
+			if(tXnFilter.InMX2HCnt==IO_FILFER)
+			{
+				tXnFilter.InnerTemp = 0;
+			}
+		}
+		tXnFilter.InMX2LCnt= 0;
+	}
+	else
+	{
+		if(tXnFilter.InMX2LCnt<IO_FILFER)
+		{
+			tXnFilter.InMX2LCnt++;
+			if(tXnFilter.InMX2LCnt==IO_FILFER)
+			{
+				tXnFilter.InnerTemp = 2;
+				if(P_X1_IN != 0)
+					tXnFilter.InnerTemp = 3;
+//				SetOutpTmpToRef(gParcode2.Item.InnerTemp2);
+			}
+		}
+		tXnFilter.InMX2HCnt=0;
+	}
+
+#endif
+
 #endif
 }
 
@@ -93,7 +127,8 @@ void DoXnScanLoop(void)
 uint16_t GetInnerTempFlag(void)
 {
 #if(TempCtrlType==TempCtrlWF96||TempCtrlType==TempCtrlWF96R||\
-		TempCtrlType==TempCtrlWF49||TempCtrlType==TempCtrlWF49R)
+		TempCtrlType==TempCtrlWF49||TempCtrlType==TempCtrlWF49R||\
+		TempCtrlType==TempCtrlWK02)
 	return tXnFilter.InnerTemp;
 #else
 	return 0;
