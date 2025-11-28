@@ -54,10 +54,16 @@ void SetOutpDC12V(uint16_t OnOff)
 		CCP->D0A = 0;
 	CCP->LOCK = 0x00;
 
-	if(OnOff>0)
-		SetOut1Flag(100);
-	else
+	//tjh
+	if(!OnOff)
+	{
 		SetOut1Flag(0);
+	}
+
+//	if(OnOff>0)
+//		SetOut1Flag(100);
+//	else
+//		SetOut1Flag(0);
 }
 
 /*---------------------------------------------------------------------

@@ -27,7 +27,6 @@ void DoMainCtrlLoop(void)
 	if(tCtrlOutParm.OutpSwitch>0)
 	{
 //---增加自学习内容 2025.09.03---------------------------
-		
 		tPmLearn.uFedTemp = tHeatRamp.qFedTmp;
 		tPmLearn.uFedOutp = tCtrlOutParm.TempOutPut;
 		tPmLearn.HeatCoolSw=tCtrlOutParm.HeatCoolSw;
@@ -430,7 +429,11 @@ void CalcHeatTmpOutput(void)
 	{
 		tCtrlOutParm.HeatPwmHCnt = ((uint32_t)tHeatRamp.MaxOutPU*tCtrlOutParm.TempOutPut)>>12;
 		tCtrlOutParm.HeatPwmLCnt = tHeatRamp.MaxOutPU-tCtrlOutParm.HeatPwmHCnt;
-
+		
+		//tjh
+		SetOut1Flag(100*tCtrlOutParm.HeatPwmHCnt/(tCtrlOutParm.HeatPwmLCnt+tCtrlOutParm.HeatPwmHCnt));
+		
+		
 		if(gParcode.Item.HeatOutput==1)
 			tCtrlOutParm.HeatPwmSwOn = 1;
 		else
@@ -623,6 +626,9 @@ void CalcCoolTmpOutput(void)
 		tCtrlOutParm.CoolPwmHCnt = ((uint32_t)tCoolRamp.MaxOutPU*tCtrlOutParm.TempOutPut)>>12;
 		tCtrlOutParm.CoolPwmLCnt = tCoolRamp.MaxOutPU-tCtrlOutParm.CoolPwmHCnt;
 
+		//tjh
+		SetOut1Flag(100*tCtrlOutParm.CoolPwmHCnt/(tCtrlOutParm.CoolPwmHCnt+tCtrlOutParm.CoolPwmLCnt));
+		
 		if(gParcode.Item.CoolOutput==1)
 			tCtrlOutParm.CoolPwmSwOn = 1;
 		else
@@ -652,6 +658,71 @@ void SetHeatCoolErrQv(void)
 *Description	: it sets as a regular time:
 							: it is 10 ms period Handler
 *******************************************************************************/
+//void TIMER0_IRQHandler(void)
+//{
+//	if(TMR0->RIS&0x01)
+//	{
+//		if(tCtrlOutParm.HeatPwmSwOn>0)
+//		{
+//			if(tCtrlOutParm.HeatPwmHCnt>0)
+//			{
+//				tCtrlOutParm.HeatPwmHCnt--;
+//
+//				if(tCtrlOutParm.HeatPwmSwOn==1)
+//				{
+//					SetOutpDC12V(1);
+//					SetOutpRelay(0);
+//				}
+//				else
+//				{
+//					SetOutpRelay(1);
+//					SetOutpDC12V(0);
+//				}
+//			}
+//			else if(tCtrlOutParm.HeatPwmLCnt>0)
+//			{
+//				tCtrlOutParm.HeatPwmLCnt--;
+//
+//				if(tCtrlOutParm.HeatPwmSwOn==1)
+//					SetOutpDC12V(0);
+//				else
+//					SetOutpRelay(0);
+//			}
+//			else
+//			{
+//				tCtrlOutParm.HeatPwmSwOn=0;
+//			}
+//		}
+//
+//		if(tCtrlOutParm.CoolPwmSwOn>0)
+//		{
+//			if(tCtrlOutParm.CoolPwmHCnt>0)
+//			{
+//				tCtrlOutParm.CoolPwmHCnt--;
+//
+//				if(tCtrlOutParm.CoolPwmSwOn==1)
+//					SetOutpDC12V(1);
+//				else
+//					SetOutpRelay(1);
+//			}
+//			else if(tCtrlOutParm.CoolPwmLCnt>0)
+//			{
+//				tCtrlOutParm.CoolPwmLCnt--;
+//
+//				if(tCtrlOutParm.CoolPwmSwOn==1)
+//					SetOutpDC12V(0);
+//				else
+//					SetOutpRelay(0);
+//			}
+//			else
+//			{
+//				tCtrlOutParm.CoolPwmSwOn=0;
+//			}
+//		}
+//		TMR0->ICLR = 1;
+//	}
+//}
+
 void TIMER0_IRQHandler(void)
 {
 	if(TMR0->RIS&0x01)
@@ -685,6 +756,7 @@ void TIMER0_IRQHandler(void)
 			else
 			{
 				tCtrlOutParm.HeatPwmSwOn=0;
+				
 			}
 		}
 

@@ -30,6 +30,11 @@ typedef struct{
 	int16_t u16Para;
 	int16_t u16DatMin;
 	int16_t u16DatMax;
+
+	/*tjh*/
+	long temSet;
+	uint8_t temSetFlag;
+	/**/
 }MainMenu;
 
 extern MainMenu stMenu;

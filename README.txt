@@ -1,0 +1,4 @@
+WF系列-develop2分支更新内容
+1.DC12V灯带显示成占空比形式
+
+2.添加SV设定时的ENTER和MODE

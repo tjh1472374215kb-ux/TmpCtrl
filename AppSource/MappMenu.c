@@ -71,13 +71,23 @@ void Menu_MainShow(void)
 				stMenu.u8Timeout = 20;
 				DispMenuPswd(100);
 			}
+			/*tjh*/
+			else if(stMenu.TempFlag>0)
+			{
+				stMenu.TempFlag=0;
+				stMenu.TempTmr=1;
+				stMenu.temSetFlag=0;
+				gParcode.Item.TempSetVal=stMenu.temSet;
+			}
+			/**/
 			break;
 		case KEY_UP:
 			if(dtMain.uError>0) break;
 			//run for InnerTemp...
 			if(GetInnerTempFlag()>0)
 				break;
-			
+
+			//无锁
 			if(gParcode.Item.TmpSetLock==2)
 			{
 				long temSet,temMax;
@@ -87,6 +97,14 @@ void Menu_MainShow(void)
 
 				temSet = gParcode.Item.TempSetVal;
 				
+				/*tjh*/
+				if(stMenu.temSetFlag==0)
+				{
+					stMenu.temSetFlag++;
+					stMenu.temSet=temSet;
+				}
+				/**/
+					
 				if(GetMsgKeyCnt()>LongKey_50)
 				{
 					temSet+=500;
@@ -102,7 +120,8 @@ void Menu_MainShow(void)
 					else
 						temSet+=10;
 				}
-
+				
+				
 				if(gParcode.Item.TemperatxUnit==2)
 				{
 					temMax = gParcode.Item.TmpUpLimit*18+320;
@@ -128,6 +147,7 @@ void Menu_MainShow(void)
 				SetOutpTmpToRef(temSet);
 				DispShowFrc2(gParcode.Item.TempSetVal,1);
 			}
+			//有锁、输入锁密码
 			else if(stMenu.LockFlag > 0)
 			{
 				stMenu.LockTmr=60;
@@ -151,8 +171,9 @@ void Menu_MainShow(void)
 				if(stMenu.LockHTmr<20)
 					DispMenuNum1(stMenu.LockNum);
 			}
-			else
+			else	//有锁、输入密码成功
 			{
+
 				if(stMenu.LockNum==0)
 				{
 					long temSet,temMax;
@@ -162,7 +183,14 @@ void Menu_MainShow(void)
 					stMenu.LockTmr = 60;
 					
 					temSet = gParcode.Item.TempSetVal;
-				
+
+					/*tjh*/
+					if(stMenu.temSetFlag==0)
+					{
+						stMenu.temSetFlag++;
+						stMenu.temSet=temSet;
+					}
+					/**/
 					if(GetMsgKeyCnt()>LongKey_50)
 					{
 						temSet+=500;
@@ -227,7 +255,14 @@ void Menu_MainShow(void)
 					
 				stMenu.TempFlag = 1;
 				stMenu.TempTmr = 60;
-
+				
+				/*tjh*/
+				if(stMenu.temSetFlag==0)
+				{
+					stMenu.temSetFlag++;
+					stMenu.temSet=gParcode.Item.TempSetVal;
+				}
+				/**/
 				if(GetMsgKeyCnt()>LongKey_50)
 				{
 					if(gParcode.Item.TempSetVal>-1500)
@@ -308,7 +343,15 @@ void Menu_MainShow(void)
 					stMenu.TempFlag = 1;
 					stMenu.TempTmr = 60;
 					stMenu.LockTmr = 0;
-					
+
+					/*tjh*/
+					if(stMenu.temSetFlag==0)
+					{
+						stMenu.temSetFlag++;
+						stMenu.temSet=gParcode.Item.TempSetVal;
+					}					
+					/**/
+				
 					if(GetMsgKeyCnt()>LongKey_50)
 					{
 						if(gParcode.Item.TempSetVal>-1500)
@@ -367,7 +410,8 @@ void Menu_MainShow(void)
 		case KEY_ENTER:
 			//added at 2025.09.18 xts
 			if(GetMsgKeyCnt()!=4) break;
-			
+
+			//输入SV锁密码
 			if(stMenu.LockFlag>0&&stMenu.LockNum==0)
 			{
 				stMenu.LockFlag = 0;
@@ -380,6 +424,14 @@ void Menu_MainShow(void)
 				//SetOutpTmpToRef(gParcode.Item.TempSetVal);
 				DispShowFrc2(gParcode.Item.TempSetVal,1);
 			}
+			/*tjh*/
+			else if(stMenu.TempFlag>0)
+			{
+				stMenu.TempFlag=0;
+				stMenu.TempTmr=1;
+				stMenu.temSetFlag=0;
+			}
+			/**/			
 			else
 			{	//Manual Control
 				if(gParcode.Item.XRunSwitch==1&&gParcode.Item.CtrlMethod==2)
@@ -862,8 +914,7 @@ void MappMenu100MS(void)
 					}
 				}
 				else
-				{
-//					DispShowFrc2(10*ADCData.ColdMeasTemp,1);				
+				{			
 					DispShowFrc2(gParcode.Item.TempSetVal,1);
 				}
 			}
