@@ -11,56 +11,9 @@
 #include "McFuncPid.h"
 #include "MappCode.h"
 
-tPICParm tHeatPic,tCoolPic;
-tPICParm tSubT2Pic;
+tPIDParm tTempPid[4];
 
-tPIDParm tHeatPid,tCoolPid;
-tPIDParm tSubT2Pid;
-
-/*---------------------------------------------------------------------
-;Functional prototype: void CalcPidFunc( void )
-;
-;On Entry:   tPICParm structure must contain qRef, qFed.
-;
-;On Exit:    tPICParm will contain qOutput  
-;
-; Return:		Void
----------------------------------------------------------------------*/
-void CalcPicFunc(tPICParm *v)
-{
-	v->qErr = v->qRef - v->qFdb;
-	
-	if(v->SatFlag == 0)
-		v->qSatErr += v->qErr;
-	else if(v->SatFlag==1&&v->qErr<0)
-		v->qSatErr += v->qErr;
-	else if(v->SatFlag==2&&v->qErr>0)
-		v->qSatErr += v->qErr;
-
-	v->qUp = (long)v->iKp*v->qErr;
-	
-	v->qUi = (long)v->iKi*v->qSatErr;
-
-	//Q = 15 - (12-6) = 9
-	v->qOutSat = (v->qUp + v->qUi)>>9;
-
-	// Saturate the output
-	if (v->qOutSat > v->qOutMax)
-	{
-	    v->SatFlag = 1;
-	    v->qOutput =  v->qOutMax;
-	}
-	else if (v->qOutSat < v->qOutMin)
-	{
-	    v->SatFlag = 2;
-	    v->qOutput =  v->qOutMin;
-	}
-	else
-	{
-	    v->SatFlag = 0;
-	    v->qOutput = v->qOutSat;
-	}
-}
+tPIDParm tSubTPid[2];
 
 /*---------------------------------------------------------------------
 ;Functional prototype: void CalcPidFunc( void )
@@ -73,26 +26,21 @@ void CalcPicFunc(tPICParm *v)
 ---------------------------------------------------------------------*/
 void CalcPidFunc(tPIDParm *v)
 {
-	v->qErr = v->qRef - v->qFdb;
+	int32_t tmpErr;
+	
+	tmpErr = v->qRef - v->qFdb;
 	
 	v->qErrD2 = v->qErrD1;
 	v->qErrD1 = v->qErrD0;
 	v->qErrP1 = v->qErrP0;
 	
-	v->qErrP0 = (long)v->qErr*v->iKp;
-	v->qErrI0 = (long)v->qErr*v->iKi;
-	v->qErrD0 = (long)v->qErr*v->iKd;
+	v->qErrP0 = tmpErr*v->iKp;
+	v->qErrI0 = tmpErr*v->iKi;
+	v->qErrD0 = tmpErr*v->iKd;
 
-	v->qErr = v->qErrP0+v->qErrI0+v->qErrD0+v->qErrD2-v->qErrP1-(v->qErrD1<<1);
+	tmpErr = v->qErrP0+v->qErrI0+v->qErrD0+v->qErrD2-v->qErrP1-(v->qErrD1<<1);
 
-	v->qErr = (v->qErr>>9);
-		
-	if(v->qErr>v->qErrMax)
-		v->qErr = v->qErrMax;
-	else if(v->qErr<v->qErrMin)
-		v->qErr = v->qErrMin;
-	
-	v->qOutput = v->qOutput + v->qErr;
+	v->qOutput = v->qOutput + tmpErr;
 
 	if(v->qOutput > v->qOutMax)
 	{
@@ -113,42 +61,232 @@ void CalcPidFunc(tPIDParm *v)
 ;
 ; Return:		Void
 ---------------------------------------------------------------------*/
+void CalcPicFunc(tPICParm *v)
+{
+	v->Err1	= v->Err0;
+	
+	v->Err0 = v->qRef - v->qFdb;
+	
+	if(v->SatFlag == 0)
+		v->qSatErr += v->Err0;
+	else if(v->SatFlag==1&&v->Err0<0)
+		v->qSatErr += v->Err0;
+	else if(v->SatFlag==2&&v->Err0>0)
+		v->qSatErr += v->Err0;
+
+	v->qUp = (long)v->iKp*v->Err0;
+	
+	v->qUi = (long)v->iKi*v->qSatErr;
+
+	v->qUd = (long)v->iKd*(v->Err0-v->Err1);
+	
+	//Q = 15 - (12-6) = 9
+	v->qOutSat = (v->qUp + v->qUi + v->qUd)>>15;
+
+	if(v->qOutSat > v->qOutMax)
+	{
+		v->qOutput = v->qOutMax;
+		v->SatFlag = 1;
+	}
+	else if(v->qOutSat < v->qOutMin)
+	{
+		v->qOutput = v->qOutMin;
+		v->SatFlag = 2;
+	}
+	else
+	{
+		v->qOutput = v->qOutSat;
+		v->SatFlag = 0;
+	}
+}
+/*---------------------------------------------------------------------
+;Functional prototype: void CalcPidParm1( void )
+;
+;On Entry:   tPICParm structure must contain qRef, qFed.
+;
+;On Exit:    tPICParm will contain qOutput  
+;
+; Return:		Void
+---------------------------------------------------------------------*/
+void CalcPidPar1(tPIDParm *v)
+{
+	int32_t tmpdata;
+	
+	if(v->qRef>=8000)//800.0°C
+	{
+		v->iKp = 65536;
+		v->iKi = 328;
+		v->iKd = 240000;
+	}
+	else if(v->qRef>=6000)//500.0°C
+	{
+		tmpdata = 8000-v->qRef;
+		
+		v->iKp = 65536 - tmpdata*10;
+		v->iKi = 328 - (tmpdata*64)/1000;
+		v->iKd = 240000 - tmpdata*40;
+	}
+	else if(v->qRef>=4000)
+	{
+		tmpdata = 6000-v->qRef;
+		
+		v->iKp = 45536 - tmpdata*8;
+		v->iKi = 200 - (tmpdata*50)/1000;
+		v->iKd = 160000 - tmpdata*32;
+	}
+	else if(v->qRef>=2000)
+	{
+		tmpdata = 4000-v->qRef;
+		
+		v->iKp = 29536 - tmpdata*5;
+		v->iKi = 100 - (tmpdata*32)/1000;
+		v->iKd = 96000 - tmpdata*20;
+	}
+	else
+	{
+		v->iKp = 19536;
+		v->iKi = 36;
+		v->iKd = 56000;
+	}
+}
+
+/*---------------------------------------------------------------------
+;Functional prototype: void CalcPidParm1( void )
+;
+;On Entry:   tPICParm structure must contain qRef, qFed.
+;
+;On Exit:    tPICParm will contain qOutput  
+;
+; Return:		Void
+---------------------------------------------------------------------*/
+void CalcPidPar2(tPIDParm *v)
+{
+	int32_t tmpdata;
+	
+	if(v->qRef>=8000)//800.0°C
+	{
+		v->iKp = 65536;
+		v->iKi = 328;
+		v->iKd = 240000;
+	}
+	else if(v->qRef>=6000)//500.0°C
+	{
+		tmpdata = 8000-v->qRef;
+		
+		v->iKp = 65536 - tmpdata*10;
+		v->iKi = 328 - (tmpdata*64)/1000;
+		v->iKd = 240000 - tmpdata*40;
+	}
+	else if(v->qRef>=4000)
+	{
+		tmpdata = 6000-v->qRef;
+		
+		v->iKp = 45536 - tmpdata*8;
+		v->iKi = 200 - (tmpdata*50)/1000;
+		v->iKd = 160000 - tmpdata*32;
+	}
+	else if(v->qRef>=2000)
+	{
+		tmpdata = 4000-v->qRef;
+		
+		v->iKp = 29536 - tmpdata*5;
+		v->iKi = 100 - (tmpdata*32)/1000;
+		v->iKd = 96000 - tmpdata*20;
+	}
+	else
+	{
+		v->iKp = 19536;
+		v->iKi = 36;
+		v->iKd = 56000;
+	}
+}
+/*---------------------------------------------------------------------
+;Functional prototype: void CalcPidParm1( void )
+;
+;On Entry:   tPICParm structure must contain qRef, qFed.
+;
+;On Exit:    tPICParm will contain qOutput  
+;
+; Return:		Void
+---------------------------------------------------------------------*/
+void CalcPidPar3(tPIDParm *v)
+{
+	int32_t tmpdata;
+	
+	if(v->qRef>=8000)//800.0°C
+	{
+		v->iKp = 65536;
+		v->iKi = 328;
+		v->iKd = 240000;
+	}
+	else if(v->qRef>=6000)//500.0°C
+	{
+		tmpdata = 8000-v->qRef;
+		
+		v->iKp = 65536 - tmpdata*10;
+		v->iKi = 328 - (tmpdata*64)/1000;
+		v->iKd = 240000 - tmpdata*40;
+	}
+	else if(v->qRef>=4000)
+	{
+		tmpdata = 6000-v->qRef;
+		
+		v->iKp = 45536 - tmpdata*8;
+		v->iKi = 200 - (tmpdata*50)/1000;
+		v->iKd = 160000 - tmpdata*32;
+	}
+	else if(v->qRef>=2000)
+	{
+		tmpdata = 4000-v->qRef;
+		
+		v->iKp = 29536 - tmpdata*5;
+		v->iKi = 100 - (tmpdata*32)/1000;
+		v->iKd = 96000 - tmpdata*20;
+	}
+	else
+	{
+		v->iKp = 19536;
+		v->iKi = 36;
+		v->iKd = 56000;
+	}
+}
+
+/*---------------------------------------------------------------------
+;Functional prototype: void CalcPidFunc( void )
+;
+;On Entry:   tPICParm structure must contain qRef, qFed.
+;
+;On Exit:    tPICParm will contain qOutput  
+;
+; Return:		Void
+---------------------------------------------------------------------*/
 void InitPidParm(void)
 {
-	tHeatPic.iKp = ((long)gParcode.Item.qPID01Kp<<PidQBit)/1000;
-	tHeatPic.iKi = ((long)gParcode.Item.qPID01Ki<<PidQBit)/1000;
+	tTempPid[gCodeId].iKp = ((long)gParcode[gCodeId].Item.qPID01Kp<<PidQBit)/10;
+	tTempPid[gCodeId].iKi = ((long)gParcode[gCodeId].Item.qPID01Ki<<PidQBit)/1000;
+	tTempPid[gCodeId].iKd = ((long)gParcode[gCodeId].Item.qPID01Kd<<PidQBit)/10;
 
-	tHeatPic.qOutMax = 4096;
-	tHeatPic.qOutMin = 0;
-		
-	tCoolPic.iKp = ((long)gParcode.Item.qPID02Kp<<PidQBit)/1000;
-	tCoolPic.iKi = ((long)gParcode.Item.qPID02Ki<<PidQBit)/1000;
-
-	tCoolPic.qOutMax = 4096;
-	tCoolPic.qOutMin = 0;
-
-	tSubT2Pic.iKp = ((long)gParcode.Item.qPID11Kp<<PidQBit)/1000;
-	tSubT2Pic.iKi = ((long)gParcode.Item.qPID11Ki<<PidQBit)/1000;
-
-	tSubT2Pic.qOutMax = 4096;
-	tSubT2Pic.qOutMin = 0;
-
-	tHeatPid.iKp = ((long)gParcode.Item.qPID01Kp<<PidQBit)/1000;
-	tHeatPid.iKi = ((long)gParcode.Item.qPID01Ki<<PidQBit)/1000;
-	tHeatPid.iKd = (tHeatPid.iKi>>1);
-
-	tHeatPid.qOutMax = 4096;
-	tHeatPid.qOutMin = 0;
-	tHeatPid.qErrMax = 16;
-	tHeatPid.qErrMin = -16;
+	tTempPid[0].qOutMax = 1UL<<24;
+	tTempPid[0].qOutMin = 0;
+	tTempPid[0].qOutput = 0;
 	
-	tCoolPid.iKp = ((long)gParcode.Item.qPID02Kp<<PidQBit)/1000;
-	tCoolPid.iKi = ((long)gParcode.Item.qPID02Ki<<PidQBit)/1000;
-	tCoolPid.iKd = (tCoolPid.iKi>>1);
+	tTempPid[1].qOutMax = 1UL<<24;
+	tTempPid[1].qOutMin = 0;
+	tTempPid[1].qOutput = 0;
+
+	tTempPid[2].qOutMax = 1UL<<24;
+	tTempPid[2].qOutMin = 0;
+	tTempPid[2].qOutput = 0;
+
+	tTempPid[3].qOutMax = 1UL<<24;
+	tTempPid[3].qOutMin = 0;
+	tTempPid[3].qOutput = 0;
 	
-	tCoolPid.qOutMax = 4096;
-	tCoolPid.qOutMin = 0;
-	tCoolPid.qErrMax = 1000;
-	tCoolPid.qErrMin = -1000;
+	tSubTPid[0].iKp = ((long)gParcode[gCodeId].Item.qPID11Kp<<PidQBit)/10;
+	tSubTPid[0].iKi = 0;//((long)gParcode[gCodeId].Item.qPID11Ki<<PidQBit)/1000;
+	tSubTPid[0].iKd = 0;//((long)gParcode[gCodeId].Item.qPID11Kd<<PidQBit)/10;
+	
+	tSubTPid[0].qOutMax = 1UL<<21;
+	tSubTPid[0].qOutMin = -tSubTPid[0].qOutMax;
 }
 

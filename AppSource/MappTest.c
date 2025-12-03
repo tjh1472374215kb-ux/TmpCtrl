@@ -15,7 +15,7 @@ void MappMTestFunc(void)
 		
 		tTestPara.uDelayCnt=2;
 		while(tTestPara.uDelayCnt--);
-		if(P_KEY_IN>0)
+		if(P_KEY_ET>0)
 			tTestPara.MTestStep=2;
 		else
 			tTestPara.MTestStep=0;
@@ -31,7 +31,7 @@ void MappMTestFunc(void)
 		{
 			tTestPara.uDelayCnt--;
 
-			if(P_KEY_IN>0)
+			if(P_KEY_ET>0)
 			{
 				if(tTestData.Item.CtrlFlag>0)
 				{
@@ -40,7 +40,7 @@ void MappMTestFunc(void)
 					for(ui=0;ui<16;ui++)
 						tTestData.strBuf[ui] = 0;
 					tTestData.Item.SwVersion = SofeWareVer;
-					DispShowFrc2(SofeWareVer,2);
+					DispShowFrc2(0,SofeWareVer,2);
 				}
 			}
 			else
@@ -422,27 +422,27 @@ void MappIOLedFunc(void)
 	switch(GetMsgKeyData())
 	{
 		case KEY_MODE:
-			DispMenuNum1(0123);
-			DispMenuNum2(4567);
+			DispMenuNum1(0,0123);
+			DispMenuNum2(0,4567);
 		
 			tTestData.Item.KeyMode = 1;
 			tTestPara.uKeyFlag |=0x01;
 			break;
 		case KEY_UP:
-			DispShowFrc1(1234,1);
-			DispShowFrc2(5678,1);
+			DispShowFrc1(0,1234,1);
+			DispShowFrc2(0,5678,1);
 			tTestData.Item.KeyUp = 1;
 			tTestPara.uKeyFlag |=0x02;
 			break;
 		case KEY_DOWN:
-			DispShowFrc1(2345,1);
-			DispShowFrc2(6789,1);
+			DispShowFrc1(0,2345,1);
+			DispShowFrc2(0,6789,1);
 			tTestData.Item.KeyDown = 1;
 			tTestPara.uKeyFlag |=0x04;
 			break;
 		case KEY_ENTER:
-			DispShowFrc1(3456,1);
-			DispShowFrc2(7890,1);
+			DispShowFrc1(0,3456,1);
+			DispShowFrc2(0,7890,1);
 			tTestData.Item.KeyEnter = 1;
 			tTestPara.uKeyFlag |=0x08;
 			break;

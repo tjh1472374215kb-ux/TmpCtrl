@@ -7,7 +7,7 @@ typedef struct
 {
 	int16_t	qOutTmp; 	 							   
 	int16_t	qSetTmp;
-	
+
 	int16_t	qRefTmp;
 	int16_t	qFedTmp;
 	
@@ -22,22 +22,18 @@ typedef struct
 	int16_t	qTTimeDt;
 	
 	int16_t	Equation;
-	uint32_t MaxTmpPU;
+	int16_t	NearFlag;
+	
 	uint32_t MaxOutPU;
 }Temp_Ramp;
 
 
-extern Temp_Ramp tHeatRamp,tCoolRamp;
+extern Temp_Ramp tTempRamp[4];
 
-void InitTempRamp(void);
+void InitTempRampParm(void);
 void CalcTempRamp(Temp_Ramp* v);
 
-void SetOutpTmpToRef(int16_t tmp);
-void SetRxINTmpToFed(int16_t tmp);
-void SetRxINTmpToSub(int16_t tmp);
-
-void SetHeatTmpToRef(int16_t tmp);
-void SetHeatTmpToFed(int16_t tmp);
-void SetCoolTmpToRef(int16_t tmp);
-void SetCoolTmpToFed(int16_t tmp);
+void InitTempRamp(uint8_t id,uint8_t Flag);
+void SetTempToRef(int16_t id,int16_t tmp);
+void SetTempToFed(int16_t id,int16_t tmp);
 

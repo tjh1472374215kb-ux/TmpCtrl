@@ -12,7 +12,9 @@
 #include "MappCode.h"
 #include "MappShow.h"
 
-CtrlOut_PARM tCtrlOutParm;
+#include "MCtrlFunx.c"
+
+CtrlOut_PARM tCtrlOutParm[4];
 /*---------------------------------------------------------------------
 ;Functional prototype: void DoMainCtrlLoop(void)
 ;
@@ -24,628 +26,108 @@ CtrlOut_PARM tCtrlOutParm;
 ---------------------------------------------------------------------*/
 void DoMainCtrlLoop(void)
 {
-	if(tCtrlOutParm.OutpSwitch>0)
-	{
-//---增加自学习内容 2025.09.03---------------------------
-		
-		tPmLearn.uFedTemp = tHeatRamp.qFedTmp;
-		tPmLearn.uFedOutp = tCtrlOutParm.TempOutPut;
-		tPmLearn.HeatCoolSw=tCtrlOutParm.HeatCoolSw;
-		tPmLearn.PeriodFalg=tCtrlOutParm.PeriodTime;
-		CalcParmLearn(&tPmLearn);
-//-------------------------------------------------------
-		if(gParcode.Item.CtrlStyle==1)
-		{
-			tCtrlOutParm.HeatCoolSw=1;
-			tCtrlOutParm.PeriodTime++;
-			
-			if(tCtrlOutParm.PeriodTime>=tCtrlOutParm.TempPeriod)
-			{
-				tCtrlOutParm.PeriodTime = 0;
-				CalcHeatTmpOutput();
-			}
-		}
-		else if(gParcode.Item.CtrlStyle==2)
-		{
-			tCtrlOutParm.HeatCoolSw=2;
-			tCtrlOutParm.PeriodTime++;
-			
-			if(tCtrlOutParm.PeriodTime>=tCtrlOutParm.TempPeriod)
-			{
-				tCtrlOutParm.PeriodTime = 0;
-				CalcCoolTmpOutput();
-			}
-		}
-		else if(gParcode.Item.CtrlStyle==3)
-		{
-			int16_t tmpErr;
-
-			tmpErr = tHeatRamp.qRefTmp - tHeatRamp.qFedTmp;
-			
-			if(tmpErr > tCtrlOutParm.qHeatCoolErr)
-			{//start to heat...
-				if(tCtrlOutParm.HeatCoolSw==0)
-				{
-					tCtrlOutParm.HeatCoolSw = 1;
-
-					tCtrlOutParm.TempPeriod = gParcode.Item.HeatPeriod;
-
-					tCtrlOutParm.PeriodTime = tCtrlOutParm.TempPeriod;
-					//initial the current output temperature value...
-					tHeatRamp.qOutTmp = tHeatRamp.qFedTmp;
-				}
-			}
-			else if(tmpErr < -tCtrlOutParm.qHeatCoolErr)
-			{//start to Cool...
-				if(tCtrlOutParm.HeatCoolSw==0)
-				{
-					tCtrlOutParm.HeatCoolSw = 2;
-
-					tCtrlOutParm.TempPeriod = gParcode.Item.CoolPeriod;
-					tCtrlOutParm.PeriodTime = tCtrlOutParm.TempPeriod;
-					//initial the current output temperature value...
-					tCoolRamp.qOutTmp = tCoolRamp.qFedTmp;
-				}
-			}
-
-			if(tCtrlOutParm.HeatCoolSw==1)
-			{
-				tCtrlOutParm.PeriodTime++;
-		
-				if(tCtrlOutParm.PeriodTime>=tCtrlOutParm.TempPeriod)
-				{
-					tCtrlOutParm.PeriodTime = 0;
-					CalcHeatTmpOutput();
-
-					if(tHeatRamp.Equation==1)
-					{	//close to heat...
-						if(tHeatRamp.qFedTmp>=tHeatRamp.qRefTmp)
-							tCtrlOutParm.HeatCoolSw=0;
-					}
-				}
-			}
-			else if(tCtrlOutParm.HeatCoolSw==2)
-			{
-				tCtrlOutParm.PeriodTime++;
-			
-				if(tCtrlOutParm.PeriodTime>=tCtrlOutParm.TempPeriod)
-				{
-					tCtrlOutParm.PeriodTime = 0;
-					CalcCoolTmpOutput();
-
-					if(tCoolRamp.Equation==1)
-					{//close to Cool...
-						if(tHeatRamp.qFedTmp<=tHeatRamp.qRefTmp)
-							tCtrlOutParm.HeatCoolSw=0;
-					}
-				}
-			}
-		}
-	}
+	DoMainCtrlFunx(0);
+	DoMainCtrlFunx(1);
+#if(TempCtrlType==TempCtrlWK04)
+	DoMainCtrlFunx(2);
+	DoMainCtrlFunx(3);
+#endif
 }
-
 /*---------------------------------------------------------------------
 ;Functional prototype: void SetOutputSwitch(void)
 ;
 ;description:
 ;
-;On Entry:   ON or OFF;
+;On Entry:	 ON or OFF;
 ;
-;On Exit:    void .
+;On Exit: 	 void .
 ---------------------------------------------------------------------*/
-void SetOutputSwitch(uint16_t OnOff)
+void SetOutputSwitch(uint8_t id,uint8_t OnOff)
 {
-	tCtrlOutParm.OutpSwitch = OnOff;
-
-	tCtrlOutParm.HeatPidSwi = 0;
-	tCtrlOutParm.CoolPidSwi = 0;
-	tCtrlOutParm.InverseSwi = 0;
+	tCtrlOutParm[id].OutpSwitch = OnOff;
 	
-	if(tCtrlOutParm.OutpSwitch>0)
+	if(tCtrlOutParm[id].OutpSwitch>0)
 	{
-		tCtrlOutParm.HeatCoolSw = 0;
-		tCtrlOutParm.TempOutPut = 0;
-		tCtrlOutParm.OutpStatus = 0;
+		tCtrlOutParm[id].HeatCoolSw = 0;
+		tCtrlOutParm[id].TempOutPut = 0;
 		
 		//make sure to run in next second..
-		if(gParcode.Item.CtrlStyle==1)
-			tCtrlOutParm.TempPeriod = gParcode.Item.HeatPeriod;
-		else if(gParcode.Item.CtrlStyle==2)
-			tCtrlOutParm.TempPeriod = gParcode.Item.CoolPeriod;
+		if(gParcode[id].Item.CtrlStyle==1)
+		{
+			tCtrlOutParm[id].TempPeriod = gParcode[id].Item.HeatPeriod;
 
-		tCtrlOutParm.PeriodTime = tCtrlOutParm.TempPeriod;
-		
+			InitTempRamp(id,1);
+		}
+		else if(gParcode[id].Item.CtrlStyle==2)
+		{
+			tCtrlOutParm[id].TempPeriod = gParcode[id].Item.CoolPeriod;
+
+			InitTempRamp(id,0);
+		}
+
+		tCtrlOutParm[id].PeriodTime = tCtrlOutParm[id].TempPeriod;
+
+		tCtrlOutParm[id].TempErrMax = 200;
+
 		//initial the current output temperature value...
-		tHeatRamp.qOutTmp = tHeatRamp.qFedTmp;
-		tCoolRamp.qOutTmp = tCoolRamp.qFedTmp;
-
-//--added at 2025.09.03 xts--------------------
-		tPmLearn.uFedTemp = tHeatRamp.qFedTmp;
-		tPmLearn.uBakTemp = tPmLearn.uFedTemp;
-		
-		tPmLearn.SameCount = 0;
-		tPmLearn.SameMaxNm = 0;
-		tPmLearn.EstMaxTmp = 0;
-		tPmLearn.uBakOutp  = 0;
-		tPmLearn.uAllTemp  = 0;
-		tPmLearn.UpDownFalg = 0;
+		tTempRamp[id].qOutTmp = tTempRamp[id].qFedTmp;
 //-----------end of 0903----------------------
 
-/*
-		if(gParcode.Item.CtrlStyle==3)
-		{	//ERROR 12
-			if(gParcode.Item.HeatOutput==gParcode.Item.CoolOutput)
-				SetErrorCode(14);
-			else if(gParcode.Item.HeatOutput<3&&gParcode.Item.CoolOutput<3)
-				SetErrorCode(14);
-		}
-*/
 	}
 	else
 	{
-		tCtrlOutParm.HeatPwmSwOn = 0;
-		tCtrlOutParm.CoolPwmSwOn = 0;
+		tCtrlOutParm[id].TmpPwmSwOn = 0;
 
-		SetOutpDC12V(0);
-		SetOutpRelay(0);
+		SetOutxDC12V(id,0);
+		SetOutxRelay(id,0);
 	}
 }
 
 /*----------------------------------------*/
 /*----------------------------------------*/
-uint16_t GetOutputFlag(void)
+uint16_t GetOutputFlag(uint8_t id)
 {
-	return tCtrlOutParm.OutpSwitch;
+	return tCtrlOutParm[id].OutpSwitch;
 }
+
 /*---------------------------------------------------------------------
 ;Functional prototype: void SetOutpTmpToRef( void )
 ;
-;On Entry:  Ref/Fed Temperature.
+;On Entry:	Ref/Fed Temperature.
 ;
-;On Exit:   void  
+;On Exit: 	void	
 ;
-; Return:		Void
+; Return: 	Void
 ---------------------------------------------------------------------*/
-void SetOutpTmpToRef(int16_t tmp)
+void SetOutpTmpToRef(int16_t id,int16_t tmp)
 {
-	tCtrlOutParm.SetTempValue = tmp;
+	tCtrlOutParm[id].SetTempValue = tmp;
 	
-	SetHeatTmpToRef(tCtrlOutParm.SetTempValue);
-
-	SetCoolTmpToRef(tCtrlOutParm.SetTempValue);
-
-	tPmLearn.SameCount = 0;
-	tPmLearn.SameMaxNm = 2;
-	tPmLearn.EstMaxTmp = 0;
-	tPmLearn.uBakOutp  = 0;
-	tPmLearn.uAllTemp  = 0;
-	tPmLearn.UpDownFalg = 0;
+	SetTempToRef(id,tmp);
 }
 
-void SetRxINTmpToFed(int16_t tmp)
+void SetRxINTmpToFed(int16_t id,int16_t tmp)
 {
-	tCtrlOutParm.GetTempT1Val = tmp + gParcode.Item.ErrCorrectedV;
+	tCtrlOutParm[id].GetTempT1Val = tmp + gParcode[id].Item.ErrCorrectedV;
 
-	if(tCtrlOutParm.GetTempT1Val>(gParcode.Item.UpLmtWarn*10))
-		SetErrorCode(2);
-	else if(tCtrlOutParm.GetTempT1Val<(gParcode.Item.DnLmtWarn*10))
-		SetErrorCode(3);
+	if(tCtrlOutParm[id].GetTempT1Val>(gParcode[id].Item.UpLmtWarn*10))
+		SetErrorCode(id,2);
+	else if(tCtrlOutParm[id].GetTempT1Val<(gParcode[id].Item.DnLmtWarn*10))
+		SetErrorCode(id,3);
 	
-	
-//	TempErrorWarn();
-	
-	SetHeatTmpToFed(tCtrlOutParm.GetTempT1Val);
-
-	SetCoolTmpToFed(tCtrlOutParm.GetTempT1Val);
+	SetTempToFed(id,tCtrlOutParm[id].GetTempT1Val);
 }
 
-void SetRxINTmpToSub(int16_t tmp)
+void SetRxINTmpToSub(int16_t id,int16_t tmp)
 {
-	tCtrlOutParm.GetTempT2Val = tmp + gParcode.Item.ErrCorrectedV;
+	tCtrlOutParm[id].GetTempT2Val = tmp + gParcode[id].Item.ErrCorrectedV;
 
-	if(tCtrlOutParm.GetTempT2Val>=(gParcode.Item.CscdT2Limit*10))
-		tCtrlOutParm.GetTempT2Val=(gParcode.Item.CscdT2Limit*10);
+	if(tCtrlOutParm[id].GetTempT2Val>=(gParcode[id].Item.CscdT2Limit*10))
+		tCtrlOutParm[id].GetTempT2Val=(gParcode[id].Item.CscdT2Limit*10);
 		
-	tCtrlOutParm.qTempT2Value = tCtrlOutParm.GetTempT2Val;//((long)(tCtrlOutParm.GetTempT2Val+TempMinPU)<<15)/TempMaxPU;
+	tCtrlOutParm[id].qTempT2Value = tCtrlOutParm[id].GetTempT2Val;//((long)(tCtrlOutParm.GetTempT2Val+TempMinPU)<<15)/TempMaxPU;
 }
 
-/*---------------------------------------------------------------------
-;Functional prototype: void CalcHeatTmpOutput(void)
-;
-;description:
-;
-;On Entry:   tHeatRamp structure and tPICParm structure;
-;
-;On Exit:    Heat Output Duty Ratio .
----------------------------------------------------------------------*/
-void CalcHeatTmpOutput(void)
-{
-	int16_t tmpErr;
-		
-	tHeatRamp.qSetTmp=tHeatRamp.qRefTmp;
-
-	if(tHeatRamp.Equation==1)
-	{
-		tmpErr = tHeatRamp.qFedTmp - tHeatRamp.qOutTmp;
-
-		if(tmpErr > tCtrlOutParm.qUpErrWarn)
-		{//ERROR 3
-			SetErrorCode(4);
-		}
-		else if(tmpErr < tCtrlOutParm.qDnErrWarn)
-		{//ERROR 4
-			SetErrorCode(5);
-		}
-	}
-		
-	CalcTempRamp(&tHeatRamp);
-	
-//-------------------added at 2025.08.22-xts---------------------
-	tmpErr = tHeatRamp.qOutTmp-tHeatRamp.qFedTmp;
-
-	if(tmpErr>50)//5.0
-	{
-		if(tmpErr>150)//15.0
-		{
-			tCtrlOutParm.TempOutPut = tHeatPic.qOutMax;
-
-			tCtrlOutParm.HeatPidSwi = 0;
-		}
-		else if(tmpErr>100)//10.0
-		{
-			if(tPmLearn.EstFedTmp<15)//2.0
-				tCtrlOutParm.TempOutPut = tHeatPic.qOutMax;
-			else if(tPmLearn.EstMaxTmp>=40)
-			{
-				if(tPmLearn.UpDownFalg==2)
-					tCtrlOutParm.TempOutPut = 50UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
-				else if(tPmLearn.EstFedTmp<25)
-					tCtrlOutParm.TempOutPut = 30UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
-				else if(tPmLearn.EstFedTmp<35)
-					tCtrlOutParm.TempOutPut = 20UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
-				else
-					tCtrlOutParm.TempOutPut = 10UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
-			}
-			else
-			{
-				if(tPmLearn.UpDownFalg==2)
-					tCtrlOutParm.TempOutPut = (tHeatPic.qOutMax*3)>>2;
-				else if(tPmLearn.EstFedTmp<25)
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>1;
-				else if(tPmLearn.EstFedTmp<35)
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>2;
-				else
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>3;
-			}
-		}
-		else 
-		{
-			if(tPmLearn.EstFedTmp<10)//2.0
-				tCtrlOutParm.TempOutPut = tHeatPic.qOutMax;
-			else if(tPmLearn.EstMaxTmp>=40)
-			{
-				if(tPmLearn.UpDownFalg==2)
-					tCtrlOutParm.TempOutPut = 50UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
-				else if(tPmLearn.EstFedTmp<20)
-					tCtrlOutParm.TempOutPut = 20UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
-				else if(tPmLearn.EstFedTmp<30)
-					tCtrlOutParm.TempOutPut = 10UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
-				else
-					tCtrlOutParm.TempOutPut = 5UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
-			}
-			else
-			{
-				if(tPmLearn.UpDownFalg==2)
-					tCtrlOutParm.TempOutPut = (tHeatPic.qOutMax*3)>>2;
-				else if(tPmLearn.EstFedTmp<20)
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>1;
-				else if(tPmLearn.EstFedTmp<30)
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>2;
-				else
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>3;
-			}
-			
-			if(tCtrlOutParm.HeatPidSwi>0)
-				tCtrlOutParm.HeatPidSwi = 2;
-		}
-		tHeatPic.qSatErr = 0;//((long)tCtrlOutParm.TempOutPut<<14)/tHeatPic.iKi;
-	}
-	else if(tmpErr<-50)//-5.0du
-	{
-		tCtrlOutParm.TempOutPut = 0;
-
-		tHeatPic.qSatErr = 0;
-	}
-	else
-	//------------------end of file------------------------------------
-	{
-		if(tCtrlOutParm.HeatPidSwi<=1)
-		{
-			if(tmpErr>10&&tPmLearn.UpDownFalg==1)//1.0
-			{
-				if(tPmLearn.EstFedTmp>20)
-					tCtrlOutParm.TempOutPut = 0;
-				else if(tPmLearn.EstMaxTmp>=40)
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>4;
-				else
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>3;
-
-				tCtrlOutParm.HeatPidSwi = 1;
-			}
-			else
-			{
-				if(tPmLearn.UpDownFalg==2)
-				{
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>2;
-				}
-				else
-				{
-					tCtrlOutParm.TempOutPut = 0;
-				}
-				tHeatPic.qSatErr = ((long)tCtrlOutParm.TempOutPut<<8)/tHeatPic.iKi;
-				tCtrlOutParm.HeatPidSwi = 2;
-			}
-		}
-		else //if(tCtrlOutParm.HeatPidSwi>1)
-		{
-			tHeatPic.qRef = tHeatRamp.qOutTmp;
-			tHeatPic.qFdb = tHeatRamp.qFedTmp;
-			
-			CalcPicFunc(&tHeatPic);
-
-			#if(TempCtrlType==TempCtrlWF96||TempCtrlType==TempCtrlWF96R||\
-					TempCtrlType==TempCtrlWF49||TempCtrlType==TempCtrlWF49R)
-			if(gParcode.Item.CascadeSwon==2)
-			{
-				tSubT2Pic.qRef = tHeatPic.qOutput;
-				tSubT2Pic.qFdb = tCtrlOutParm.qTempT2Value;
-			
-				CalcPicFunc(&tSubT2Pic);
-
-				tCtrlOutParm.TempOutPut = tSubT2Pic.qOutput;
-			}
-			else
-			{
-				tCtrlOutParm.TempOutPut = tHeatPic.qOutput;
-			}
-			#else
-			tCtrlOutParm.TempOutPut = tHeatPic.qOutput;
-			#endif
-		}
-	}
-	
-	if(gParcode.Item.HeatOutput==2)
-	{
-		uint16_t tmpdata;
-
-		tmpdata = (100UL*tCtrlOutParm.TempOutPut)>>12;
-		
-		if(tmpdata > (gParcode.Item.HeatAnlgMax*10))
-			tmpdata = gParcode.Item.HeatAnlgMax*10;
-		else if(tmpdata < (gParcode.Item.HeatAnlgMin*10))
-			tmpdata = gParcode.Item.HeatAnlgMin*10;
-		
-		SetOutpDACxV(tmpdata);
-	}
-	else
-	{
-		tCtrlOutParm.HeatPwmHCnt = ((uint32_t)tHeatRamp.MaxOutPU*tCtrlOutParm.TempOutPut)>>12;
-		tCtrlOutParm.HeatPwmLCnt = tHeatRamp.MaxOutPU-tCtrlOutParm.HeatPwmHCnt;
-
-		if(gParcode.Item.HeatOutput==1)
-			tCtrlOutParm.HeatPwmSwOn = 1;
-		else
-			tCtrlOutParm.HeatPwmSwOn = 2;
-	}
-}
-/*---------------------------------------------------------------------
-;Functional prototype: void CalcCoolTmpOutput(void)
-;
-;description:
-;
-;On Entry:   tCoolRamp structure and tPICParm structure;
-;
-;On Exit:    Cool Output Duty Ratio .
----------------------------------------------------------------------*/
-void CalcCoolTmpOutput(void)
-{
-	int16_t tmpErr;
-	
-	tCoolRamp.qSetTmp=tCoolRamp.qRefTmp;
-
-	if(tCoolRamp.Equation==1)
-	{
-		tmpErr = tCoolRamp.qFedTmp - tCoolRamp.qOutTmp;
-
-		if(tmpErr > tCtrlOutParm.qUpErrWarn)
-		{//ERROR 3
-			SetErrorCode(4);
-		}
-		else if(tmpErr < tCtrlOutParm.qDnErrWarn)
-		{//ERROR 4
-			SetErrorCode(5);
-		}
-	}
-	
-	CalcTempRamp(&tCoolRamp);
-
-	//-------------------added at 2025.08.22-xts---------------------
-	tmpErr = tHeatRamp.qFedTmp-tHeatRamp.qOutTmp;
-
-	if(tmpErr>50)//5.0
-	{
-		if(tmpErr>150)//15.0
-		{
-			tCtrlOutParm.TempOutPut = tHeatPic.qOutMax;
-
-			tCtrlOutParm.HeatPidSwi = 0;
-		}
-		else if(tmpErr>100)//10.0
-		{
-			if(tPmLearn.EstFedTmp<15)//2.0
-				tCtrlOutParm.TempOutPut = tHeatPic.qOutMax;
-			else if(tPmLearn.EstMaxTmp>=40)
-			{
-				if(tPmLearn.UpDownFalg==2)
-					tCtrlOutParm.TempOutPut = 50UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
-				else if(tPmLearn.EstFedTmp<25)
-					tCtrlOutParm.TempOutPut = 30UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
-				else if(tPmLearn.EstFedTmp<35)
-					tCtrlOutParm.TempOutPut = 20UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
-				else
-					tCtrlOutParm.TempOutPut = 10UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
-			}
-			else
-			{
-				if(tPmLearn.UpDownFalg==2)
-					tCtrlOutParm.TempOutPut = (tHeatPic.qOutMax*3)>>2;
-				else if(tPmLearn.EstFedTmp<25)
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>1;
-				else if(tPmLearn.EstFedTmp<35)
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>2;
-				else
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>3;
-			}
-		}
-		else 
-		{
-			if(tPmLearn.EstFedTmp<10)//2.0
-				tCtrlOutParm.TempOutPut = tHeatPic.qOutMax;
-			else if(tPmLearn.EstMaxTmp>=40)
-			{
-				if(tPmLearn.UpDownFalg==2)
-					tCtrlOutParm.TempOutPut = 50UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
-				else if(tPmLearn.EstFedTmp<20)
-					tCtrlOutParm.TempOutPut = 20UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
-				else if(tPmLearn.EstFedTmp<30)
-					tCtrlOutParm.TempOutPut = 10UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
-				else
-					tCtrlOutParm.TempOutPut = 5UL*tHeatPic.qOutMax/tPmLearn.EstMaxTmp;
-			}
-			else
-			{
-				if(tPmLearn.UpDownFalg==2)
-					tCtrlOutParm.TempOutPut = (tHeatPic.qOutMax*3)>>2;
-				else if(tPmLearn.EstFedTmp<20)
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>1;
-				else if(tPmLearn.EstFedTmp<30)
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>2;
-				else
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>3;
-			}
-			
-			if(tCtrlOutParm.HeatPidSwi>0)
-				tCtrlOutParm.HeatPidSwi = 2;
-		}
-		tHeatPic.qSatErr = 0;//((long)tCtrlOutParm.TempOutPut<<14)/tHeatPic.iKi;
-	}
-	else if(tmpErr<-50)//-5.0du
-	{
-		tCtrlOutParm.TempOutPut = 0;
-
-		tHeatPic.qSatErr = 0;
-	}
-	else
-	//------------------end of file------------------------------------
-	{
-		if(tCtrlOutParm.HeatPidSwi<=1)
-		{
-			if(tmpErr>10&&tPmLearn.UpDownFalg==1)//1.0
-			{
-				if(tPmLearn.EstFedTmp>20)
-					tCtrlOutParm.TempOutPut = 0;
-				else if(tPmLearn.EstMaxTmp>=40)
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>4;
-				else
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>3;
-
-				tCtrlOutParm.HeatPidSwi = 1;
-			}
-			else
-			{
-				if(tPmLearn.UpDownFalg==2)
-				{
-					tCtrlOutParm.TempOutPut = tHeatPic.qOutMax>>2;
-				}
-				else
-				{
-					tCtrlOutParm.TempOutPut = 0;
-				}
-				tHeatPic.qSatErr = ((long)tCtrlOutParm.TempOutPut<<8)/tHeatPic.iKi;
-				tCtrlOutParm.HeatPidSwi = 2;
-			}
-		}
-		else //if(tCtrlOutParm.HeatPidSwi>1)
-		{
-			//tCoolPic.qRef = tCoolRamp.qOutTmp;
-			//tCoolPic.qFdb = tCoolRamp.qFedTmp;
-			tCoolPic.qRef = tCoolRamp.qFedTmp;
-			tCoolPic.qFdb = tCoolRamp.qOutTmp;
-			
-			CalcPicFunc(&tCoolPic);
-
-			#if(TempCtrlType==TempCtrlWF96||TempCtrlType==TempCtrlWF96R||\
-					TempCtrlType==TempCtrlWF49||TempCtrlType==TempCtrlWF49R)
-			if(gParcode.Item.CascadeSwon==2)
-			{
-				tSubT2Pic.qRef = tCtrlOutParm.qTempT2Value;
-				tSubT2Pic.qFdb = tCoolPic.qOutput;
-			
-				CalcPicFunc(&tSubT2Pic);
-
-				tCtrlOutParm.TempOutPut = tSubT2Pic.qOutput;
-			}
-			else
-			{
-				tCtrlOutParm.TempOutPut = tHeatPic.qOutput;
-			}
-			#else
-			tCtrlOutParm.TempOutPut = tHeatPic.qOutput;
-			#endif
-		}
-	}
-	if(gParcode.Item.CoolOutput==2)
-	{
-		uint16_t tmpdata;
-
-		tmpdata = (100UL*tCtrlOutParm.TempOutPut)>>12;
-
-		if(tmpdata > (gParcode.Item.CoolAnlgMax*10))
-			tmpdata = gParcode.Item.CoolAnlgMax*10;
-		else if(tmpdata < (gParcode.Item.CoolAnlgMin*10))
-			tmpdata = gParcode.Item.CoolAnlgMin*10;
-		
-		SetOutpDACxV(tmpdata);
-	}
-	else
-	{
-		tCtrlOutParm.CoolPwmHCnt = ((uint32_t)tCoolRamp.MaxOutPU*tCtrlOutParm.TempOutPut)>>12;
-		tCtrlOutParm.CoolPwmLCnt = tCoolRamp.MaxOutPU-tCtrlOutParm.CoolPwmHCnt;
-
-		if(gParcode.Item.CoolOutput==1)
-			tCtrlOutParm.CoolPwmSwOn = 1;
-		else
-			tCtrlOutParm.CoolPwmSwOn = 2;
-	}
-}
-/*---------------------------------------------------------------------
-;Functional prototype: void SetHeatCoolErrQv(void)
-;
-;description:
-;
-;On Entry:   HeatCoolErr;
-;
-;On Exit:    qHeatCoolErr .
----------------------------------------------------------------------*/
-void SetHeatCoolErrQv(void)
-{
-#if 0
-	tCtrlOutParm.qHeatCoolErr = ((long)gParcode.Item.HeatCoolErr<<15)/TempMaxPU;
-	tCtrlOutParm.qHeatCoolErr *= 10;
-#else
-	tCtrlOutParm.qHeatCoolErr = gParcode.Item.HeatCoolErr*10;
-#endif
-}
 /******************************************************************************
 *Function 		: void TIMER0_IRQHandler(void)
 *Description	: it sets as a regular time:
@@ -655,61 +137,116 @@ void TIMER0_IRQHandler(void)
 {
 	if(TMR0->RIS&0x01)
 	{
-		if(tCtrlOutParm.HeatPwmSwOn>0)
+		if(tCtrlOutParm[0].TmpPwmSwOn>0)
 		{
-			if(tCtrlOutParm.HeatPwmHCnt>0)
+			if(tCtrlOutParm[0].TmpPwmOnCnt>0)
 			{
-				tCtrlOutParm.HeatPwmHCnt--;
+				tCtrlOutParm[0].TmpPwmOnCnt--;
 
-				if(tCtrlOutParm.HeatPwmSwOn==1)
+				if(tCtrlOutParm[0].TmpPwmSwOn==1)
 				{
-					SetOutpDC12V(1);
-					SetOutpRelay(0);
+					SetOutxDC12V(0,1);
+					SetOutxRelay(0,0);
 				}
 				else
 				{
-					SetOutpRelay(1);
-					SetOutpDC12V(0);
+					SetOutxRelay(0,1);
+					SetOutxDC12V(0,0);
 				}
 			}
-			else if(tCtrlOutParm.HeatPwmLCnt>0)
+			else 
 			{
-				tCtrlOutParm.HeatPwmLCnt--;
-
-				if(tCtrlOutParm.HeatPwmSwOn==1)
-					SetOutpDC12V(0);
+				if(tCtrlOutParm[0].TmpPwmSwOn==1)
+					SetOutxDC12V(0,0);
 				else
-					SetOutpRelay(0);
-			}
-			else
-			{
-				tCtrlOutParm.HeatPwmSwOn=0;
+					SetOutxRelay(0,0);
+
+				tCtrlOutParm[0].TmpPwmSwOn=0;
 			}
 		}
 
-		if(tCtrlOutParm.CoolPwmSwOn>0)
+
+		if(tCtrlOutParm[1].TmpPwmSwOn>0)
 		{
-			if(tCtrlOutParm.CoolPwmHCnt>0)
+			if(tCtrlOutParm[1].TmpPwmOnCnt>0)
 			{
-				tCtrlOutParm.CoolPwmHCnt--;
+				tCtrlOutParm[1].TmpPwmOnCnt--;
 
-				if(tCtrlOutParm.CoolPwmSwOn==1)
-					SetOutpDC12V(1);
+				if(tCtrlOutParm[1].TmpPwmSwOn==1)
+				{
+					SetOutxDC12V(1,1);
+					SetOutxRelay(1,0);
+				}
 				else
-					SetOutpRelay(1);
+				{
+					SetOutxRelay(1,1);
+					SetOutxDC12V(1,0);
+				}
 			}
-			else if(tCtrlOutParm.CoolPwmLCnt>0)
+			else 
 			{
-				tCtrlOutParm.CoolPwmLCnt--;
+				if(tCtrlOutParm[1].TmpPwmSwOn==1)
+					SetOutxDC12V(1,0);
+				else
+					SetOutxRelay(1,0);
 
-				if(tCtrlOutParm.CoolPwmSwOn==1)
-					SetOutpDC12V(0);
-				else
-					SetOutpRelay(0);
+				tCtrlOutParm[1].TmpPwmSwOn=0;
 			}
-			else
+		}
+
+		if(tCtrlOutParm[2].TmpPwmSwOn>0)
+		{
+			if(tCtrlOutParm[2].TmpPwmOnCnt>0)
 			{
-				tCtrlOutParm.CoolPwmSwOn=0;
+				tCtrlOutParm[2].TmpPwmOnCnt--;
+
+				if(tCtrlOutParm[2].TmpPwmSwOn==1)
+				{
+					SetOutxDC12V(2,1);
+					SetOutxRelay(2,0);
+				}
+				else
+				{
+					SetOutxRelay(2,1);
+					SetOutxDC12V(2,0);
+				}
+			}
+			else 
+			{
+				if(tCtrlOutParm[2].TmpPwmSwOn==1)
+					SetOutxDC12V(2,0);
+				else
+					SetOutxRelay(2,0);
+
+				tCtrlOutParm[2].TmpPwmSwOn=0;
+			}
+		}
+
+		if(tCtrlOutParm[3].TmpPwmSwOn>0)
+		{
+			if(tCtrlOutParm[3].TmpPwmOnCnt>0)
+			{
+				tCtrlOutParm[3].TmpPwmOnCnt--;
+
+				if(tCtrlOutParm[3].TmpPwmSwOn==1)
+				{
+					SetOutxDC12V(3,1);
+					SetOutxRelay(3,0);
+				}
+				else
+				{
+					SetOutxRelay(3,1);
+					SetOutxDC12V(3,0);
+				}
+			}
+			else 
+			{
+				if(tCtrlOutParm[3].TmpPwmSwOn==1)
+					SetOutxDC12V(3,0);
+				else
+					SetOutxRelay(3,0);
+
+				tCtrlOutParm[3].TmpPwmSwOn=0;
 			}
 		}
 		TMR0->ICLR = 1;

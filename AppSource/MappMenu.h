@@ -4,7 +4,7 @@
 #define LongKey_50		250
 
 typedef struct{
-	uint8_t u8MenuID;
+	uint8_t MenuID[4];
 	uint8_t u8FuncID;
 	uint8_t u8ParaID;
 	uint8_t u8Wait1S;
@@ -30,6 +30,18 @@ typedef struct{
 	int16_t u16Para;
 	int16_t u16DatMin;
 	int16_t u16DatMax;
+	
+	/**/
+	//tjh
+	uint16_t MenuSelHTmr;
+	uint16_t MenuSelLTmr;
+	
+	uint8_t u8SelFlag;				//0:非通道选择;1:修改SV通道选择;2:修改Menu通道选择
+	uint8_t SVtemp;
+	uint8_t PreKeyFlag;
+	uint8_t SVChange;
+	uint8_t PreFlag;
+	/**/	
 }MainMenu;
 
 extern MainMenu stMenu;
@@ -52,3 +64,7 @@ uint16_t GetParaChkSum(int16_t *strbuf);
 uint8_t DoSave1FromComm(uint8_t uitem,uint16_t uPara);
 uint8_t DoSavenFromComm(uint8_t u8Item,uint8_t ulen,uint16_t* buf);
 
+/**/
+//tjh
+void PreKeyCheck(void);
+/**/

@@ -36,3 +36,4 @@
 .\objects\mctrlmain.o: ..\AppSource\MappShow.h
 .\objects\mctrlmain.o: ..\AppSource\MainDefine.h
 .\objects\mctrlmain.o: ..\CmsDriver\drvForMain.h
+.\objects\mctrlmain.o: ..\AppSource\MCtrlFunx.c

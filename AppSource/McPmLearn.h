@@ -1,29 +1,37 @@
 #include "MainDefine.h"
 
-#define PidQBit	15
+#define SelfLearn	0
 
 typedef struct
 {
-	uint8_t UpDownFalg;
-	uint8_t	HeatCoolSw;
-		
-	int16_t PeriodFalg;
-	
 	int16_t uErrTemp;
-	int16_t uAllTemp;
 	int16_t uFedTemp;
 	int16_t uBakTemp;
-	int16_t uFedOutp;
-	int16_t uBakOutp;
+	int16_t uSetTemp;
+	int16_t Max1Temp;
+	int16_t Max2Temp;
+	int16_t uADCFlag;
 	
-	uint16_t SameCount;
-	uint16_t SameMaxNm;
-	
-	uint16_t EstMaxTmp;
-	uint16_t EstFedTmp;
+	uint16_t PeriodOutp;
+
+	int32_t TestxCount;
+	int32_t Temp16Data;
+	int32_t Temp32Data;
+	int32_t Temp64Data;
+	int32_t Outp16Data;
+	int32_t Outp32Data;
+	int32_t Outp64Data;
+
+	uint16_t MaxAccT16;
+	uint16_t MaxAccT32;
+	uint16_t MaxAccT64;
 } tLearnParm;
+
+#if SelfLearn
 
 extern tLearnParm tPmLearn;
 
 void CalcParmLearn(tLearnParm* v);
+
+#endif
 

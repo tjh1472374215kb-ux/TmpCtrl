@@ -12,11 +12,13 @@
 #include "MappShow.h"
 #include "MappMenu.h"
 #include "MappTest.h"
+
 #include "MCtrlMain.h"
 
-
 COMM_DATA dtComm;
+
 AscciiWord pAscciiWd;
+
 /******************************************************************************
 *Function 		: void MappMainU1COM(void)
 *Description	: It takes Communication With HMI:
@@ -32,7 +34,7 @@ void DoModbusScan(void)
 		{
 			uint16_t TimeStamp=0;
 			/*tx buffer is empty*/
-			while(!(UART1->LSR&0x40))
+			while(!(UART0->LSR&0x40))
 			{
 				TimeStamp++;
 				if(TimeStamp>40000)
@@ -40,8 +42,6 @@ void DoModbusScan(void)
 			}
 			dtComm.txcnt=0;
 			dtComm.txlen=0;
-
-			SetCommFlag(0);
 			
 			P_U1COM_CS_L;
 		}
@@ -52,13 +52,13 @@ void DoModbusScan(void)
 
 		u8tmp = dtComm.rxbuf[dtComm.rxocnt];
 		
-		if(dtComm.rxocnt<120)
+		if(dtComm.rxocnt<63)
 			dtComm.rxocnt++;
 		else
 			dtComm.rxocnt=0;
 
 		//Ascii format
-		if(gParcode.Item.uCommMode==1)
+		if(gParcode[gCodeId].Item.uCommMode==1)
 		{
 			switch(u8tmp){
 				case 0x3a: //start bit
@@ -93,18 +93,16 @@ void DoModbusScan(void)
 			//it has received a full string data.
 			if(dtComm.u8DataIn>0&&dtComm.u8TxLen>4){
 				dtComm.u8DataIn=0;
-
-				SetCommFlag(0);
 			
 				//get the address
 				dtComm.u8Addr = GetASCiiByte(&dtComm.txbuf[1]);
 				//check the address...
-				if(gParcode.Item.uCommAddr==dtComm.u8Addr||dtComm.u8Addr==0)
+				if(gParcode[gCodeId].Item.uCommAddr==dtComm.u8Addr||dtComm.u8Addr==0)
 				{
 					 u8tmp = CalcLRCChksum(&dtComm.txbuf[1],dtComm.u8TxLen-3);
 					 dtComm.u8Sum = GetASCiiByte(&dtComm.txbuf[dtComm.u8TxLen-2]);
 
-					 dtComm.uErrCnt = gParcode.Item.uCommTimer*10;
+					 dtComm.uErrCnt = gParcode[gCodeId].Item.uCommTimer*10;
 					 
 					//check the checksum..
 					if(dtComm.u8Sum==u8tmp)
@@ -121,22 +119,19 @@ void DoModbusScan(void)
 			dtComm.u8TxLen++;
 
 			dtComm.uRTUtim2 = 0;
-
-			SetCommFlag(1);
 		}
 	}
-	else if(gParcode.Item.uCommMode==2){//RTU format...
+	else if(gParcode[gCodeId].Item.uCommMode==2){//RTU format...
 
 		if(dtComm.uRTUtim2>dtComm.uRTUtim0)//end receive
 		{
 			/*it has received a string data*/
 			if(dtComm.u8TxLen>4)
 			{
-				SetCommFlag(0);
 				
 				dtComm.u8Addr = dtComm.txbuf[0];
 				//check the address...
-				if(gParcode.Item.uCommAddr==dtComm.u8Addr||dtComm.u8Addr==0){
+				if(gParcode[gCodeId].Item.uCommAddr==dtComm.u8Addr||dtComm.u8Addr==0){
 					uint16_t u16Chksum;
 					
 					 dtComm.u16Sum = CalcCRCChksum(dtComm.txbuf,dtComm.u8TxLen-2);
@@ -145,7 +140,7 @@ void DoModbusScan(void)
 					 u16Chksum = dtComm.txbuf[dtComm.u8TxLen-1];
 					 u16Chksum = (u16Chksum<<8)|dtComm.txbuf[dtComm.u8TxLen-2];
 
-					 dtComm.uErrCnt = gParcode.Item.uCommTimer*10;
+					 dtComm.uErrCnt = gParcode[gCodeId].Item.uCommTimer*10;
 					 
 					//check the checksum..
 					if(dtComm.u16Sum==u16Chksum)
@@ -174,7 +169,7 @@ void Do485Time10MS(void)
 		dtComm.uErrCnt--;
 		if(dtComm.uErrCnt==0)
 		{
-			SetErrorCode(6);
+			SetErrorCode(0,6);
 		}
 	}
 }
@@ -188,12 +183,10 @@ void DoSendData(uint16_t len)
 	
 	//enable output
 	P_U1COM_CS_H;
-
-	SetCommFlag(1);
 	
 	//enable tx interrupt
-	UART1->THR = dtComm.txbuf[0];
-	UART1->IER |= 0x02;
+	UART0->THR = dtComm.txbuf[0];
+	UART0->IER |= 0x02;
 }
 /************************************************************
 *function		: InitModbusPar
@@ -220,25 +213,25 @@ void InitModbusPar(void)
 ************************************************************/
 void SetCommXXFormat(void)
 {
-	switch(gParcode.Item.uCommFormat)
+	switch(gParcode[gCodeId].Item.uCommFormat)
 	{
 		case 1://8,n,1
-			UART1->LCR = 0x03;
+			UART0->LCR = 0x03;
 			break;
 		case 2://8,e,1
-			UART1->LCR = 0x1b;
+			UART0->LCR = 0x1b;
 			break;
 		case 3://8,o,1
-			UART1->LCR = 0x0b;
+			UART0->LCR = 0x0b;
 			break;
 		case 4://8,n,2
-			UART1->LCR = 0x07;
+			UART0->LCR = 0x07;
 			break;
 		case 5://8,e,2
-			UART1->LCR = 0x1f;
+			UART0->LCR = 0x1f;
 			break;
 		case 6://8,o,2
-			UART1->LCR = 0x0f;
+			UART0->LCR = 0x0f;
 			break;
 	}
 }
@@ -252,30 +245,30 @@ void SetCommBaudrate(void)
 
 	tmpClk = SysClockFreq/16;
 	
-	switch(gParcode.Item.uCommSpeed)
+	switch(gParcode[gCodeId].Item.uCommSpeed)
 	{
 		case 1:
-			UART1->DLR = (tmpClk+2400)/4800;
+			UART0->DLR = (tmpClk+2400)/4800;
 			dtComm.uRTUtim0 = 16;
 			break;
 		case 2:
-			UART1->DLR = (tmpClk+4800)/9600;
+			UART0->DLR = (tmpClk+4800)/9600;
 			dtComm.uRTUtim0 = 8;
 			break;
 		case 3:
-			UART1->DLR = (tmpClk+9600)/19200;
+			UART0->DLR = (tmpClk+9600)/19200;
 			dtComm.uRTUtim0 = 4;
 			break;
 		case 4:
-			UART1->DLR = (tmpClk+19200)/38400;
+			UART0->DLR = (tmpClk+19200)/38400;
 			dtComm.uRTUtim0 = 4;
 			break;
 		case 5:
-			UART1->DLR = (tmpClk+28800)/57600;
+			UART0->DLR = (tmpClk+28800)/57600;
 			dtComm.uRTUtim0 = 4;
 			break;
 		case 6:
-			UART1->DLR = (tmpClk+57600)/115200;
+			UART0->DLR = (tmpClk+57600)/115200;
 			dtComm.uRTUtim0 = 4;
 			break;
 		default:
@@ -480,7 +473,7 @@ void DoReadnRegister1(void)
 			dtComm.u8XLen = 7;
 
 			do{
-				pAscciiWd.uData=gParcode.u16Buff[dtComm.uIndex];
+				pAscciiWd.uData=gParcode[0].u16Buff[dtComm.uIndex];
 
 				dtComm.txbuf[dtComm.u8XLen] = GetASCiiCode(pAscciiWd.B.Bit16);
 				dtComm.u8XLen++;
@@ -500,19 +493,25 @@ void DoReadnRegister1(void)
 			dtComm.u8ErrCode = 2;
 		}
 	}
-	else if(dtComm.u16DAddr>=0x2000&&dtComm.u16DAddr<=0x2004)
+	else if(dtComm.u16DAddr>=0x2000&&dtComm.u16DAddr<=0x2008)
 	{
-		uint16_t tmpBuf[5];
+		uint16_t tmpBuf[9];
 
-		if(GetErrorCode()>0)
+		if(GetErrorCode(0)>0||GetErrorCode(1)>0||
+			GetErrorCode(2)>0||GetErrorCode(3)>0)
 			tmpBuf[0]=8;
 		else 
-			tmpBuf[0]=GetOutputFlag();
+			tmpBuf[0]=GetOutputFlag(0);
 
-		tmpBuf[1]=tCtrlOutParm.GetTempT1Val;
-		tmpBuf[2]=0;
-		tmpBuf[3]=0;
-		tmpBuf[4]=0;
+		tmpBuf[1]=tCtrlOutParm[0].SetTempValue;
+		tmpBuf[2]=tCtrlOutParm[1].SetTempValue;
+		tmpBuf[3]=tCtrlOutParm[2].SetTempValue;
+		tmpBuf[4]=tCtrlOutParm[3].SetTempValue;
+		
+		tmpBuf[5]=tCtrlOutParm[0].GetTempT1Val;
+		tmpBuf[6]=tCtrlOutParm[1].GetTempT1Val;
+		tmpBuf[7]=tCtrlOutParm[2].GetTempT1Val;
+		tmpBuf[8]=tCtrlOutParm[3].GetTempT1Val;
 		
 		dtComm.uIndex = dtComm.u16DAddr-0x2000;
 		dtComm.u8XLen = dtComm.u8DLen<<1;
@@ -536,16 +535,23 @@ void DoReadnRegister1(void)
 			dtComm.u8DLen --;
 		}while(dtComm.u8DLen>0);
 	}
-	else if(dtComm.u16DAddr==0x3000)
+	else if(dtComm.u16DAddr>=0x3000&&dtComm.u16DAddr<=0x3003)
 	{
-		if(dtComm.u8DLen==1)
-		{
-			dtComm.u8XLen = dtComm.u8DLen<<1;
-			dtComm.txbuf[5] = GetASCiiCode(dtComm.u8XLen>>4);
-			dtComm.txbuf[6] = GetASCiiCode(dtComm.u8XLen&0xf);
-			dtComm.u8XLen = 7;
-
-			pAscciiWd.uData=GetErrorCode();
+		uint16_t tmpBuf[4];
+		
+		tmpBuf[0]=GetErrorCode(0);
+		tmpBuf[1]=GetErrorCode(1);
+		tmpBuf[2]=GetErrorCode(2);
+		tmpBuf[3]=GetErrorCode(3);
+		
+		dtComm.uIndex = dtComm.u16DAddr-0x3000;
+		dtComm.u8XLen = dtComm.u8DLen<<1;
+		dtComm.txbuf[5] = GetASCiiCode(dtComm.u8XLen>>4);
+		dtComm.txbuf[6] = GetASCiiCode(dtComm.u8XLen&0xf);
+		dtComm.u8XLen = 7;
+		
+		do{
+			pAscciiWd.uData=tmpBuf[dtComm.uIndex];
 
 			dtComm.txbuf[dtComm.u8XLen] = GetASCiiCode(pAscciiWd.B.Bit16);
 			dtComm.u8XLen++;
@@ -554,12 +560,11 @@ void DoReadnRegister1(void)
 			dtComm.txbuf[dtComm.u8XLen] = GetASCiiCode(pAscciiWd.B.Bit08);
 			dtComm.u8XLen++;
 			dtComm.txbuf[dtComm.u8XLen] = GetASCiiCode(pAscciiWd.B.Bit04);
+			
 			dtComm.u8XLen++;
-		}
-		else
-		{
-			dtComm.u8ErrCode = 2;
-		}
+			dtComm.uIndex++;
+			dtComm.u8DLen --;
+		}while(dtComm.u8DLen>0);
 	}
 	else 
 	{
@@ -615,26 +620,33 @@ void DoWrite1Register1(void)
 	{
 		if(dtComm.u16DValue<2)
 		{
-			if(gParcode.Item.XRunSwitch==1&&gParcode.Item.CtrlMethod==3)
-				SetOutputSwitch(dtComm.u16DValue);
-			else
-				dtComm.u8ErrCode=3;
+			if(gParcode[0].Item.CtrlMethod==3)
+				SetOutputSwitch(0,dtComm.u16DValue);
+			
+			if(gParcode[1].Item.CtrlMethod==3)
+				SetOutputSwitch(1,dtComm.u16DValue);
+
+			if(gParcode[2].Item.CtrlMethod==3)
+				SetOutputSwitch(2,dtComm.u16DValue);
+			
+			if(gParcode[3].Item.CtrlMethod==3)
+				SetOutputSwitch(3,dtComm.u16DValue);
 		}
 		else if(dtComm.u16DValue==8)
 		{
-			if(gParcode.Item.WarnReset==2)
-					SetErrorCode(0);
-			else
-				dtComm.u8ErrCode=3;
+			SetErrorCode(0,0);
+			SetErrorCode(1,0);
+			SetErrorCode(2,0);
+			SetErrorCode(3,0);
 		}
 	}
 	else if(dtComm.u16DAddr==0x1001)
 	{
-		if(gParcode.Item.CtrlMethod==3)
+		if(gParcode[0].Item.CtrlMethod==3)
 		{
-			gParcode.Item.TempSetVal = dtComm.u16DValue;
-			SetOutpTmpToRef(gParcode.Item.TempSetVal);
-			DispShowFrc2(gParcode.Item.TempSetVal,1);
+			gParcode[0].Item.TempSetVal = dtComm.u16DValue;
+			SetOutpTmpToRef(0,dtComm.u16DValue);
+			DispShowFrc2(0,dtComm.u16DValue,1);
 		}
 		else
 		{
@@ -643,15 +655,42 @@ void DoWrite1Register1(void)
 	}
 	else if(dtComm.u16DAddr==0x1002)
 	{
-	
+		if(gParcode[1].Item.CtrlMethod==3)
+		{
+			gParcode[1].Item.TempSetVal = dtComm.u16DValue;
+			SetOutpTmpToRef(1,dtComm.u16DValue);
+			DispShowFrc2(1,dtComm.u16DValue,1);
+		}
+		else
+		{
+			dtComm.u8ErrCode=3;
+		}
 	}
 	else if(dtComm.u16DAddr==0x1003)
 	{
-		
+		if(gParcode[2].Item.CtrlMethod==3)
+		{
+			gParcode[2].Item.TempSetVal = dtComm.u16DValue;
+			SetOutpTmpToRef(2,dtComm.u16DValue);
+			DispShowFrc2(2,dtComm.u16DValue,1);
+		}
+		else
+		{
+			dtComm.u8ErrCode=3;
+		}
 	}
 	else if(dtComm.u16DAddr==0x1004)
 	{
-		
+		if(gParcode[3].Item.CtrlMethod==3)
+		{
+			gParcode[3].Item.TempSetVal = dtComm.u16DValue;
+			SetOutpTmpToRef(3,dtComm.u16DValue);
+			DispShowFrc2(3,dtComm.u16DValue,1);
+		}
+		else
+		{
+			dtComm.u8ErrCode=3;
+		}
 	}
 	else
 	{
@@ -751,7 +790,7 @@ void DoReadnRegister2(void)
 			dtComm.u8XLen = 3;
 			
 			do{
-				pAscciiWd.uData=gParcode.u16Buff[dtComm.uIndex];
+				pAscciiWd.uData=gParcode[gCodeId].u16Buff[dtComm.uIndex];
 				dtComm.txbuf[dtComm.u8XLen] = pAscciiWd.uData>>8;
 				dtComm.u8XLen++;
 				dtComm.txbuf[dtComm.u8XLen] = pAscciiWd.uData&0xff;
@@ -765,19 +804,25 @@ void DoReadnRegister2(void)
 			dtComm.u8ErrCode = 2;
 		}
 	}
-	else if(dtComm.u16DAddr>=0x2000&&dtComm.u16DAddr<=0x2004)
+	else if(dtComm.u16DAddr>=0x2000&&dtComm.u16DAddr<=0x2008)
 	{
-		uint16_t tmpBuf[5];
+		uint16_t tmpBuf[9];
 
-		if(GetErrorCode()>0)
+		if(GetErrorCode(0)>0||GetErrorCode(1)>0||
+			GetErrorCode(2)>0||GetErrorCode(3)>0)
 			tmpBuf[0]=8;
 		else 
-			tmpBuf[0]=GetOutputFlag();
+			tmpBuf[0]=GetOutputFlag(0);
 
-		tmpBuf[1]=tCtrlOutParm.GetTempT1Val;
-		tmpBuf[2]=tPmLearn.EstFedTmp;
-		tmpBuf[3]=tPmLearn.EstMaxTmp;
-		tmpBuf[4]=tCtrlOutParm.TempOutPut>>6;
+		tmpBuf[1]=tCtrlOutParm[0].SetTempValue;
+		tmpBuf[2]=tCtrlOutParm[1].SetTempValue;
+		tmpBuf[3]=tCtrlOutParm[2].SetTempValue;
+		tmpBuf[4]=tCtrlOutParm[3].SetTempValue;
+		
+		tmpBuf[5]=tCtrlOutParm[0].GetTempT1Val;
+		tmpBuf[6]=tCtrlOutParm[1].GetTempT1Val;
+		tmpBuf[7]=tCtrlOutParm[2].GetTempT1Val;
+		tmpBuf[8]=tCtrlOutParm[3].GetTempT1Val;
 		
 		dtComm.uIndex = dtComm.u16DAddr-0x2000;
 		
@@ -795,25 +840,29 @@ void DoReadnRegister2(void)
 			dtComm.u8DLen --;
 		}while(dtComm.u8DLen>0);
 	}
-	else if(dtComm.u16DAddr==0x3000)
+	else if(dtComm.u16DAddr>=0x3000&&dtComm.u16DAddr<=0x3003)
 	{
-		if(dtComm.u8DLen==1)
-		{
-			dtComm.u8XLen = dtComm.u8DLen<<1;
-			dtComm.txbuf[2] = dtComm.u8XLen;
-			dtComm.u8XLen = 3;
-			
-			pAscciiWd.uData=GetErrorCode();
-			
+		uint16_t tmpBuf[4];
+		
+		tmpBuf[0]=GetErrorCode(0);
+		tmpBuf[1]=GetErrorCode(1);
+		tmpBuf[2]=GetErrorCode(2);;
+		tmpBuf[3]=GetErrorCode(3);;
+		
+		dtComm.uIndex = dtComm.u16DAddr-0x3000;
+		dtComm.u8XLen = dtComm.u8DLen<<1;
+		dtComm.txbuf[2] = dtComm.u8XLen;
+		dtComm.u8XLen = 3;
+
+		do{
+			pAscciiWd.uData=tmpBuf[dtComm.uIndex];
 			dtComm.txbuf[dtComm.u8XLen] = pAscciiWd.uData>>8;
 			dtComm.u8XLen++;
 			dtComm.txbuf[dtComm.u8XLen] = pAscciiWd.uData&0xff;
 			dtComm.u8XLen++;
-		}
-		else
-		{
-			dtComm.u8ErrCode = 2;
-		}
+			dtComm.uIndex++;
+			dtComm.u8DLen --;
+		}while(dtComm.u8DLen>0);
 	}
 	else if(dtComm.u16DAddr>=0x6000&&dtComm.u16DAddr<=0x6010)
 	{
@@ -910,26 +959,30 @@ void DoWrite1Register2(void)
 	{
 		if(dtComm.u16DValue<2)
 		{
-			if(gParcode.Item.XRunSwitch==1&&gParcode.Item.CtrlMethod==3)
-				SetOutputSwitch(dtComm.u16DValue);
-			else
-				dtComm.u8ErrCode=3;
+			if(gParcode[0].Item.CtrlMethod==3)
+				SetOutputSwitch(0,dtComm.u16DValue);
+			if(gParcode[1].Item.CtrlMethod==3)
+				SetOutputSwitch(1,dtComm.u16DValue);
+			if(gParcode[2].Item.CtrlMethod==3)
+				SetOutputSwitch(2,dtComm.u16DValue);
+			if(gParcode[3].Item.CtrlMethod==3)
+				SetOutputSwitch(3,dtComm.u16DValue);
 		}
 		else if(dtComm.u16DValue==8)
 		{
-			if(gParcode.Item.WarnReset==2)
-					SetErrorCode(0);
-			else
-				dtComm.u8ErrCode=3;
+			SetErrorCode(0,0);
+			SetErrorCode(1,0);
+			SetErrorCode(2,0);
+			SetErrorCode(3,0);
 		}
 	}
 	else if(dtComm.u16DAddr==0x1001)
 	{
-		if(gParcode.Item.CtrlMethod==3)
+		if(gParcode[0].Item.CtrlMethod==3)
 		{
-			gParcode.Item.TempSetVal = dtComm.u16DValue;
-			SetOutpTmpToRef(gParcode.Item.TempSetVal);
-			DispShowFrc2(gParcode.Item.TempSetVal,1);
+			gParcode[0].Item.TempSetVal = dtComm.u16DValue;
+			SetOutpTmpToRef(0,dtComm.u16DValue);
+			DispShowFrc2(0,dtComm.u16DValue,1);
 		}
 		else
 		{
@@ -938,15 +991,42 @@ void DoWrite1Register2(void)
 	}
 	else if(dtComm.u16DAddr==0x1002)
 	{
-	
+		if(gParcode[1].Item.CtrlMethod==3)
+		{
+			gParcode[1].Item.TempSetVal = dtComm.u16DValue;
+			SetOutpTmpToRef(1,dtComm.u16DValue);
+			DispShowFrc2(1,dtComm.u16DValue,1);
+		}
+		else
+		{
+			dtComm.u8ErrCode=3;
+		}
 	}
 	else if(dtComm.u16DAddr==0x1003)
 	{
-		
+		if(gParcode[2].Item.CtrlMethod==3)
+		{
+			gParcode[2].Item.TempSetVal = dtComm.u16DValue;
+			SetOutpTmpToRef(2,dtComm.u16DValue);
+			DispShowFrc2(2,dtComm.u16DValue,1);
+		}
+		else
+		{
+			dtComm.u8ErrCode=3;
+		}
 	}
 	else if(dtComm.u16DAddr==0x1004)
 	{
-		
+		if(gParcode[3].Item.CtrlMethod==3)
+		{
+			gParcode[3].Item.TempSetVal = dtComm.u16DValue;
+			SetOutpTmpToRef(3,dtComm.u16DValue);
+			DispShowFrc2(3,dtComm.u16DValue,1);
+		}
+		else
+		{
+			dtComm.u8ErrCode=3;
+		}
 	}
 	else if(dtComm.u16DAddr>=0x7200&&dtComm.u16DAddr<=0x7207)
 	{
@@ -963,7 +1043,7 @@ void DoWrite1Register2(void)
 
 		SetCodeDefault();
 		
-		gParcode.Item.uCheckSum0=GetParaChkSum(gParcode.u16Buff);
+		gParcode[gCodeId].Item.uCheckSum0=GetParaChkSum(gParcode[gCodeId].u16Buff);
 	}
 	else if(dtComm.u16DAddr==0x7300)
 	{
@@ -971,7 +1051,7 @@ void DoWrite1Register2(void)
 		{
 			SaveCHIPID1Code();
 
-			SaveCodeAtRom0(gParcode.u32Buff);
+			SaveCodeAtRom0(gParcode[0].u32Buff);
 		}
 	}
 	else
@@ -1059,22 +1139,22 @@ void DoWritenRegister2(void)
 *Description	: It Receives datas from Interrupt Handler:
 							: 1.data buffer to receive.
 *******************************************************************************/
-void UART1_IRQHandler(void)
+void UART0_IRQHandler(void)
 {
 	uint32_t ltempdat;
 
-	ltempdat = UART1->IIR;
+	ltempdat = UART0->IIR;
 	
 	if(ltempdat&0x04)
 	{
-		dtComm.rxbuf[dtComm.rxicnt]=UART1->RBR;
+		dtComm.rxbuf[dtComm.rxicnt]=UART0->RBR;
 
-		if((UART1->LSR&0x04)==0)
+		if((UART0->LSR&0x04)==0)
 		{
-			ltempdat = UART1->LSR;
+			ltempdat = UART0->LSR;
 			
 			dtComm.rxicnt++;
-			if(dtComm.rxicnt>120)
+			if(dtComm.rxicnt>63)
 				dtComm.rxicnt=0;
 		}
 	}
@@ -1082,18 +1162,18 @@ void UART1_IRQHandler(void)
 	{
 		if(dtComm.txcnt<dtComm.txlen)
 		{
-			UART1->THR = dtComm.txbuf[dtComm.txcnt];
+			UART0->THR = dtComm.txbuf[dtComm.txcnt];
 			dtComm.txcnt++;
 		}
 		else
 		{	
 		// disable tx interrupt.
-			UART1->IER &= 0x0d;
+			UART0->IER &= 0x0d;
 		}
 	}
 	else
 	{
-		ltempdat = UART1->IIR;
+		ltempdat = UART0->IIR;
 	}
 }
 

@@ -21,13 +21,13 @@
 #define TempCtrlWK02		9
 #define TempCtrlWK04		10
 
-#define TempCtrlType	TempCtrlWF72R
+#define TempCtrlType	TempCtrlWK04
 
 // key command define
 #define KEY_MODE	1
 #define KEY_UP		2
-#define KEY_DOWN	3
-#define KEY_ENTER	4
+#define KEY_DOWN	4
+#define KEY_ENTER	8
 
 // menu interface define 
 #define MENU_MAINSHOW 	1

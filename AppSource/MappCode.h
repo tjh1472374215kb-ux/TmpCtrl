@@ -159,7 +159,9 @@ typedef union{
 	}Item;
 }Encryption;
 
-extern ParCode gParcode;
+extern int16_t gCodeId;
+
+extern ParCode gParcode[4];
 
 extern Encryption gEncryption;
 
@@ -175,9 +177,9 @@ extern void SetCodeDefault(void);
 extern void SetCodeInitial(void);
 extern uint16_t GetMenuIndex(uint16_t);
 
-extern void ReadCodeAtRom0(uint32_t *u32Buff);
+extern void ReadCodeAtRom0(uint8_t,uint32_t *u32Buff);
 extern void SaveCodeAtRom0(uint32_t *u32Buff);
-extern void ReadCodeAtRom1(uint32_t *u32Buff);
+extern void ReadCodeAtRom1(uint8_t,uint32_t *u32Buff);
 extern void SaveCodeAtRom1(uint32_t *u32Buff);
 
 extern void ReadCHIPID0Code(void);

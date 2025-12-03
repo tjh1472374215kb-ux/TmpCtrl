@@ -36,7 +36,9 @@ const uint8_t strCh[11]={0xee,0x3e,0x9c,0x7a,0x9e,0x8e,0x2a,0x0a,0x02,0x10,0xce}
 
 extern uint8_t gLedBuff[9];
 
-ShowBit tShowBit;
+extern uint8_t uLedBuff[8][4];
+
+ShowBit tShowBit[4];
 /************************************************************
 *function		: DoLedBitScan
 *description	: Scan for bIT led light.
@@ -45,108 +47,28 @@ ShowBit tShowBit;
 ************************************************************/
 void DoLedBitScan(void)
 {
-	if(tShowBit.BitDot1>0)
-		gLedBuff[2] |= CH_DOT;
-
-	if(tShowBit.BitDot2>0)
-		gLedBuff[6] |= CH_DOT;
-
-	if(tShowBit.BitLock>0)
-		gLedBuff[0] |= CH_DOT;
-	else
-		gLedBuff[0] &= 0xfe;
-
-	if(tShowBit.BitComm>0)
-		gLedBuff[4] |= CH_DOT;
-
-	if(tShowBit.BitTemp>0)
-	{
-		gLedBuff[1] &= 0xfe;
-		gLedBuff[5] &= 0xfe;
-		
-		gLedBuff[3] |= CH_DOT;
-		gLedBuff[7] |= CH_DOT;
-	}
-	else
-	{
-		gLedBuff[3] &= 0xfe;
-		gLedBuff[7] &= 0xfe;
-		
-		gLedBuff[1] |= CH_DOT;
-		gLedBuff[5] |= CH_DOT;
-	}
-}
-
-/************************************************************
-*function		: SetTempFlag
-*description	: light Temperature Flag led.
-*On Entry	: flag.
-*On Exit		: none
-************************************************************/
-void SetTempFlag(uint8_t flag)
-{
-	tShowBit.BitTemp = flag;
-}
-
-uint8_t GetTempFlag(void)
-{
-	return tShowBit.BitTemp;
+	
 }
 /************************************************************
-*function		: SetLockFlag
-*description	: light Lock Flag led.
-*On Entry	: flag.
-*On Exit		: none
-************************************************************/
-void SetLockFlag(uint8_t flag)
-{
-	tShowBit.BitLock = flag;
-}
-/************************************************************
-*function		: SetCommFlag
-*description	: light communication Flag led.
-*On Entry	: flag.
-*On Exit		: none
-************************************************************/
-void SetCommFlag(uint8_t flag)
-{
-	tShowBit.BitComm = flag;
-}
-/************************************************************
-*function		: SetOut1Flag
+*function		: SetOutpFlag
 *description	: light out1 Flag led.
 *On Entry	: flag.
 *On Exit		: none
 ************************************************************/
-void SetOut1Flag(uint8_t flag)
+void SetTempFlag(uint8_t id,uint8_t flag)
 {
-	gLedBuff[8] &= 0x03;
-
-	if(flag>=95)
-		gLedBuff[8] |= 0xfc;
-	else if(flag>=80)
-		gLedBuff[8] |= 0xf8;
-	else if(flag>=60)
-		gLedBuff[8] |= 0xf0;
-	else if(flag>=40)
-		gLedBuff[8] |= 0xe0;
-	else if(flag>=20)
-		gLedBuff[8] |= 0xc0;
-	else if(flag>=1)
-		gLedBuff[8] |= 0x80;
+	tShowBit[id].BitTemp = flag;
 }
+
 /************************************************************
-*function		: SetOut2Flag
-*description	: light out2 Flag led.
+*function		: SetOutpFlag
+*description	: light out1 Flag led.
 *On Entry	: flag.
 *On Exit		: none
 ************************************************************/
-void SetOut2Flag(uint8_t flag)
+void SetOutpFlag(uint8_t id,uint8_t flag)
 {
-	if(flag > 0)
-		gLedBuff[8] |= 0x01;
-	else
-		gLedBuff[8] &= 0xfe;
+	tShowBit[id].BitOutp = flag;
 }
 /************************************************************
 *function		: SetAlamFlag
@@ -154,72 +76,55 @@ void SetOut2Flag(uint8_t flag)
 *On Entry	: flag.
 *On Exit		: none
 ************************************************************/
-void SetAlamFlag(uint8_t flag)
+void SetAlamFlag(uint8_t id,uint8_t flag)
 {
-	if(flag > 0)
-		gLedBuff[8] |= 0x02;
-	else
-		gLedBuff[8] &= 0xfd;
+	tShowBit[id].BitAlrm = flag;
 }
 
-/************************************************************
-*function		: DispShowLedx
-*description	: light status led data.
-*On Entry	: status led.
-*On Exit		: none
-************************************************************/
-void DispShowLedx(uint8_t led)
-{
-	gLedBuff[8] = led;
-}
 /************************************************************
 *function		: DispShowNo1
 *description	: light number data.
 *On Entry	: number data.
 *On Exit		: none
 ************************************************************/
-void DispShowNum1(long num)
+void DispShowNum1(uint8_t id,long num)
 {
-	tShowBit.BitDot1 = 0;
-	
-	gLedBuff[3] = strNo[num%10];
+	uLedBuff[3][id] = strNo[num%10];
 	
 	if(num>=10)
-		gLedBuff[2] = strNo[(num%100)/10];
+		uLedBuff[2][id] = strNo[(num%100)/10];
 	else
-		gLedBuff[2] = 0x00;
+		uLedBuff[2][id] = 0x00;
 
 	if(num>=100)
-		gLedBuff[1] = strNo[(num%1000)/100];
+		uLedBuff[1][id] = strNo[(num%1000)/100];
 	else
-		gLedBuff[1] = 0x00;
+		uLedBuff[1][id] = 0x00;
 	
 	if(num>=1000)
-		gLedBuff[0] = strNo[num/1000];
+		uLedBuff[0][id] = strNo[num/1000];
 	else
-		gLedBuff[0] = 0x00;
+		uLedBuff[0][id] = 0x00;
 }
 
-void DispShowNum2(long num)
+void DispShowNum2(uint8_t id,long num)
 {
-	tShowBit.BitDot2 = 0;
-	
-	gLedBuff[7] = strNo[num%10];
+	uLedBuff[7][id] = strNo[num%10];
 	
 	if(num>=10)
-		gLedBuff[6] = strNo[(num%100)/10];
+		uLedBuff[6][id] = strNo[(num%100)/10];
 	else
-		gLedBuff[6] = 0x00;
+		uLedBuff[6][id] = 0x00;
 
 	if(num>=100)
-		gLedBuff[5] = strNo[(num%1000)/100];
+		uLedBuff[5][id] = strNo[(num%1000)/100];
 	else
-		gLedBuff[5] = 0x00;
+		uLedBuff[5][id] = 0x00;
 	
 	if(num>=1000)
-		gLedBuff[4] = strNo[num/1000];
+		uLedBuff[4][id] = strNo[num/1000];
 	else
-		gLedBuff[4] = 0x00;
+		uLedBuff[4][id] = 0x00;
 }
 /************************************************************
 *function		: DispShowFrac
@@ -227,7 +132,7 @@ void DispShowNum2(long num)
 *On Entry	: number data,bits.
 *On Exit		: none
 ************************************************************/
-void DispShowFrc1(long num,uint16_t Bit)
+void DispShowFrc1(uint8_t id,long num,uint8_t Bit)
 {
 	uint16_t uSign;
 
@@ -248,21 +153,23 @@ void DispShowFrc1(long num,uint16_t Bit)
 		}
 	}
 	
-	DispShowNum1(num);
+	DispShowNum1(id,num);
 	
-	tShowBit.BitDot1 = Bit;
+	tShowBit[id].BitDot1 = Bit;
 
 	if(Bit==1)
 	{
 		if(num < 10)
-			gLedBuff[2] = strNo[0];
+			uLedBuff[2][id] = strNo[0];
 	}
 	
 	if(uSign>0)
-		gLedBuff[0] = strCh[CH_H];
+		uLedBuff[0][id] = strCh[CH_H];
+
+	
 }
 
-void DispShowFrc2(long num,uint16_t Bit)
+void DispShowFrc2(uint8_t id,long num,uint8_t Bit)
 {
 	uint16_t uSign;
 
@@ -283,18 +190,18 @@ void DispShowFrc2(long num,uint16_t Bit)
 		}
 	}
 	
-	DispShowNum2(num);
+	DispShowNum2(id,num);
 	
-	tShowBit.BitDot2 = Bit;
+	tShowBit[id].BitDot2 = Bit;
 
 	if(Bit==1)
 	{
 		if(num < 10)
-			gLedBuff[6] = strNo[0];
+			uLedBuff[6][id] = strNo[0];
 	}
 	
 	if(uSign>0)
-		gLedBuff[4] = strCh[CH_H];
+		uLedBuff[4][id] = strCh[CH_H];
 }
 /************************************************************
 *function		: DispMenuNum1
@@ -302,30 +209,30 @@ void DispShowFrc2(long num,uint16_t Bit)
 *On Entry	: number data.
 *On Exit		: none
 ************************************************************/
-void DispMenuNum1(long num)
+void DispMenuNum1(uint8_t id,long num)
 {
-	tShowBit.BitDot1 = 0;
+	tShowBit[id].BitDot1 = 0;
 	
-	gLedBuff[3] = strNo[num%10];
+	uLedBuff[3][id] = strNo[num%10];
 	
-	gLedBuff[2] = strNo[(num%100)/10];
+	uLedBuff[2][id] = strNo[(num%100)/10];
 
-	gLedBuff[1] = strNo[(num%1000)/100];
+	uLedBuff[1][id] = strNo[(num%1000)/100];
 	
-	gLedBuff[0] = strNo[num/1000];
+	uLedBuff[0][id] = strNo[num/1000];
 }
 
-void DispMenuNum2(long num)
+void DispMenuNum2(uint8_t id,long num)
 {
-	tShowBit.BitDot2 = 0;
+	tShowBit[id].BitDot2 = 0;
 	
-	gLedBuff[7] = strNo[num%10];
+	uLedBuff[7][id] = strNo[num%10];
 	
-	gLedBuff[6] = strNo[(num%100)/10];
+	uLedBuff[6][id] = strNo[(num%100)/10];
 
-	gLedBuff[5] = strNo[(num%1000)/100];
+	uLedBuff[5][id] = strNo[(num%1000)/100];
 	
-	gLedBuff[4] = strNo[num/1000];
+	uLedBuff[4][id] = strNo[num/1000];
 }
 
 /************************************************************
@@ -334,23 +241,23 @@ void DispMenuNum2(long num)
 *On Entry	: number data.
 *On Exit		: none
 ************************************************************/
-void DispMenuPswd(uint16_t num)
+void DispMenuPswd(uint8_t id,uint16_t num)
 {
-	tShowBit.BitDot2 = 0;
+	tShowBit[id].BitDot2 = 0;
 	
-	gLedBuff[7] = strNo[num%10];
+	uLedBuff[7][id] = strNo[num%10];
 	
 	if(num>=10)
-		gLedBuff[6] = strNo[(num%100)/10];
+		uLedBuff[6][id] = strNo[(num%100)/10];
 	else
-		gLedBuff[6] = 0x00;
+		uLedBuff[6][id] = 0x00;
 
 	if(num>=100)
-		gLedBuff[5] = strNo[(num%1000)/100];
+		uLedBuff[5][id] = strNo[(num%1000)/100];
 	else
-		gLedBuff[5] = 0x00;
+		uLedBuff[5][id] = 0x00;
 	
-	gLedBuff[4] = strCh[CH_C];
+	uLedBuff[4][id] = strCh[CH_C];
 }
 /************************************************************
 *function		: DispMenuFunc
@@ -358,9 +265,9 @@ void DispMenuPswd(uint16_t num)
 *On Entry	: number data.
 *On Exit		: none
 ************************************************************/
-void DispMenuFunc(uint16_t func)
+void DispMenuFunc(uint8_t id,uint16_t func)
 {
-	tShowBit.BitDot2 = 0;
+	tShowBit[id].BitDot2 = 0;
 	
 	if(func < emHeatOutput)
 	{
@@ -395,10 +302,10 @@ void DispMenuFunc(uint16_t func)
 		func = func-emqPID01Kp+80;
 	}
 
-	gLedBuff[4] = strCh[CH_F];
-	gLedBuff[5] = strCh[CH_H];
-	gLedBuff[6] = strNo[func/10];
-	gLedBuff[7] = strNo[func%10];
+	uLedBuff[4][id] = strCh[CH_F];
+	uLedBuff[5][id] = strCh[CH_H];
+	uLedBuff[6][id] = strNo[func/10];
+	uLedBuff[7][id] = strNo[func%10];
 }
 /************************************************************
 *function		: DispMenuEnd
@@ -406,21 +313,21 @@ void DispMenuFunc(uint16_t func)
 *On Entry	: number data.
 *On Exit		: none
 ************************************************************/
-void DispMenuEnd(uint16_t u8id)
+void DispMenuEnd(uint8_t id,uint16_t u8id)
 {
-	tShowBit.BitDot2 = 0;
+	tShowBit[id].BitDot2 = 0;
 	
 	if(u8id>0){
-		gLedBuff[4] = 0x00;
-		gLedBuff[5] = strCh[CH_E];
-		gLedBuff[6] = strCh[CH_n];
-		gLedBuff[7] = strCh[CH_d];
+		uLedBuff[4][id] = 0x00;
+		uLedBuff[5][id] = strCh[CH_E];
+		uLedBuff[6][id] = strCh[CH_n];
+		uLedBuff[7][id] = strCh[CH_d];
 	}
 	else{
-		gLedBuff[4] = 0x00;
-		gLedBuff[5] = strCh[CH_E];
-		gLedBuff[6] = strCh[CH_r];
-		gLedBuff[7] = strCh[CH_r];
+		uLedBuff[4][id] = 0x00;
+		uLedBuff[5][id] = strCh[CH_E];
+		uLedBuff[6][id] = strCh[CH_r];
+		uLedBuff[7][id] = strCh[CH_r];
 	}
 }
 
@@ -430,35 +337,35 @@ void DispMenuEnd(uint16_t u8id)
 *On Entry	: err code data.
 *On Exit		: none
 ************************************************************/
-void DispErrorCode(uint16_t u8id)
+void DispErrorCode(uint8_t id,uint16_t u8id)
 {
-	tShowBit.BitDot2 = 0;
+	tShowBit[id].BitDot2 = 0;
 	
 	if(u8id==0xefff){
-		gLedBuff[4] = 0x00;
-		gLedBuff[5] = 0x00;
-		gLedBuff[6] = 0x00;
-		gLedBuff[7] = 0x00;
+		uLedBuff[4][id] = 0x00;
+		uLedBuff[5][id] = 0x00;
+		uLedBuff[6][id] = 0x00;
+		uLedBuff[7][id] = 0x00;
 	}
 	else if(u8id==0x7fff){
-		gLedBuff[4] = 0x77;
-		gLedBuff[5] = 0x1c;
-		gLedBuff[6] = 0xd4;
-		gLedBuff[7] = 0x80;
+		uLedBuff[4][id] = 0x77;
+		uLedBuff[5][id] = 0x1c;
+		uLedBuff[6][id] = 0xd4;
+		uLedBuff[7][id] = 0x80;
 	}
 	else{
-		gLedBuff[4] = strCh[CH_E];
-		gLedBuff[5] = strCh[CH_r];
+		uLedBuff[4][id] = strCh[CH_E];
+		uLedBuff[5][id] = strCh[CH_r];
 		//modified at 2025.09.18 xts
 		if(u8id<10)
 		{
-			gLedBuff[6] = strCh[CH__];
-			gLedBuff[7] = strNo[u8id%10];
+			uLedBuff[6][id] = strCh[CH__];
+			uLedBuff[7][id] = strNo[u8id%10];
 		}
 		else
 		{
-			gLedBuff[6] = strNo[u8id/10];
-			gLedBuff[7] = strNo[u8id%10];
+			uLedBuff[6][id] = strNo[u8id/10];
+			uLedBuff[7][id] = strNo[u8id%10];
 		}
 	}
 }
@@ -468,14 +375,14 @@ void DispErrorCode(uint16_t u8id)
 *On Entry	: jscc.
 *On Exit		: none
 ************************************************************/
-void DispLogoCode(void)
+void DispLogoCode(uint8_t id)
 {
-	tShowBit.BitDot1 = 0;
+	tShowBit[id].BitDot1 = 0;
 	
-	gLedBuff[0] = 0x1e;
-	gLedBuff[1] = 0x6d;
-	gLedBuff[2] = 0x39;
-	gLedBuff[3] = 0x39;
+	uLedBuff[0][id] = 0x1e;
+	uLedBuff[1][id] = 0x6d;
+	uLedBuff[2][id] = 0x39;
+	uLedBuff[3][id] = 0x39;
 }
 /************************************************************
 *function		: DispMenuOff1
@@ -483,21 +390,21 @@ void DispLogoCode(void)
 *On Entry	: none.
 *On Exit		: none
 ************************************************************/
-void DispMenuOff1(void)
+void DispMenuOff1(uint8_t id)
 {
-	tShowBit.BitDot1 = 0;
-	gLedBuff[0] = 0x00;
-	gLedBuff[1] = 0x00;
-	gLedBuff[2] = 0x00;
-	gLedBuff[3] = 0x00;
+	tShowBit[id].BitDot1 = 0;
+	uLedBuff[0][id] = 0x00;
+	uLedBuff[1][id] = 0x00;
+	uLedBuff[2][id] = 0x00;
+	uLedBuff[3][id] = 0x00;
 }
 
-void DispMenuOff2(void)
+void DispMenuOff2(uint8_t id)
 {
-	tShowBit.BitDot2 = 0;
-	gLedBuff[4] = 0x00;
-	gLedBuff[5] = 0x00;
-	gLedBuff[6] = 0x00;
-	gLedBuff[7] = 0x00;
+	tShowBit[id].BitDot2 = 0;
+	uLedBuff[4][id] = 0x00;
+	uLedBuff[5][id] = 0x00;
+	uLedBuff[6][id] = 0x00;
+	uLedBuff[7][id] = 0x00;
 }
 

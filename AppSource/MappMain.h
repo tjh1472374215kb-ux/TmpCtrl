@@ -18,22 +18,12 @@ typedef struct{
 	uint8_t U8InitStp;
 	uint8_t u8CheckOK;
 	uint8_t u8CheckER;
-	uint16_t uErrorCnt;
-	uint16_t uErrorSta;
-	uint16_t uErrorRnd;
-	uint16_t uErrorRct;
-	uint16_t uErrorNum;
 
 	uint16_t LHAInitTmr;
 	
 	uint16_t U8InitDly;
-	uint16_t uError;
-	uint16_t uWarning;
-	uint16_t uReset;
-	uint16_t uIndex;
-	uint16_t uCheckR1;
-	uint16_t uCheckR2;
-	uint16_t strBuf[64];
+	uint16_t uError[4];
+	uint16_t uReset[4];
 }tMainPara;
 
 extern tMainPara dtMain;
@@ -42,6 +32,6 @@ void MappTimeCnt(void);
 void MappPowerOn(void);
 
 void ResetErrCode(void);
-void SetErrorCode(uint16_t);
-uint16_t GetErrorCode(void);
+void SetErrorCode(uint8_t,uint8_t);
+uint16_t GetErrorCode(uint8_t id);
 

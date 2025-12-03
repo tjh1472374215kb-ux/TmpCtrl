@@ -88,8 +88,8 @@ void TMRConfiguration(void)
 	//2000hz = 0.5ms
 	SysTick_Config(SysClockFreq/2000);
 
-	//设置加载周期 1000HZ
-	TMR0->LOAD = SysClockFreq/1000;
+	//设置加载周期
+	TMR0->LOAD = SysClockFreq/OutputFreq;
 	//使能中断
 	TMR0->CON = 0x0e2;
 }

@@ -1,3 +1,4 @@
+
 /******************************************************************************
 * @file  MappCode.c
 * @author Of JSCC
@@ -9,7 +10,9 @@
 */ 
 #include "MappCode.h"
 
-ParCode gParcode;
+ParCode gParcode[4];
+
+int16_t gCodeId;
 
 Encryption gEncryption;
 /************************************************************
@@ -21,13 +24,8 @@ Encryption gEncryption;
 int16_t ParaCodeTAB[][4]={
 //default//Min//Max  //Flag
 	{1, 		1,		6,		0x00},//F-01
-	{2,			1, 		3,		0x00},//F-02
-#if(TempCtrlType==TempCtrlWF96||TempCtrlType==TempCtrlWF96R||\
-		TempCtrlType==TempCtrlWF49||TempCtrlType==TempCtrlWF49R)
+	{1,			1, 		3,		0x00},//F-02
 	{1, 		1,		2,		0x00},//F-03
-#else
-	{1, 		1,		1,		0x00},//F-03
-#endif
 	{1, 		1,		2,		0x00},//F-04
 	{1, 		1,		11,		0x00},//F-05
 	{1300, -200,	1800,	0x00},//F-06
@@ -41,63 +39,46 @@ int16_t ParaCodeTAB[][4]={
 	{1, 		1,		2,		0x00},//F-14
 	{8,			0, 		15,		0x00},//F-15
 	{1, 		1,		3,		0x00},//F-16
-	{3, 		2,		50,		0x00},//F-17
+	{20, 		10,		500,	0x01},//F-17
 //----------------------------------------
-#if(TempCtrlType==TempCtrlWF48)
-	{1, 		1,		2,		0x00},//F-20
-#elif (TempCtrlType==TempCtrlWF48C)
-	{3, 		3,		3,		0x00},//F-20
-#else
 	{1, 		1,		3,		0x00},//F-20
-#endif
 	{2,			2, 		120,	0x00},//F-21
-	{100, 	1,		500,	0x00},//F-22
-	{100, 	1,		500,	0x00},//F-23
+	{50, 		1,		100,	0x00},//F-22
+	{50, 		1,		100,	0x00},//F-23
 	{10, 		2,		10,		0x00},//F-24
 	{0, 		0,		7,		0x00},//F-25
 	{0, 		0,		10,		0x00},//F-26
 //----------------------------------------
-#if(TempCtrlType==TempCtrlWF48)
-	{1, 		1,		2,		0x00},//F-30
-#elif (TempCtrlType==TempCtrlWF48C)
-	{3, 		3,		3,		0x00},//F-30
-#else
 	{3, 		1,		3,		0x00},//F-30
-#endif
 	{2, 		2,		120,	0x00},//F-31
-	{100, 	1,		500,	0x00},//F-32
-	{100, 	1,		500,	0x00},//F-33
+	{25, 		1,		100,	0x00},//F-32
+	{25, 		1,		100,	0x00},//F-33
 	{10,		2,		10, 	0x00},//F-34
 	{0, 		0,		7,		0x00},//F-35
 	{0, 		0,		10, 	0x00},//F-36
 //----------------------------------------
-#if(TempCtrlType==TempCtrlWF96||TempCtrlType==TempCtrlWF96R||\
-		TempCtrlType==TempCtrlWF49||TempCtrlType==TempCtrlWF49R)
 	{1,			1, 		2,		0x00},//F-40
-#else
-	{1,			1, 		1,		0x00},//F-40
-#endif
 	{1000,	-199, 1999,	0x00},//F-41
 //----------------------------------------
 	{0, 		-500,	500,	0x01},//F-50
-	{1, 		1,		2,		0x00},//F-51
+	{1, 		1,		1,		0x00},//F-51
 //----------------------------------------
 	{1,			1, 		247,	0x00},//F-60
-	{1, 		1,		6,		0x00},//F-61
-	{1, 		1,		6,		0x00},//F-62
-	{1, 		1,		2,		0x00},//F-63
+	{4, 		1,		6,		0x00},//F-61
+	{2, 		1,		6,		0x00},//F-62
+	{2, 		1,		2,		0x00},//F-63
 	{50, 		0,		100,	0x01},//F-64
 //----------------------------------------
 	{1,			1, 		2,		0x00},//F-70
 	{SofeWareVer, 1,100,0x12},//F-71
 	{MenuVersion, 1,100,0x12},//F-72
 //----------------------------------------
-	{1000,	1, 		9999,	0x00},//F-80
-	{10, 		1,		9999,	0x00},//F-81
-	{999, 	1,		9999,	0x00},//F-82
-	{1000,	1, 		9999,	0x00},//F-83
-	{10, 		1,		9999,	0x00},//F-84
-	{999, 	1,		9999,	0x00},//F-85
+	{100,		1, 		9999,	0x00},//F-80
+	{1, 		1,		9999,	0x00},//F-81
+	{200, 	1,		9999,	0x00},//F-82
+	{100,		1, 		9999,	0x00},//F-83
+	{1, 		1,		9999,	0x00},//F-84
+	{20, 		1,		9999,	0x00},//F-85
 	{1000,	1, 		9999,	0x00},//F-86
 	{0, 		1,		9999,	0x00},//F-87
 	{999, 	1,		9999,	0x00},//F-88
@@ -214,17 +195,17 @@ void SetCodeDefault(void)
 	uint16_t ui;
 	
 	for(ui=0;ui<ParmMaxItem;ui++)
-		gParcode.u16Buff[ui]=ParaCodeTAB[ui][0];
+		gParcode[gCodeId].u16Buff[ui]=ParaCodeTAB[ui][0];
 }
 /******************************************************************************
 *Function 		: void ReadCodeAtRom0(void)
 *Description	: It reads datas from flash:
 							: 1.parameter code
 *******************************************************************************/
-void ReadCodeAtRom0(uint32_t *u32Buff)
+void ReadCodeAtRom0(uint8_t id,uint32_t *u32Buff)
 {
 	uint16_t	ui;
-	uint32_t 	address = FMC_Address0;
+	uint32_t 	address = FMC_Address0 + (ParmMaxBuff<<id);
 
 	for(ui=0;ui<ParmMaxBuff;ui++,address+=4)
 	{
@@ -234,7 +215,11 @@ void ReadCodeAtRom0(uint32_t *u32Buff)
 void SaveCodeAtRom0(uint32_t *u32Buff)
 {
 	FMC_ErasePage(FMC_Address0);
-	FMC_Program(FMC_Address0,ParmMaxBuff,u32Buff);
+#if (TempCtrlType==TempCtrlWK04)
+	FMC_Program(FMC_Address0,ParmMaxBuff<<2,u32Buff);
+#else
+	FMC_Program(FMC_Address0,ParmMaxBuff<<1,u32Buff);
+#endif
 }
 
 /******************************************************************************
@@ -242,10 +227,10 @@ void SaveCodeAtRom0(uint32_t *u32Buff)
 *Description	: It reads datas from flash:
 							: 1.parameter code
 *******************************************************************************/
-void ReadCodeAtRom1(uint32_t *u32Buff)
+void ReadCodeAtRom1(uint8_t id,uint32_t *u32Buff)
 {
 	uint16_t	ui;
-	uint32_t 	address = FMC_Address1;
+	uint32_t 	address = FMC_Address1 + (ParmMaxBuff<<id);
 
 	for(ui=0;ui<ParmMaxBuff;ui++,address+=4)
 	{
@@ -257,7 +242,12 @@ void SaveCodeAtRom1(uint32_t *u32Buff)
 {
 	FMC_ErasePage(FMC_Address1);
 	
-	FMC_Program(FMC_Address1,ParmMaxBuff,u32Buff);
+#if (TempCtrlType==TempCtrlWK04)
+	FMC_Program(FMC_Address1,ParmMaxBuff<<2,u32Buff);
+#else
+	FMC_Program(FMC_Address1,ParmMaxBuff<<1,u32Buff);
+#endif
+
 }
 
 /******************************************************************************

@@ -14,32 +14,51 @@
 /*********************************/
 void CCPConfiguration(void)
 {
-	//开锁
-	CCP->LOCK = 0x55UL;
+	// 使能操作 EPWM 寄存器
+	EPWM->LOCK = 0x55;
 	
-	//清除 CCP0控制寄存器
-	CCP->CON0 = 0;
+	EPWM->CON &= 0xfc000000;
 	
-	//设置 CCP0重加载寄存器
-	CCP->LOAD0 = (1UL<<16)|PeriodPwm;
+	// 禁止 EPWM 计数器
+	EPWM->CON2 &= 0xffffff00;
 	
-	//设置 CCP0 PWM模式
-	CCP->CON0 |= (1<<3);
-	
-	//清除 CCP0A数据寄存器
-	CCP->D0A = 0;
-	
-	//设置 CCP0运行寄存器
-	CCP->RUN = 1;
-	
-	//使能 CCP0
-	CCP->CON0 |=(1<<6);
+	// 设置EPWM 预分频寄存器
+	EPWM->CLKPSC = 0x00010100;
 
-	//关锁
-	CCP->LOCK = 0x00UL;
+	// 设置EPWM 时钟选择寄存器
+	EPWM->CLKDIV = 0x00444400;
+
+	// 设置EPWM 周期寄存器
+  EPWM->PERIOD[2] = PeriodPwm;
+  EPWM->PERIOD[3] = PeriodPwm;
+  EPWM->PERIOD[4] = PeriodPwm;
+	EPWM->PERIOD[5] = PeriodPwm;
+
+	EPWM->CMPDAT[2] = 0;
+  EPWM->CMPDAT[3] = 0;
+  EPWM->CMPDAT[4] = 0;
+	EPWM->CMPDAT[5] = 0;
 	
-	//2025.08.22
-	//P06复用
-	PORT->P06CFG = 0x02;
+	//设置 EPWM 触发比较寄存器
+	EPWM->CMPTGD[0] = 32;
+	
+	EPWM->BRKCTL = 0x000;
+
+	//使能EPWMx自动加载
+	EPWM->CON |= 0x0000003c;
+	
+	//使能 EPWMx 周期/比较器加载
+  EPWM->CON3 |= 0x3C00;
+	
+	// 使能 EPWM 计数器
+	EPWM->CON2 = 0x3C;
+
+	EPWM->LOCK = 0x0;
+
+	//配置 PWM IO口
+	PORT->P40CFG = 0x01;
+	PORT->P41CFG = 0x01;
+	PORT->P42CFG = 0x01;
+	PORT->P43CFG = 0x01;
 }
 

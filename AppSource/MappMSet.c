@@ -3,12 +3,13 @@
 ************************************************************/
 void SetControlMode(void)
 {
-	
+	/**/
+	LHA7918_Init();
 }
 
 void SetSensorType(void)
 {
-	if(gParcode.Item.SensorType==9)
+	if(gParcode[gCodeId].Item.SensorType==9)
 	{
 		stMenu.uSetError = 1;
 	}
@@ -16,177 +17,132 @@ void SetSensorType(void)
 	{
 		int16_t tmpMin,tmpMax,tmpData;
 
-		tmpMin = RxTempRange[gParcode.Item.SensorType-1][0];
-		tmpMax = RxTempRange[gParcode.Item.SensorType-1][1];
+		tmpMin = RxTempRange[gParcode[gCodeId].Item.SensorType-1][0];
+		tmpMax = RxTempRange[gParcode[gCodeId].Item.SensorType-1][1];
 
 		ParaCodeTAB[emTmpUpLimit][1]=tmpMin;
 		ParaCodeTAB[emTmpUpLimit][2]=tmpMax;
 		ParaCodeTAB[emTmpDnLimit][1]=tmpMin;
 		ParaCodeTAB[emTmpDnLimit][2]=tmpMax;
 		
-		if(gParcode.Item.TmpUpLimit>tmpMax)
-			gParcode.Item.TmpUpLimit=tmpMax;
-		else if(gParcode.Item.TmpUpLimit<tmpMin)
-			gParcode.Item.TmpUpLimit=tmpMin;
+		if(gParcode[gCodeId].Item.TmpUpLimit>tmpMax)
+			gParcode[gCodeId].Item.TmpUpLimit=tmpMax;
+		else if(gParcode[gCodeId].Item.TmpUpLimit<tmpMin)
+			gParcode[gCodeId].Item.TmpUpLimit=tmpMin;
 
-		if(gParcode.Item.TmpDnLimit>tmpMax)
-			gParcode.Item.TmpDnLimit=tmpMax;
-		else if(gParcode.Item.TmpDnLimit<tmpMin)
-			gParcode.Item.TmpDnLimit=-tmpMin;
+		if(gParcode[gCodeId].Item.TmpDnLimit>tmpMax)
+			gParcode[gCodeId].Item.TmpDnLimit=tmpMax;
+		else if(gParcode[gCodeId].Item.TmpDnLimit<tmpMin)
+			gParcode[gCodeId].Item.TmpDnLimit=-tmpMin;
 
-		if(gParcode.Item.InnerTemp<gParcode.Item.TmpDnLimit*10)
-			gParcode.Item.InnerTemp=gParcode.Item.TmpDnLimit*10;
-		else if(gParcode.Item.InnerTemp>gParcode.Item.TmpUpLimit*10)
-			gParcode.Item.InnerTemp=gParcode.Item.TmpUpLimit*10;
+		if(gParcode[gCodeId].Item.InnerTemp<gParcode[gCodeId].Item.TmpDnLimit*10)
+			gParcode[gCodeId].Item.InnerTemp=gParcode[gCodeId].Item.TmpDnLimit*10;
+		else if(gParcode[gCodeId].Item.InnerTemp>gParcode[gCodeId].Item.TmpUpLimit*10)
+			gParcode[gCodeId].Item.InnerTemp=gParcode[gCodeId].Item.TmpUpLimit*10;
 
-		if(gParcode.Item.TemperatxUnit==1)
-		{
-			if(gParcode.Item.TempSetVal<gParcode.Item.TmpDnLimit*10)
-				gParcode.Item.TempSetVal=gParcode.Item.TmpDnLimit*10;
-			else if(gParcode.Item.TempSetVal>gParcode.Item.TmpUpLimit*10)
-				gParcode.Item.TempSetVal=gParcode.Item.TmpUpLimit*10;
+		if(gParcode[gCodeId].Item.TempSetVal<gParcode[gCodeId].Item.TmpDnLimit*10)
+			gParcode[gCodeId].Item.TempSetVal=gParcode[gCodeId].Item.TmpDnLimit*10;
+		else if(gParcode[gCodeId].Item.TempSetVal>gParcode[gCodeId].Item.TmpUpLimit*10)
+			gParcode[gCodeId].Item.TempSetVal=gParcode[gCodeId].Item.TmpUpLimit*10;
 
-			tmpData = gParcode.Item.TempSetVal;
-		}
-		else
-		{
-
-			tmpMax = gParcode.Item.TmpUpLimit*18+320;
-			tmpMin = gParcode.Item.TmpDnLimit*18+320;
-
-			if(gParcode.Item.TempSetVal<tmpMin)
-				gParcode.Item.TempSetVal=tmpMin;
-			else if(gParcode.Item.TempSetVal>tmpMax)
-				gParcode.Item.TempSetVal=tmpMax;
-
-			tmpData = (gParcode.Item.TempSetVal-320)*5/9;
-		}
-
-		LHA_Config_Set();
+		tmpData = gParcode[gCodeId].Item.TempSetVal;
 		
-		if(GetInnerTempFlag()>0)
-			SetOutpTmpToRef(gParcode.Item.InnerTemp);
+		LHA7918_Init();
+		
+#if (TempCtrlType==TempCtrlWK02)
+		if((gCodeId==0&&GetInnerTmp1Flag()>0)||
+				(gCodeId==1&&GetInnerTmp2Flag()>0))
+			SetOutpTmpToRef(gCodeId,gParcode[gCodeId].Item.InnerTemp);
 		else
-			SetOutpTmpToRef(tmpData);
+#endif
+			SetOutpTmpToRef(gCodeId,tmpData);
 	}
 }
 
 void SetTmpSetLock(void)
 {
-	if(gParcode.Item.TmpSetLock==1)
-		SetLockFlag(1);
-	else
-		SetLockFlag(0);
+	
 }
 
 void SetCtrlMethod(void)
 {
-	if(gParcode.Item.CtrlMethod==1)
-		SetOutputSwitch(1);
+	if(gParcode[gCodeId].Item.CtrlMethod==1)
+		SetOutputSwitch(gCodeId,1);
 	else
-		SetOutputSwitch(0);
+		SetOutputSwitch(gCodeId,0);
 }
 
 void SetXRunSwitch(void)
 {
-	#if(TempCtrlType==TempCtrlWF96||TempCtrlType==TempCtrlWF96R||\
-			TempCtrlType==TempCtrlWF49||TempCtrlType==TempCtrlWF49R)
-	if(gParcode.Item.XRunSwitch==2)
-	{
-		;
-	}
-	#else
-	if(gParcode.Item.XRunSwitch==2)
-		stMenu.uSetError = 1;
-	#endif
+	
 }
 
 void SetTmpUpLimit(void)
 {
-	int16_t tmpMin,tmpMax,tmpData;
+	int16_t tmpData;
 	
-	if(gParcode.Item.InnerTemp<gParcode.Item.TmpDnLimit*10)
-		gParcode.Item.InnerTemp=gParcode.Item.TmpDnLimit*10;
-	else if(gParcode.Item.InnerTemp>gParcode.Item.TmpUpLimit*10)
-		gParcode.Item.InnerTemp=gParcode.Item.TmpUpLimit*10;
+	if(gParcode[gCodeId].Item.InnerTemp<gParcode[gCodeId].Item.TmpDnLimit*10)
+		gParcode[gCodeId].Item.InnerTemp=gParcode[gCodeId].Item.TmpDnLimit*10;
+	else if(gParcode[gCodeId].Item.InnerTemp>gParcode[gCodeId].Item.TmpUpLimit*10)
+		gParcode[gCodeId].Item.InnerTemp=gParcode[gCodeId].Item.TmpUpLimit*10;
 
-	if(gParcode.Item.TemperatxUnit==1)
-	{
-		if(gParcode.Item.TempSetVal<gParcode.Item.TmpDnLimit*10)
-			gParcode.Item.TempSetVal=gParcode.Item.TmpDnLimit*10;
-		else if(gParcode.Item.TempSetVal>gParcode.Item.TmpUpLimit*10)
-			gParcode.Item.TempSetVal=gParcode.Item.TmpUpLimit*10;
+	if(gParcode[gCodeId].Item.TempSetVal<gParcode[gCodeId].Item.TmpDnLimit*10)
+		gParcode[gCodeId].Item.TempSetVal=gParcode[gCodeId].Item.TmpDnLimit*10;
+	else if(gParcode[gCodeId].Item.TempSetVal>gParcode[gCodeId].Item.TmpUpLimit*10)
+		gParcode[gCodeId].Item.TempSetVal=gParcode[gCodeId].Item.TmpUpLimit*10;
 
-		tmpData = gParcode.Item.TempSetVal;
-	}
+	tmpData = gParcode[gCodeId].Item.TempSetVal;
+
+#if (TempCtrlType==TempCtrlWK02)
+	if((gCodeId==0&&GetInnerTmp1Flag()>0)||
+			(gCodeId==1&&GetInnerTmp2Flag()>0))
+		SetOutpTmpToRef(gCodeId,gParcode[gCodeId].Item.InnerTemp);
 	else
-	{
+#endif
+		SetOutpTmpToRef(gCodeId,tmpData);
 
-		tmpMax = gParcode.Item.TmpUpLimit*18+320;
-		tmpMin = gParcode.Item.TmpDnLimit*18+320;
-
-		if(gParcode.Item.TempSetVal<tmpMin)
-			gParcode.Item.TempSetVal=tmpMin;
-		else if(gParcode.Item.TempSetVal>tmpMax)
-			gParcode.Item.TempSetVal=tmpMax;
-
-		tmpData = (gParcode.Item.TempSetVal-320)*5/9;
-	}
-
-	if(GetInnerTempFlag()>0)
-		SetOutpTmpToRef(gParcode.Item.InnerTemp);
-	else
-		SetOutpTmpToRef(tmpData);
 }
 
 void SetTmpDnLimit(void)
 {
-	int16_t tmpMin,tmpMax,tmpData;
+	int16_t tmpData;
 	
-	if(gParcode.Item.InnerTemp<gParcode.Item.TmpDnLimit*10)
-		gParcode.Item.InnerTemp=gParcode.Item.TmpDnLimit*10;
-	else if(gParcode.Item.InnerTemp>gParcode.Item.TmpUpLimit*10)
-		gParcode.Item.InnerTemp=gParcode.Item.TmpUpLimit*10;
+	if(gParcode[gCodeId].Item.InnerTemp<gParcode[gCodeId].Item.TmpDnLimit*10)
+		gParcode[gCodeId].Item.InnerTemp=gParcode[gCodeId].Item.TmpDnLimit*10;
+	else if(gParcode[gCodeId].Item.InnerTemp>gParcode[gCodeId].Item.TmpUpLimit*10)
+		gParcode[gCodeId].Item.InnerTemp=gParcode[gCodeId].Item.TmpUpLimit*10;
 
-	if(gParcode.Item.TemperatxUnit==1)
-	{
-		if(gParcode.Item.TempSetVal<gParcode.Item.TmpDnLimit*10)
-			gParcode.Item.TempSetVal=gParcode.Item.TmpDnLimit*10;
-		else if(gParcode.Item.TempSetVal>gParcode.Item.TmpUpLimit*10)
-			gParcode.Item.TempSetVal=gParcode.Item.TmpUpLimit*10;
+	if(gParcode[gCodeId].Item.TempSetVal<gParcode[gCodeId].Item.TmpDnLimit*10)
+		gParcode[gCodeId].Item.TempSetVal=gParcode[gCodeId].Item.TmpDnLimit*10;
+	else if(gParcode[gCodeId].Item.TempSetVal>gParcode[gCodeId].Item.TmpUpLimit*10)
+		gParcode[gCodeId].Item.TempSetVal=gParcode[gCodeId].Item.TmpUpLimit*10;
 
-		tmpData = gParcode.Item.TempSetVal;
-	}
+	tmpData = gParcode[gCodeId].Item.TempSetVal;
+
+#if (TempCtrlType==TempCtrlWK02)
+	if((gCodeId==0&&GetInnerTmp1Flag()>0)||
+			(gCodeId==1&&GetInnerTmp2Flag()>0))
+		SetOutpTmpToRef(gCodeId,gParcode[gCodeId].Item.InnerTemp);
 	else
-	{
+#endif
+		SetOutpTmpToRef(gCodeId,tmpData);
 
-		tmpMax = gParcode.Item.TmpUpLimit*18+320;
-		tmpMin = gParcode.Item.TmpDnLimit*18+320;
-
-		if(gParcode.Item.TempSetVal<tmpMin)
-			gParcode.Item.TempSetVal=tmpMin;
-		else if(gParcode.Item.TempSetVal>tmpMax)
-			gParcode.Item.TempSetVal=tmpMax;
-
-		tmpData = (gParcode.Item.TempSetVal-320)*5/9;
-	}
-
-	if(GetInnerTempFlag()>0)
-		SetOutpTmpToRef(gParcode.Item.InnerTemp);
-	else
-		SetOutpTmpToRef(tmpData);
 }
 
 void SetInnerTemp(void)
 {
-	if(GetInnerTempFlag()>0)
-		SetOutpTmpToRef(gParcode.Item.InnerTemp);
+#if (TempCtrlType==TempCtrlWK02)
+	if(gCodeId==0&&GetInnerTmp1Flag()>0)
+		SetOutpTmpToRef(gCodeId,gParcode[gCodeId].Item.InnerTemp);
+#endif
 }
 
 void SetInnerTemp2(void)
 {
-	if(GetInnerTempFlag()>0)
-		SetOutpTmpToRef(gParcode.Item.InnerTemp2);
+#if (TempCtrlType==TempCtrlWK02)
+	if(gCodeId==1&&GetInnerTmp2Flag()>0)
+		SetOutpTmpToRef(gCodeId,gParcode[gCodeId].Item.InnerTemp2);
+#endif
 }
 
 void SetUpLmtWarn(void)
@@ -201,12 +157,12 @@ void SetDnLmtWarn(void)
 
 void SetUpErrWarn(void)
 {
-	SetUpDnErrWarnQv();
+	SetUpDnErrWarn(gCodeId);
 }
 
 void SetDnErrWarn(void)
 {
-	SetUpDnErrWarnQv();
+	SetUpDnErrWarn(gCodeId);
 }
 
 void SetWarnReset(void)
@@ -221,84 +177,80 @@ void SetWarnSwitch(void)
 
 void SetCtrlStyle(void)
 {
-	#if(TempCtrlType==TempCtrlWF48||TempCtrlType==TempCtrlWF48C)
-	if(gParcode.Item.CtrlStyle==3)
-		stMenu.uSetError = 1;
-	#endif
+	//-----added at 2025.09.25 xts------------------------
+	if(gParcode[gCodeId].Item.CtrlStyle==3)
+	{	//ERROR 12
+		if(gParcode[gCodeId].Item.HeatOutput==gParcode[gCodeId].Item.CoolOutput)
+		{
+			stMenu.uSetError = 1;
+			return;
+		}
+		else if(gParcode[gCodeId].Item.HeatOutput<3&&gParcode[gCodeId].Item.CoolOutput<3)
+		{
+			stMenu.uSetError = 1;
+			return;
+		}
+	}
 }
 
 void SetHeatCoolErr(void)
 {
-	SetHeatCoolErrQv();
+	
 }
 
 //-------------------------------------------
 void SetHeatOutput(void)
 {
-	#if(TempCtrlType==TempCtrlWF48)
-	if(gParcode.Item.HeatOutput==3)
-	{
-		stMenu.uSetError = 1;
-		return;
-	}
-	#elif (TempCtrlType==TempCtrlWF48C)
-	if(gParcode.Item.HeatOutput<3)
-	{
-		stMenu.uSetError = 1;
-		return;
-	}
-	#endif
-
 	//-----added at 2025.09.25 xts------------------------
-	if(gParcode.Item.CtrlStyle==3&&tCtrlOutParm.OutpSwitch>0)
+	if(gParcode[gCodeId].Item.CtrlStyle==3)
 	{	//ERROR 12
-		if(gParcode.Item.HeatOutput==gParcode.Item.CoolOutput)
+		if(gParcode[gCodeId].Item.HeatOutput==gParcode[gCodeId].Item.CoolOutput)
 		{
 			stMenu.uSetError = 1;
 			return;
 		}
-		else if(gParcode.Item.HeatOutput<3&&gParcode.Item.CoolOutput<3)
+		else if(gParcode[gCodeId].Item.HeatOutput<3&&gParcode[gCodeId].Item.CoolOutput<3)
 		{
 			stMenu.uSetError = 1;
 			return;
 		}
 	}
 	
-	if(gParcode.Item.HeatOutput==3)
+	if(gParcode[gCodeId].Item.HeatOutput==3)
 	{
-		if(gParcode.Item.CtrlStyle<3)
-			SetOutpDACxV(0);
+		if(gParcode[gCodeId].Item.CtrlStyle<3)
+			SetOutxDACxV(gCodeId,0);
 		
-		if(gParcode.Item.HeatPeriod<20)
-			gParcode.Item.HeatPeriod=20;
+		if(gParcode[gCodeId].Item.HeatPeriod<20)
+			gParcode[gCodeId].Item.HeatPeriod=20;
 	}
 	else
 	{
-		if(gParcode.Item.CtrlStyle<3)
-			SetOutpRelay(0);
+		if(gParcode[gCodeId].Item.CtrlStyle<3)
+			SetOutxRelay(gCodeId,0);
 	}
 	//------------------------------------------------
 }
 
 void SetHeatPeriod(void)
 {
-	if(gParcode.Item.HeatOutput==3)
+	if(gParcode[gCodeId].Item.HeatOutput==3)
 	{
-		if(gParcode.Item.HeatPeriod<20)
-			gParcode.Item.HeatPeriod=20;
+		if(gParcode[gCodeId].Item.HeatPeriod<20)
+			gParcode[gCodeId].Item.HeatPeriod=20;
 	}
 	
-	InitTempRamp();
+	InitTempRamp(gCodeId,1);
 }
 
 void SetHeatAccRate(void)
 {
-	InitTempRamp();
+	InitTempRamp(gCodeId,1);
 }
 
 void SetHeatDecRate(void)
 {
-	InitTempRamp();
+	InitTempRamp(gCodeId,1);
 }
 
 void SetHeatAnlgMax(void)
@@ -319,71 +271,57 @@ void SetHeatAnlgErr(void)
 //-------------------------------------------
 void SetCoolOutput(void)
 {
-	#if(TempCtrlType==TempCtrlWF48)
-	if(gParcode.Item.CoolOutput==3)
-	{
-		stMenu.uSetError = 1;
-		return;
-	}
-	#elif (TempCtrlType==TempCtrlWF48C)
-	if(gParcode.Item.CoolOutput<3)
-	{
-		stMenu.uSetError = 1;
-		return;
-	}
-	#endif
-
-	if(gParcode.Item.CtrlStyle==3&&tCtrlOutParm.OutpSwitch>0)
+	if(gParcode[gCodeId].Item.CtrlStyle==3)
 	{	//ERROR 12
-		if(gParcode.Item.HeatOutput==gParcode.Item.CoolOutput)
+		if(gParcode[gCodeId].Item.HeatOutput==gParcode[gCodeId].Item.CoolOutput)
 		{
 			stMenu.uSetError = 1;
 			return;
 		}
-		else if(gParcode.Item.HeatOutput<3&&gParcode.Item.CoolOutput<3)
+		else if(gParcode[gCodeId].Item.HeatOutput<3&&gParcode[gCodeId].Item.CoolOutput<3)
 		{
 			stMenu.uSetError = 1;
 			return;
 		}
 	}
 	
-	if(gParcode.Item.CoolOutput==3)
+	if(gParcode[gCodeId].Item.CoolOutput==3)
 	{
-		if(gParcode.Item.CtrlStyle<3)
+		if(gParcode[gCodeId].Item.CtrlStyle<3)
 		{
-			SetOutpDACxV(0);
+			SetOutxDACxV(gCodeId,0);
 		}
-		if(gParcode.Item.CoolPeriod<20)
-			gParcode.Item.CoolPeriod=20;
+		if(gParcode[gCodeId].Item.CoolPeriod<20)
+			gParcode[gCodeId].Item.CoolPeriod=20;
 	}
 	else
 	{
-		if(gParcode.Item.CtrlStyle<3)
+		if(gParcode[gCodeId].Item.CtrlStyle<3)
 		{
-			SetOutpRelay(0);
+			SetOutxRelay(gCodeId,0);
 		}
 	}
 }
 
 void SetCoolPeriod(void)
 {
-	if(gParcode.Item.CoolOutput==3)
+	if(gParcode[gCodeId].Item.CoolOutput==3)
 	{
-		if(gParcode.Item.CoolPeriod<20)
-			gParcode.Item.CoolPeriod=20;
+		if(gParcode[gCodeId].Item.CoolPeriod<20)
+			gParcode[gCodeId].Item.CoolPeriod=20;
 	}
 	
-	InitTempRamp();
+	InitTempRamp(gCodeId,0);
 }
 
 void SetCoolAccRate(void)
 {
-	InitTempRamp();
+	InitTempRamp(gCodeId,0);
 }
 
 void SetCoolDecRate(void)
 {
-	InitTempRamp();
+	InitTempRamp(gCodeId,0);
 }
 
 void SetCoolAnlgMax(void)
@@ -404,18 +342,7 @@ void SetCoolAnlgErr(void)
 //-----------------------------------------
 void SetCascadeSwon(void)
 {
-	#if(TempCtrlType==TempCtrlWF96||TempCtrlType==TempCtrlWF96R||\
-			TempCtrlType==TempCtrlWF49||TempCtrlType==TempCtrlWF49R)
-	if(gParcode.Item.CascadeSwon==2)
-	{
-		;
-	}
-	#else
-	if(gParcode.Item.CascadeSwon==2)
-		stMenu.uSetError = 1;
-	#endif
-
-	LHA_Config_Set();
+	LHA7918_Init();
 }
 
 void SetCscdT2Limit(void)
@@ -430,31 +357,7 @@ void SetErrCorrectedV(void)
 
 void SetTemperatxUnit(void)
 {
-	if(gParcode.Item.TemperatxUnit==2)
-	{
-		if(GetTempFlag()==0)
-		{
-			int16_t tmpdata;
-			
-			tmpdata = (long)gParcode.Item.TempSetVal*9/5 + 320;
-
-			gParcode.Item.TempSetVal = (tmpdata/5)*5;
-		}
-		SetTempFlag(1);
-	}
-	else
-	{
-		if(GetTempFlag()==1)
-		{
-			int16_t tmpdata;
-			
-			tmpdata = (gParcode.Item.TempSetVal-320)*5/9;
-
-			gParcode.Item.TempSetVal = (tmpdata/5)*5;
-		}
-		
-		SetTempFlag(0);
-	}
+	
 }
 //-----------------------------------------
 void SetCommAddr(void)
@@ -484,7 +387,7 @@ void SetCommTimer(void)
 //-----------------------------------------
 void SetRstDefault(void)
 {
-	if(gParcode.Item.uRstDefault==2)
+	if(gParcode[gCodeId].Item.uRstDefault==2)
 		SetParaDefault();
 }
 

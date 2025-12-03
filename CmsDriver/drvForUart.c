@@ -15,16 +15,16 @@
 /*********************************/
 void UARTConfiguration(void)
 {
-	//P24 as UART1_TXD
-	PORT->P24CFG = 0x01;
-	//P23 as UART1_RXD
-	PORT->UART1RXDCFG = 0x00;
+	//P16 as UART0_TXD
+	PORT->P16CFG = 0x02;
+	//P15 as UART1_RXD
+	PORT->UART0RXDCFG = 0x02;
 	
 	//设置UART格式为 8,e,1
-	UART1->LCR = 0x1b;
+	UART0->LCR = 0x1b;
 	//设置UART波特率
-	UART1->DLR = SysClockFreq/16/38400;
+	UART0->DLR = SysClockFreq/16/38400;
 	//使能UART接收数据中断
-	UART1->IER = 0x01;
+	UART0->IER = 0x01;
 }
 

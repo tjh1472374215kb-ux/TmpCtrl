@@ -20,7 +20,7 @@
 ;
 ; Return:		Void
 ---------------------------------------------------------------------*/
-void SetOutpDACxV(uint16_t Vdat)
+void SetOutxDACxV(uint8_t id,uint16_t Vdat)
 {
 	uint16_t tmpdata;
 
@@ -28,12 +28,19 @@ void SetOutpDACxV(uint16_t Vdat)
 	if(Vdat>100) Vdat =100;
 	
 	tmpdata = (uint32_t)PeriodPwm*Vdat/120;
-		
-	CCP->LOCK = 0xaa;
-	CCP->D0A = tmpdata;
-	CCP->LOCK = 0x00;
 
-	SetOut1Flag(Vdat);
+	EPWM->LOCK = 0x55;
+
+	EPWM->CMPDAT[2+id] = tmpdata;
+	
+	EPWM->CON3 |= 0x0400;
+
+	EPWM->LOCK = 0x00;
+
+	if(Vdat>0)
+		SetOutpFlag(id,1);
+	else
+		SetOutpFlag(id,0);
 }
 
 /*---------------------------------------------------------------------
@@ -45,19 +52,23 @@ void SetOutpDACxV(uint16_t Vdat)
 ;
 ; Return:		Void
 ---------------------------------------------------------------------*/
-void SetOutpDC12V(uint16_t OnOff)
+void SetOutxDC12V(uint8_t id,uint8_t OnOff)
 {
-	CCP->LOCK = 0xaa;
-	if(OnOff>0)
-		CCP->D0A = PeriodPwm;
-	else
-		CCP->D0A = 0;
-	CCP->LOCK = 0x00;
+	EPWM->LOCK = 0x55;
 
 	if(OnOff>0)
-		SetOut1Flag(100);
+		EPWM->CMPDAT[2+id] = PeriodPwm;
 	else
-		SetOut1Flag(0);
+		EPWM->CMPDAT[2+id] = 0;
+	
+	EPWM->CON3 |= 0x0400;
+
+	EPWM->LOCK = 0x00;
+	
+	if(OnOff>0)
+		SetOutpFlag(id,1);
+	else
+		SetOutpFlag(id,0);
 }
 
 /*---------------------------------------------------------------------
@@ -69,13 +80,37 @@ void SetOutpDC12V(uint16_t OnOff)
 ;
 ; Return:		Void
 ---------------------------------------------------------------------*/
-void SetOutpRelay(uint16_t OnOff)
+void SetOutxRelay(uint8_t id,uint8_t OnOff)
 {
-	if(OnOff>0)
-		P_RELAY2_H;
-	else
-		P_RELAY2_L;
+	if(id==0)
+	{
+		if(OnOff>0)
+			P_RELAY1_H;
+		else
+			P_RELAY1_L;
+	}
+	else if(id==1)
+	{
+		if(OnOff>0)
+			P_RELAY2_H;
+		else
+			P_RELAY2_L;
+	}
+	else if(id==2)
+	{
+		if(OnOff>0)
+			P_RELAY3_H;
+		else
+			P_RELAY3_L;
+	}
+	else if(id==3)
+	{
+		if(OnOff>0)
+			P_RELAY4_H;
+		else
+			P_RELAY4_L;
+	}
 
-	SetOut2Flag(OnOff);
+	SetOutpFlag(id,OnOff);
 }
 

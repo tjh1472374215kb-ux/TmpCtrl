@@ -3,10 +3,10 @@
 typedef struct{
 	uint8_t rxicnt;
 	uint8_t rxocnt;
-	uint8_t rxbuf[128];
+	uint8_t rxbuf[64];
 	uint8_t txcnt;
 	uint8_t txlen;
-	uint8_t txbuf[128];
+	uint8_t txbuf[64];
 	uint8_t u8State;
 	uint8_t u8Flaggg;
 	uint8_t u8DataIn;
@@ -69,5 +69,5 @@ void SetCommXXFormat(void);
 void SetCommBaudrate(void);
 void DoSendData(uint16_t len);
 
-extern void SetErrorCode(uint16_t);
+extern void SetErrorCode(uint8_t,uint8_t);
 

@@ -12,23 +12,12 @@
 typedef struct
 {
 	uint8_t	OutpSwitch;
-	uint8_t	OutpStatus;
 	uint8_t	HeatCoolSw;
-	uint8_t	HeatPidSwi;
-	uint8_t	CoolPidSwi;
-	uint8_t	InverseSwi;
 	
 	uint16_t TempOutPut;
 	uint16_t TempPeriod;
 	uint16_t PeriodTime;
-	
-	uint16_t HeatPwmSwOn;
-	uint16_t HeatPwmHCnt;
-	uint16_t HeatPwmLCnt;
-
-	uint16_t CoolPwmSwOn;
-	uint16_t CoolPwmHCnt;
-	uint16_t CoolPwmLCnt;
+	uint16_t TmpPwmSwOn;
 	
 	int16_t	 SetTempValue;
 	int16_t	 GetTempT1Val;
@@ -37,12 +26,13 @@ typedef struct
 
 	int16_t	qUpErrWarn;
 	int16_t	qDnErrWarn;
-	int16_t	qHeatCoolErr;
 	
-	int16_t TempFedMax;
+	int16_t TempErrMax;
+
+	uint32_t TmpPwmOnCnt;
 }CtrlOut_PARM;
 
-extern CtrlOut_PARM tCtrlOutParm;
+extern CtrlOut_PARM tCtrlOutParm[4];
 
 #define	Filter2(x,total)	(((((uint32_t)total)<<16) + (((uint32_t)x)<<15) - (((uint32_t)total)<<15))>>16)
 #define	Filter4(x,total)	(((((uint32_t)total)<<16) + (((uint32_t)x)<<14) - (((uint32_t)total)<<14))>>16)
@@ -51,18 +41,23 @@ extern CtrlOut_PARM tCtrlOutParm;
 #define	Filter32(x,total)	(((((uint32_t)total)<<16) + (((uint32_t)x)<<11) - (((uint32_t)total)<<11))>>16)
 #define	Filter64(x,total)	(((((uint32_t)total)<<16) + (((uint32_t)x)<<10) - (((uint32_t)total)<<10))>>16)
 
+
+
 void DoMainCtrlLoop(void);
 
-void CalcHeatTmpOutput(void);
-void CalcCoolTmpOutput(void);
+void DoMainCtrlFunx(uint8_t id);
 
-void SetUpDnErrWarnQv(void);
-void SetHeatCoolErrQv(void);
+void CalcHeatTmpOutput(uint8_t);
+void CalcCoolTmpOutput(uint8_t);
 
-void SetOutputSwitch(uint16_t);
+uint16_t GetOutputFlag(uint8_t id);
 
-uint16_t GetOutputFlag(void);
+void SetOutputSwitch(uint8_t id,uint8_t OnOff);
 
-extern void SetErrorCode(uint16_t);
-extern uint16_t GetErrorCode(void);
+void SetOutpTmpToRef(int16_t id,int16_t tmp);
+void SetRxINTmpToFed(int16_t id,int16_t tmp);
+void SetRxINTmpToSub(int16_t id,int16_t tmp);
+
+extern void SetErrorCode(uint8_t,uint8_t);
+extern uint16_t GetErrorCode(uint8_t id);
 

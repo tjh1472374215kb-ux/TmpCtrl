@@ -10,7 +10,8 @@
 #include "MCtrlMain.h"
 #include "MappCode.h"
 
-Temp_Ramp tHeatRamp,tCoolRamp;
+Temp_Ramp tTempRamp[4];
+
 /*---------------------------------------------------------------------
 ;Functional prototype: void CalcTempRamp( void )
 ;
@@ -78,41 +79,20 @@ void CalcTempRamp(Temp_Ramp* v)
 ;
 ; Return:		Void
 ---------------------------------------------------------------------*/
-void SetHeatTmpToRef(int16_t tmp)
+void SetTempToRef(int16_t id,int16_t tmp)
 {
-	//tHeatRamp.qRefTmp = ((long)(tmp+TempMinPU)<<15)/tHeatRamp.MaxTmpPU;
+	tTempRamp[id].qRefTmp = tmp;
 
-	tHeatRamp.qRefTmp = tmp;
+	tTempRamp[id].NearFlag = 1;
+
+	tTempRamp[id].dTAccMax = tTempRamp[id].qAccTmp;
+	tTempRamp[id].dTDecMax = tTempRamp[id].qDecTmp;
 }
 
-void SetHeatTmpToFed(int16_t tmp)
+void SetTempToFed(int16_t id,int16_t tmp)
 {
-	//tHeatRamp.qFedTmp = ((long)(tmp+TempMinPU)<<15)/tHeatRamp.MaxTmpPU;
-
-	tHeatRamp.qFedTmp = tmp;
+	tTempRamp[id].qFedTmp = tmp;
 }
-
-/*---------------------------------------------------------------------
-;Functional prototype: void SetCoolTmpToRef( void )
-;
-;On Entry:  Ref/Fed Temperature.
-;
-;On Exit:   void  
-;
-; Return:		Void
----------------------------------------------------------------------*/
-void SetCoolTmpToRef(int16_t tmp)
-{
-	//tCoolRamp.qRefTmp = ((long)(tmp+TempMinPU)<<15)/tCoolRamp.MaxTmpPU;
-	tCoolRamp.qRefTmp = tmp;
-}
-
-void SetCoolTmpToFed(int16_t tmp)
-{
-	//tCoolRamp.qFedTmp = ((long)(tmp+TempMinPU)<<15)/tCoolRamp.MaxTmpPU;
-	tCoolRamp.qFedTmp = tmp;
-}
-
 /*---------------------------------------------------------------------
 ;Functional prototype: void InitTempRamp( void )
 ;
@@ -122,49 +102,33 @@ void SetCoolTmpToFed(int16_t tmp)
 ;
 ; Return:		Void
 ---------------------------------------------------------------------*/
-void InitTempRamp(void)
+void InitTempRamp(uint8_t id,uint8_t Flag)
 {
-#if 0
-	uint32_t tmpLong;
-
-	tHeatRamp.MaxTmpPU = TempMaxPU;
-	tmpLong = ((uint32_t)gParcode.Item.HeatPeriod<<15)/6;
-	tHeatRamp.qAccTmp = tmpLong*gParcode.Item.HeatAccRate/tHeatRamp.MaxTmpPU;
-	tHeatRamp.qDecTmp = tmpLong*gParcode.Item.HeatDecRate/tHeatRamp.MaxTmpPU;
-	tHeatRamp.MaxOutPU = gParcode.Item.HeatPeriod*1000;
-
-	tHeatRamp.qDecTmp = -tHeatRamp.qDecTmp;
+	tTempRamp[id].MaxOutPU = (uint32_t)gParcode[id].Item.HeatPeriod*OutputFreq;
 	
-	tCoolRamp.MaxTmpPU = TempMaxPU;
-	tmpLong = ((uint32_t)gParcode.Item.CoolPeriod<<15)/6;
-	tCoolRamp.qAccTmp = tmpLong*gParcode.Item.CoolAccRate/tCoolRamp.MaxTmpPU;
-	tCoolRamp.qDecTmp = tmpLong*gParcode.Item.CoolDecRate/tCoolRamp.MaxTmpPU;
-	tCoolRamp.MaxOutPU = gParcode.Item.CoolPeriod*1000;
+	if(Flag > 0)
+	{
+		tTempRamp[id].qAccTmp = gParcode[id].Item.HeatPeriod*gParcode[id].Item.HeatAccRate;
+		tTempRamp[id].qDecTmp = gParcode[id].Item.HeatPeriod*gParcode[id].Item.HeatDecRate;
+	}
+	else
+	{
+		tTempRamp[id].qAccTmp = gParcode[id].Item.CoolPeriod*gParcode[id].Item.CoolAccRate;
+		tTempRamp[id].qDecTmp = gParcode[id].Item.CoolPeriod*gParcode[id].Item.CoolDecRate;
+	}
 
-	tCoolRamp.qDecTmp = -tCoolRamp.qDecTmp;
-#else
-	tHeatRamp.MaxTmpPU = TempMaxPU;
-	tHeatRamp.MaxOutPU = (uint32_t)gParcode.Item.HeatPeriod*1000;
+	tTempRamp[id].dTAccMax = tTempRamp[id].qAccTmp;
+	tTempRamp[id].dTDecMax = tTempRamp[id].qDecTmp;
 
-	tHeatRamp.qAccTmp = gParcode.Item.HeatPeriod*gParcode.Item.HeatAccRate;
-	tHeatRamp.qDecTmp = gParcode.Item.HeatPeriod*gParcode.Item.HeatDecRate;
+	tTempRamp[id].qTTimeDt = 6;
+	tTempRamp[id].dRemaind = 0;
+}
 
-	tHeatRamp.dTAccMax = tHeatRamp.qAccTmp;
-	tHeatRamp.dTDecMax = tHeatRamp.qDecTmp;
-	tHeatRamp.qTTimeDt = 6;
-	tHeatRamp.dRemaind = 0;
-		
-	tCoolRamp.MaxTmpPU = TempMaxPU;
-	tCoolRamp.MaxOutPU = (uint32_t) gParcode.Item.CoolPeriod*1000;
-	
-	tCoolRamp.qAccTmp = gParcode.Item.CoolPeriod*gParcode.Item.CoolAccRate;
-	tCoolRamp.qDecTmp = gParcode.Item.CoolPeriod*gParcode.Item.CoolDecRate;
-
-	tCoolRamp.dTAccMax = tHeatRamp.qAccTmp;
-	tCoolRamp.dTDecMax = tHeatRamp.qDecTmp;
-	tCoolRamp.qTTimeDt = 6;
-	tCoolRamp.dRemaind = 0;
-	
-#endif
+void InitTempRampParm(void)
+{
+	InitTempRamp(0,1);
+	InitTempRamp(1,1);
+	InitTempRamp(2,1);
+	InitTempRamp(3,1);
 }
 

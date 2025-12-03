@@ -8,64 +8,76 @@
 
 #define PeriodPwm SysClockFreq/40000
 
+#define OutputFreq 4000
+
 #define FMC_Address0	0x00500200UL
 #define FMC_Address1	0x00500400UL
 #define FMC_Address2	0x0001FC00UL
 
-#define SCAN_SEL1_H	(PORT->PSET4 = 0x80)
-#define SCAN_SEL1_L	(PORT->PCLR4 = 0x80)
+#define SCAN_SEL1_H	(PORT->PSET3 = 0x01)
+#define SCAN_SEL1_L	(PORT->PCLR3 = 0x01)
 
-#define SCAN_SEL2_H	(PORT->PSET4 = 0x40)
-#define SCAN_SEL2_L	(PORT->PCLR4 = 0x40)
+#define SCAN_SEL2_H	(PORT->PSET3 = 0x02)
+#define SCAN_SEL2_L	(PORT->PCLR3 = 0x02)
 
-#define SCAN_SEL3_H	(PORT->PSET4 = 0x08)
-#define SCAN_SEL3_L	(PORT->PCLR4 = 0x08)
+#define SCAN_SEL3_H	(PORT->PSET3 = 0x04)
+#define SCAN_SEL3_L	(PORT->PCLR3 = 0x04)
 
-#define SCAN_SEL4_H	(PORT->PSET4 = 0x04)
-#define SCAN_SEL4_L	(PORT->PCLR4 = 0x04)
+#define SCAN_SEL4_H	(PORT->PSET3 = 0x08)
+#define SCAN_SEL4_L	(PORT->PCLR3 = 0x08)
 
-#define SCAN_SEL5_H	(PORT->PSET4 = 0x02)
-#define SCAN_SEL5_L	(PORT->PCLR4 = 0x02)
+#define SCAN_SEL5_H	(PORT->PSET3 = 0x10)
+#define SCAN_SEL5_L	(PORT->PCLR3 = 0x10)
 
-#define SCAN_SEL6_H	(PORT->PSET4 = 0x01)
-#define SCAN_SEL6_L	(PORT->PCLR4 = 0x01)
+#define SCAN_SEL6_H	(PORT->PSET3 = 0x20)
+#define SCAN_SEL6_L	(PORT->PCLR3 = 0x20)
 
-#define SCAN_SEL7_H	(PORT->PSET3 = 0x80)
-#define SCAN_SEL7_L	(PORT->PCLR3 = 0x80)
+#define SCAN_SEL7_H	(PORT->PSET3 = 0x40)
+#define SCAN_SEL7_L	(PORT->PCLR3 = 0x40)
 
-#define SCAN_SEL8_H	(PORT->PSET3 = 0x40)
-#define SCAN_SEL8_L	(PORT->PCLR3 = 0x40)
+#define SCAN_SEL8_H	(PORT->PSET3 = 0x80)
+#define SCAN_SEL8_L	(PORT->PCLR3 = 0x80)
 
-#define SCAN_SEL9_H	(PORT->PSET3 = 0x08)
-#define SCAN_SEL9_L	(PORT->PCLR3 = 0x08)
+#define HC_SPID1_H	(PORT->PSET2 = 0x01)
+#define HC_SPID1_L	(PORT->PCLR2 = 0x01)
 
-#define P_KEY_IN		(PORT->P3&0x04)
+#define HC_SPID2_H	(PORT->PSET2 = 0x02)
+#define HC_SPID2_L	(PORT->PCLR2 = 0x02)
 
-#define HC_SPICS_H	(PORT->PSET5 = 0x04)
-#define HC_SPICS_L	(PORT->PCLR5 = 0x04)
+#define HC_SPID3_H	(PORT->PSET2 = 0x04)
+#define HC_SPID3_L	(PORT->PCLR2 = 0x04)
 
-#define HC_SPIDO_H	(PORT->PSET5 = 0x01)
-#define HC_SPIDO_L	(PORT->PCLR5 = 0x01)
+#define HC_SPID4_H	(PORT->PSET2 = 0x08)
+#define HC_SPID4_L	(PORT->PCLR2 = 0x08)
 
-#define HC_SPICK_H	(PORT->PSET5 = 0x02)
-#define HC_SPICK_L	(PORT->PCLR5 = 0x02)
+#define HC_SPICK_H	(PORT->PSET2 = 0x10)
+#define HC_SPICK_L	(PORT->PCLR2 = 0x10)
 
-#define LHA_SCLK_H	(PORT->PSET5 = 0x80)
-#define LHA_SCLK_L	(PORT->PCLR5 = 0x80)
+#define HC_SPICS_H	(PORT->PSET2 = 0x20)
+#define HC_SPICS_L	(PORT->PCLR2 = 0x20)
 
-#define LHA_MOSI_H	(PORT->PSET5 = 0x08)
-#define LHA_MOSI_L	(PORT->PCLR5 = 0x08)
+#define LHA_SCLK_H	(PORT->PSET0 = 0x80)
+#define LHA_SCLK_L	(PORT->PCLR0 = 0x80)
 
-#define LHA_MISO_I	(PORT->P5&0x40)
+#define LHA_MOSI_H	(PORT->PSET1 = 0x01)
+#define LHA_MOSI_L	(PORT->PCLR1 = 0x01)
 
-#define P_U1COM_CS_H 	(PORT->PSET2 = 0x04)
-#define P_U1COM_CS_L 	(PORT->PCLR2 = 0x04)
+#define LHA_MISO_I	(PORT->P1&0x02)
 
-#define P_RELAY1_H 	(PORT->PSET0 = 0x01)
-#define P_RELAY1_L 	(PORT->PCLR0 = 0x01)
+#define P_U1COM_CS_H 	(PORT->PSET1 = 0x80)
+#define P_U1COM_CS_L 	(PORT->PCLR1 = 0x80)
 
-#define P_RELAY2_H 	(PORT->PSET0 = 0x02)
-#define P_RELAY2_L 	(PORT->PCLR0 = 0x02)
+#define P_RELAY1_H 	(PORT->PSET5 = 0x01)
+#define P_RELAY1_L 	(PORT->PCLR5 = 0x01)
+
+#define P_RELAY2_H 	(PORT->PSET5 = 0x02)
+#define P_RELAY2_L 	(PORT->PCLR5 = 0x02)
+
+#define P_RELAY3_H 	(PORT->PSET5 = 0x04)
+#define P_RELAY3_L 	(PORT->PCLR5 = 0x04)
+
+#define P_RELAY4_H 	(PORT->PSET5 = 0x08)
+#define P_RELAY4_L 	(PORT->PCLR5 = 0x08)
 
 #define P_TEST02_H 	(PORT->PSET0 = 0x04)
 #define P_TEST02_L 	(PORT->PCLR0 = 0x04)
@@ -76,14 +88,16 @@
 #define P_TEST06_H 	(PORT->PSET0 = 0x40)
 #define P_TEST06_L 	(PORT->PCLR0 = 0x40)
 
-
 #define P_X1_IN			(PORT->P3&0x01)
 #define P_X2_IN			(PORT->P3&0x02)
 
+#define P_KEY_MD		(PORT->P5&0x10)
+#define P_KEY_UP		(PORT->P4&0x80)
+#define P_KEY_DN		(PORT->P4&0x40)
+#define P_KEY_ET		(PORT->P4&0x20)
 
 #define TC_MODE  1
 #define RTD_MODE 2
-
 
 void SYSConfiguration(void);
 void NVICConfiguration(void);
@@ -102,17 +116,9 @@ uint32_t FMC_Read(uint32_t DataAddr);
 void FMC_Write(uint32_t DataAddr, uint32_t DataVlue);
 void FMC_Program(uint32_t adr, int32_t sz, uint32_t *buf);
 
-uint16_t SPI_WR_Data(uint16_t W_Data);
 
 void DoLedKeyScan(void);
 uint8_t GetMsgIfKeyIn(void);
 uint8_t GetMsgKeyData(void);
 uint16_t GetMsgKeyCnt(void);
-
-//added at 2025.09.20 by
-void ADC_Start(void);
-void Sensor_Mode_Select(uint8_t mode);
-uint16_t LHA_WR_Data(uint16_t W_Data);
-uint32_t ADC_GetResult(uint32_t Channel);
-
 

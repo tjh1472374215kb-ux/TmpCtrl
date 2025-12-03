@@ -57,26 +57,51 @@ uint16_t LHA_WR_Data(uint16_t W_Data)
 	return R_Data;
 }
 /************************************************************
-*function		: Sensor_Mode_Select
+*function		: SetWFxxMode、SetWKxxMode
 *description	: 进行热电偶或热电阻的模式选择（STE1 SET2 的开断）
 *On Entry	    : mode :(1)TC_MODE
                         (2)RTD_MODE
 *On Exit		: 
 ************************************************************/
-void Sensor_Mode_Select(uint8_t mode)
+void SetWFxxMode(uint8_t mode)
 {
+    /* SET1、SET2引脚置1 */
     
-    if(mode == TC_MODE)                     //关闭SET1 SET2开关
+    if(mode == TC_MODE)
     {
         DBG->DBGSTOPCR = 0;                 //启用SWD接口
     }
-    else if(mode == RTD_MODE)               //打开SET1 SET2开关
+    
+    /* SET1、SET2引脚置0 */
+    
+    else if(mode == RTD_MODE)
     {
         DBG->DBGSTOPCR |= 1 << 24;          //禁用SWD接口
-        PORT->PM0 &= 0xF3;                  //P02 P03设置输出端口
-        PORT->PCLR0 = 0x0C;                 //P02 P03设置低电平
+        PORT->PM0 &= 0xF3;
+        PORT->PCLR0 = 0x0C;
     }
-    
 }
-
+void SetWKxxMode(uint8_t mode[])
+{
+    (mode[0] < 9) ? (PORT->PSET0 = 0x01) : (PORT->PCLR0 = 0x01);
+    (mode[1] < 9) ? (PORT->PSET5 = 0x80) : (PORT->PCLR5 = 0x80);
+    (mode[2] < 9) ? (PORT->PSET5 = 0x40) : (PORT->PCLR5 = 0x40);
+    (mode[3] < 9) ? (PORT->PSET5 = 0x20) : (PORT->PCLR5 = 0x20);
+}
+/************************************************************
+*function		: PUCS1_PDCS2、PDCS1_PUCS2
+*description	: Pull Up CS1 or CS2, Pull Down CS1 or CS2
+*On Entry	    : 
+*On Exit		: 
+************************************************************/
+void PUCS1_PDCS2(void)
+{
+    PORT->PSET0 = 0x40;     //LHA_CS1_H
+    PORT->PCLR0 = 0x02;     //LHA_CS2_L
+}
+void PDCS1_PUCS2(void)
+{
+    PORT->PCLR0 = 0x40;     //LHA_CS1_L
+    PORT->PSET0 = 0x02;     //LHA_CS2_H
+}
 

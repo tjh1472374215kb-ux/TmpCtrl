@@ -19,8 +19,8 @@ int16_t RxTempRange[][2]={
 /* arrPlenth[] 和 arrNlenth[] 分别保存正、负分度表的长度 */
 
 /*                      nc  K   E    J   T    N    S    R    B   nc  Pt100  Ni120	 */
-uint16_t arrPlenth[] = {0,1373,801,1101,401,1301,1701,1701,1771, 0,   601,   301};
-uint16_t arrNlenth[] = {0, 201,  0, 101,201, 201,   0,   0,   0, 0,   201,    80};
+uint16_t arrPlenth[] = {0,1301,801,1101,401,1301,1701,1701,1751, 0,   601,   301};
+uint16_t arrNlenth[] = {0, 201,201, 201,201, 201,   0,   0,   0, 0,   201,    81};
 
 
 
@@ -31,76 +31,32 @@ tADCData ADCData;
 tCALData CALData;
 tCONVData CONVData;
 
-float Cold_Vol_Calc(void);
+tLHAxPanel LHA1Panel;
+tLHAxPanel LHA2Panel;
+
+tLHAxInit LHA1Init;
+tLHAxInit LHA2Init;
+
+void SetWFxxMode(uint8_t mode);
+void SetWKxxMode(uint8_t mode[]);
+void PUCS1_PDCS2(void);
+void PDCS1_PUCS2(void);
+uint16_t LHA_WR_Data(uint16_t W_Data);
 uint8_t GetLHAFSR(uint16_t LHA_CONFIG);
 uint8_t GetLHAMUX(uint16_t LHA_CONFIG);
 uint16_t TcrCorrectFactor(uint8_t LHA_PGA);
 int8_t LHA_ZERO_OFFSET(uint8_t LHA_PGA);
 uint16_t LHA7918_CAL(uint8_t LHA_PGA);
+void CheckLHAPanel(tLHAxPanel* LHA);
+void SingleLHA_Init(tLHAxInit* LHA1Init);
+void DoubleLHA_Init(tLHAxInit* LHA1Init,tLHAxInit* LHA2Init);
+void CheckWKxxInitPanel(void);
+
 
 
 void LHA7918_Init(void)
 {
-
-    LHAData.thermotype  = gParcode.Item.SensorType;
-    LHAData.CascadeSwon = gParcode.Item.CascadeSwon;
-    
-    
-    if(LHAData.thermotype < 9)
-    {
-        /* 选择热电偶模式 */
-        Sensor_Mode_Select(TC_MODE);
-        
-        #if (TempCtrl_WF48x || TempCtrl_WF72x)
-        
-        LHAData.WRITE0 = TC1V2;
-        LHAData.WRITE1 = TC1;
-        LHAData.WRITE2 = LHACOLD;
-        
-        #else /* if (TempCtrl_WF96x || TempCtrl_WF49x || TempCtrl_WT03 || TempCtrl_WT07) */
-        
-        LHAData.WRITE0 = TC1V2;
-        LHAData.WRITE1 = TC1;
-        if(LHAData.CascadeSwon == 2) LHAData.WRITE2 = TC2;
-        
-        #endif
-        
-        LHAData.TC1MeasTemp = 0;
-        LHAData.TC2MeasTemp = 0;
-        LHAData.TCInit = 0;
-        LHAData.TC_V2_Flg = 0;
-        LHAData.LHA_Step = 0;
-    }
-    else
-    {
-        /* 选择热电阻模式 */
-        Sensor_Mode_Select(RTD_MODE);
-        
-        #if(TempCtrl_WF48x || TempCtrl_WF72x)
-        
-        LHAData.WRITE1 = RTD1P;
-        LHAData.WRITE2 = RTD1N;
-        LHAData.WRITE3 = LHACOLD;
-        
-        #else /* if(TempCtrl_WF96x || TempCtrl_WF49x || TempCtrl_WT03 || TempCtrl_WT07) */
-        
-        LHAData.WRITE1 = RTD1P;
-        LHAData.WRITE2 = RTD1N;
-        if(LHAData.CascadeSwon == 2)
-        {
-            LHAData.WRITE3 = RTD2P;
-            LHAData.WRITE4 = RTD2N;
-        }
-        
-        #endif
-        
-        LHAData.RTD1MeasTemp = 0;
-        LHAData.RTD2MeasTemp = 0;
-        LHAData.RTDInit = 0;
-        LHAData.LHA_Step = 2;
-    }
-    /*-----------------------------------------------*/
-    
+    /*--------------------标定参数初始化--------------------*/
     CALData.cold_temp_offset = 0;
     CALData.LHA7918_ZERO_OFFSET1 = 0;
     CALData.LHA7918_ZERO_OFFSET2 = 0;
@@ -108,96 +64,186 @@ void LHA7918_Init(void)
     CALData.LHA7918_CAL1 = 32768;
     CALData.LHA7918_CAL2 = 32768;
     CALData.LHA7918_CAL3 = 32768;
-	
     CALData.V_ref = 3318;
     CALData.Res_ref = 24000;
     CALData.MCU_Vref = 2495;
+    /*----------------------------------------------------*/
     
-    /*-----------------------------------------------*/
+    CheckWKxxInitPanel();
     
+    DoubleLHA_Init(&LHA1Init,&LHA2Init);
+    
+    SetModeSelect();        //WFxx and WKxx 的模式选择
+    
+    Write_LHA_Default();    //将LHA写入默认值
+    
+    ADC_Start();            //使能ADC启动转换
+}
+
+void SingleLHA_Init(tLHAxInit* LHA1Init)
+{
+    LHA1Panel.RunStopFlg[0] = LHA1Init->RunStopFlg[0];
+    LHA1Panel.RunStopFlg[1] = LHA1Init->RunStopFlg[1];
+    LHA1Panel.Thermotype[0] = LHA1Init->Thermotype[0];
+    LHA1Panel.Thermotype[1] = LHA1Init->Thermotype[1];
+    
+    LHA1Panel.LB_Flg  = 0;
+    LHA1Panel.RW_Step = 0;
+    LHA1Panel.LHAxInit = 0;
+    LHA1Panel.LHAxCalcFlg = 0;
+    LHA1Panel.TCxV2Step = 0;
+    LHA1Panel.TxMeasTemp[0] = 0;
+    LHA1Panel.TxMeasTemp[1] = 0;
+    
+    CheckLHAPanel(&LHA1Panel);
+}
+
+
+void DoubleLHA_Init(tLHAxInit* LHA1Init,tLHAxInit* LHA2Init)
+{
+    LHA1Panel.RunStopFlg[0] = LHA1Init->RunStopFlg[0];
+    LHA1Panel.RunStopFlg[1] = LHA1Init->RunStopFlg[1];
+    LHA1Panel.Thermotype[0] = LHA1Init->Thermotype[0];
+    LHA1Panel.Thermotype[1] = LHA1Init->Thermotype[1];
+    
+    LHA2Panel.RunStopFlg[0] = LHA2Init->RunStopFlg[0];
+    LHA2Panel.RunStopFlg[1] = LHA2Init->RunStopFlg[1];
+    LHA2Panel.Thermotype[0] = LHA2Init->Thermotype[0];
+    LHA2Panel.Thermotype[1] = LHA2Init->Thermotype[1];
+    
+    LHA1Panel.LB_Flg  = 0;
+    LHA1Panel.RW_Step = 0;
+    LHA1Panel.LHAxInit = 0;
+    LHA1Panel.LHAxCalcFlg = 0;
+    LHA1Panel.TCxV2Step = 0;
+    LHA1Panel.TxMeasTemp[0] = 0;
+    LHA1Panel.TxMeasTemp[1] = 0;
+    
+    LHA2Panel.LB_Flg  = 0;
+    LHA2Panel.RW_Step = 0;
+    LHA2Panel.LHAxInit = 0;
+    LHA2Panel.LHAxCalcFlg = 0;
+    LHA2Panel.TCxV2Step = 0;
+    LHA2Panel.TxMeasTemp[0] = 0;
+    LHA2Panel.TxMeasTemp[1] = 0;
+    
+    CheckLHAPanel(&LHA1Panel);
+    CheckLHAPanel(&LHA2Panel);
+}
+
+void CheckWKxxInitPanel(void)
+{
+    uint8_t ControlMode;
+    uint8_t SensorType[4];
+    
+    ControlMode = gParcode[0].Item.ControlMode;
+    SensorType[0] = gParcode[0].Item.SensorType;
+    SensorType[1] = gParcode[1].Item.SensorType;
+    SensorType[2] = gParcode[2].Item.SensorType;
+    SensorType[3] = gParcode[3].Item.SensorType;
+    
+    switch(ControlMode)
+    {
+        case 1:
+            LHA1Init.RunStopFlg[0] = 1;
+            LHA1Init.RunStopFlg[1] = 1;
+            #if (TempCtrl_WK02)
+            LHA2Init.RunStopFlg[0] = 0;
+            LHA2Init.RunStopFlg[1] = 0;
+            #elif (TempCtrl_WK04)
+            LHA2Init.RunStopFlg[0] = 1;
+            LHA2Init.RunStopFlg[1] = 1;
+            #endif
+        case 2:
+            LHA1Init.RunStopFlg[0] = 1;
+            #if (TempCtrl_WK02)
+            LHA1Init.RunStopFlg[1] = 0;
+            LHA2Init.RunStopFlg[0] = 0;
+            LHA2Init.RunStopFlg[1] = 0;
+            #elif (TempCtrl_WK04)
+            LHA1Init.RunStopFlg[1] = 1;
+            LHA2Init.RunStopFlg[0] = 1;
+            LHA2Init.RunStopFlg[1] = 0;
+            #endif
+        case 3:
+            LHA1Init.RunStopFlg[0] = 1;
+            LHA1Init.RunStopFlg[1] = 1;
+            LHA2Init.RunStopFlg[0] = 0;
+            LHA2Init.RunStopFlg[1] = 0;
+        case 4:
+            LHA1Init.RunStopFlg[0] = 1;
+            LHA1Init.RunStopFlg[1] = 1;
+            LHA2Init.RunStopFlg[0] = 1;
+            LHA2Init.RunStopFlg[1] = 1;
+        case 5:
+            LHA1Init.RunStopFlg[0] = 1;
+            LHA1Init.RunStopFlg[1] = 1;
+            LHA2Init.RunStopFlg[0] = 1;
+            LHA2Init.RunStopFlg[1] = 0;
+        case 6:
+            LHA1Init.RunStopFlg[0] = 1;
+            LHA1Init.RunStopFlg[1] = 1;
+            LHA2Init.RunStopFlg[0] = 1;
+            LHA2Init.RunStopFlg[1] = 1;
+    }
+    
+    LHA1Init.Thermotype[0] = SensorType[0];
+    LHA1Init.Thermotype[1] = SensorType[1];
+    LHA2Init.Thermotype[0] = SensorType[2];
+    LHA2Init.Thermotype[1] = SensorType[3];
+}
+
+void Write_LHA_Default(void)
+{
     /* 写入默认值，防止第一次启动时 LHA_MISO_I 不置低电平 */
+    PUCS1_PDCS2();
+    
     LHA_WR_Data(TC1);
     LHA_WR_Data(0);
     
-    /* 使能ADC启动转换 */
-    ADC_Start();
+    PDCS1_PUCS2();
+    
+    LHA_WR_Data(TC1);
+    LHA_WR_Data(0);
+    
+    LHAData.CS_Flg = 1;
 }
+
 
 void LHA7918_Read(void)
 {
     if(!LHA_MISO_I)
     {
-        if(LHAData.thermotype < 9)
+        if(LHA2Panel.LHACode == 0)
         {
-            ReadTCData();
+            RunSingleLHA(&LHA1Panel);
         }
         else
         {
-            ReadRTDData();
+            RunDoubleLHA(&LHA1Panel,&LHA2Panel);
         }
     }
 }
 
-void ReadTCData(void)
+void SetModeSelect(void)
 {
-    if(LHAData.CascadeSwon == 1)
-    {
-        if(LHAData.TC_V2_Flg < 1)
-        {
-            /* 获取热电偶的V2数据，仅读取一次 */
-            ReadTCxV2();
-        }
-        else
-        {
-            #if (TempCtrl_WF96x || TempCtrl_WF49x || TempCtrl_WT03 || TempCtrl_WT07)
-            
-            ReadTC1Data();
-            
-            #else /* if (TempCtrl_WF48x || TempCtrl_WF72x) */
-            
-            ReadTC1COLDData();
-            
-            #endif
-        }
-    }
+    uint8_t mode[4];
     
-    #if (TempCtrl_WF96x || TempCtrl_WF49x || TempCtrl_WT03 || TempCtrl_WT07)
+    mode[0] = LHA1Panel.Thermotype[0];
+    mode[1] = LHA1Panel.Thermotype[1];
+    mode[2] = LHA2Panel.Thermotype[0];
+    mode[3] = LHA2Panel.Thermotype[1];
     
-    else /* if(LHAData.CascadeSwon == 2) */
-    {
-        if(LHAData.TC_V2_Flg < 2)
-        {
-            /* 获取热电偶的V2数据，仅读取一次 */
-            ReadTCxV2();
-        }
-        else
-        {
-            ReadTC1TC2Data();
-        }
-    }
-    
-    #endif
-    
+    SetWKxxMode(mode);
 }
 
-void ReadRTDData(void)
+void *LHA_RW_MODE[]=
 {
-    /* 未开串级 */
-    if(LHAData.CascadeSwon == 1)
-    {
-        ReadRTD1Data();
-    }
-    
-    #if (TempCtrl_WF96x || TempCtrl_WF49x || TempCtrl_WT03 || TempCtrl_WT07)
-    
-    /* 开启串级 */
-    else
-    {
-        ReadRTD1RTD2Data();
-    }
-    
-    #endif
-}
+    (void *)LHA_RW_MODE1,
+    (void *)LHA_RW_MODE2,
+    (void *)LHA_RW_MODE3,
+    (void *)LHA_RW_MODE4
+};
 
 
 /************************************************************
@@ -206,940 +252,689 @@ void ReadRTDData(void)
 *On Entry	    : none
 *On Exit		: none
 ************************************************************/
-void ReadTCxV2(void)
+void ReadTCxV2(tLHAxPanel* LHA)
 {
-    static uint8_t TCxV2Step = 0;
-    
-    switch(TCxV2Step)
+    switch(LHA->TCxV2Step)
     {
-        /* 配置LHA读取TC1的V2数据 */
+        /* 配置LHA读取TCx的V2数据 */
         case 0:
         {
             LHA_WR_Data(TC1V2);
             LHA_WR_Data(0);
-            TCxV2Step++;
+            LHA->TCxV2Step++;
             break;
         }
-        /* 舍弃 */
         case 1:
         {
             LHA_WR_Data(0);
             LHA_WR_Data(0);
-            TCxV2Step++;
+            LHA->TCxV2Step++;
             break;
         }
-        /* 读取TC1的V2数据，并配置LHA读取TC2的V2数据 */
         case 2:
         {
-            LHAData.Read_TC1_V2 = LHA_WR_Data(TC2V2);
+            LHA->TCxV2Adc[0] = LHA_WR_Data(TC2V2);
             LHA_WR_Data(0);
-            LHAData.TC_V2_Flg = 1;
-            TCxV2Step++;
+            LHA->TCxV2Step++;
             break;
         }
-        /* 舍弃 */
         case 3:
         {
             LHA_WR_Data(0);
             LHA_WR_Data(0);
-            TCxV2Step++;
+            LHA->TCxV2Step++;
             break;
         }
-        /* 读取TC2的V2数据 */
-        default:
+        case 4:
         {
-            LHAData.Read_TC2_V2 = LHA_WR_Data(0);
+            LHA->TCxV2Adc[1] = LHA_WR_Data(0);
             LHA_WR_Data(0);
-            LHAData.TC_V2_Flg = 2;
-            TCxV2Step = 0;
+            LHA->TCxV2Step++;
+            LHA->RW_Step = 0;       //读取到V2值后，进行后面的数据读取
             break;
         }
     }
 }
 /************************************************************
-*function		: ReadTC1Data
-*description	: Read the data of TC1.
+*function		: CheckLHAPanel(tLHAxPanel* LHA)
+*description	: 1:TC1     2:TC2     3:RTD1    4:RTD2      5:TC1TC2 
+                  6:TC1COLD 7:TC1RTD2 8:RTD1TC2 9:RTD1COLD 10:RTD1RTD2
 *On Entry	    : none
 *On Exit		: none
 ************************************************************/
-void ReadTC1Data(void)
+void CheckLHAPanel(tLHAxPanel* LHA)
 {
-    switch(LHAData.LHA_Step)
+    /* 确认LHA的配置代码 */
+    if( LHA->RunStopFlg[0] && !(LHA->RunStopFlg[1]) )       // 1 0
     {
-        /* 初始化 */
-        case 0:
-        {
-            LHA_WR_Data(LHAData.WRITE1);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        case 1:
-        {
-            LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /*----------------------------采集（1）-----------------------------*/
-        /* 读 TC1 */
-        case 2:
-        {
-            /* 读取测量值 */
-            LHAData.RawData[0] = LHA_WR_Data(0);
-            /* 读取配置值 */
-            LHAData.Config[0]  = LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        case 3:
-        {
-            LHAData.RawData[1] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 写 */
-        case 4:
-        {
-            LHAData.RawData[2] = LHA_WR_Data(LHAData.WRITE1);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        default:
-        {
-            LHAData.RawData[3] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            /* TC1已有数据 */
-            LHAData.TCInit = 1;
-            LHAData.LHAOut = 1;
-            LHAData.LHA_Step = 2;
-            break;
-        }
+        LHA->LHACode = (LHA->Thermotype[0] < 9) ? 1 : 3;
+    }
+    else if( !(LHA->RunStopFlg[0]) && LHA->RunStopFlg[1] )  // 0 1
+    {
+        LHA->LHACode = (LHA->Thermotype[1] < 9) ? 2 : 4;
+    }
+    else if( LHA->RunStopFlg[0] && LHA->RunStopFlg[1] )     // 1 1
+    {
+        #if (TempCtrl_WF48x || TempCtrl_WF72x)
+        LHA->LHACode = (LHA->Thermotype[0] < 9) ? ((LHA->Thermotype[1] < 9) ? 6 : 7) : ((LHA->Thermotype[1] < 9) ? 9 : 10);
+        #else
+        LHA->LHACode = (LHA->Thermotype[0] < 9) ? ((LHA->Thermotype[1] < 9) ? 5 : 7) : ((LHA->Thermotype[1] < 9) ? 8 : 10);
+        #endif
+    }
+    else                                                    // 0 0
+    {
+        LHA->LHACode = 0;
     }
     
-    /* 数据4次滤波 */
-    if(LHAData.LHAOut > 0)
+    /* 判断LHA模式及LHA配置值 */
+    if(LHA->LHACode <= 2)       LHA->LHAMODE = 0;
+    else if(LHA->LHACode <= 6)  LHA->LHAMODE = 1;
+    else if(LHA->LHACode <= 9)  LHA->LHAMODE = 2;
+    else if(LHA->LHACode <= 10) LHA->LHAMODE = 3;
+    
+    switch(LHA->LHACode)
     {
-        LHA7918_LB();
+        case  1: LHA->Write[0]=  TC1;                                                                    break;
+        case  2: LHA->Write[0]=  TC2;                                                                    break;
+        case  3: LHA->Write[0]=RTD1P; LHA->Write[1]=  RTD1N;                                             break;
+        case  4: LHA->Write[0]=RTD2P; LHA->Write[1]=  RTD2N;                                             break;
+        case  5: LHA->Write[0]=  TC1; LHA->Write[1]=    TC2;                                             break;
+        case  6: LHA->Write[0]=  TC1; LHA->Write[1]=LHACOLD;                                             break;
+        case  7: LHA->Write[0]=  TC1; LHA->Write[1]=  RTD2P; LHA->Write[2]=  RTD2N;                      break;
+        case  8: LHA->Write[0]=RTD1P; LHA->Write[1]=  RTD1N; LHA->Write[2]=    TC2;                      break;
+        case  9: LHA->Write[0]=RTD1P; LHA->Write[1]=  RTD1N; LHA->Write[2]=LHACOLD;                      break;
+        case 10: LHA->Write[0]=RTD1P; LHA->Write[1]=  RTD1N; LHA->Write[2]=  RTD2P; LHA->Write[3]=RTD2N; break;
     }
-}
-/************************************************************
-*function		: ReadTC1COLDData
-*description	: Read the data of TC1 and COLD.
-*On Entry	    : none
-*On Exit		: none
-************************************************************/
-void ReadTC1COLDData(void)
-{
-    switch(LHAData.LHA_Step)
-    {
-        /* 初始化 */
-        case 0:
-        {
-            LHA_WR_Data(LHAData.WRITE1);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        case 1:
-        {
-            LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /*----------------------------采集（1）-----------------------------*/
-        /* 读 TC1 */
-        case 2:
-        {
-            /* 读取测量值 */
-            LHAData.RawData[0] = LHA_WR_Data(0);
-            /* 读取配置值 */
-            LHAData.Config[0]  = LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        case 3:
-        {
-            LHAData.RawData[1] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 写 */
-        case 4:
-        {
-            LHAData.RawData[2] = LHA_WR_Data(LHAData.WRITE2);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        case 5:
-        {
-            LHAData.RawData[3] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHAOut = 1;
-            LHAData.LHA_Step++;
-            break;
-        }
-        /*----------------------------采集（2）-----------------------------*/
-        /* 读 COLD */
-        case 6:
-        {
-            /* 读取测量值 */
-            LHAData.RawData[4] = LHA_WR_Data(0);
-            /* 读取配置值 */
-            LHAData.Config[1]  = LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        case 7:
-        {
-            LHAData.RawData[5] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 写 */
-        case 8:
-        {
-            LHAData.RawData[6] = LHA_WR_Data(LHAData.WRITE1);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        default:
-        {
-            LHAData.RawData[7] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            /* TC1 COLD 已有数据 */
-            LHAData.TCInit = 1;
-            LHAData.LHAOut = 2;
-            LHAData.LHA_Step = 2;
-            break;
-        }
-    }
-    
-    /* 数据4次滤波 */
-    if(LHAData.LHAOut > 0)
-    {
-        LHA7918_LB();
-    }
-}
-/************************************************************
-*function		: ReadRTD1Data
-*description	: Read the data of RTD1.
-*On Entry	    : none
-*On Exit		: none
-************************************************************/
-void ReadRTD1Data(void)
-{
-    #if (TempCtrl_WF96x || TempCtrl_WF49x || TempCtrl_WT03 || TempCtrl_WT07)
-    
-    switch(LHAData.LHA_Step)
-    {
-        /* 初始化 */
-        case 0:
-        {
-            LHA_WR_Data(LHAData.WRITE1);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        case 1:
-        {
-            LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /*----------------------------采集（1）-----------------------------*/
-        /* 读 RTD1P */
-        case 2:
-        {
-            LHAData.RawData[0] = LHA_WR_Data(0);
-            LHAData.Config[0]  = LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        case 3:
-        {
-            LHAData.RawData[1] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 写 */
-        case 4:
-        {
-            LHAData.RawData[2] = LHA_WR_Data(LHAData.WRITE2);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        case 5:
-        {
-            LHAData.RawData[3] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHAOut = 1;
-            LHAData.LHA_Step++;
-            break;
-        }
-        /*----------------------------采集（2）-----------------------------*/
-        /* 读 RTD1N */
-        case 6:
-        {
-            LHAData.RawData[4] = LHA_WR_Data(0);
-            LHAData.Config[1]  = LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        case 7:
-        {
-            LHAData.RawData[5] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 写 */
-        case 8:
-        {
-            LHAData.RawData[6] = LHA_WR_Data(LHAData.WRITE1);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        default:
-        {
-            LHAData.RawData[7] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            /* RTD1已有数据 */
-            LHAData.RTDInit = 1;
-            LHAData.LHAOut = 2;
-            LHAData.LHA_Step = 2;
-            break;
-        }
-    }
-    
-    /* 数据4次滤波 */
-    if(LHAData.LHAOut > 0)
-    {
-        LHA7918_LB();
-    }
-    
-    #else /* if (TempCtrl_WF48x || TempCtrl_WF72x) */
-    
-    switch(LHAData.LHA_Step)
-    {
-        /* 初始化 */
-        case 0:
-        {
-            LHA_WR_Data(LHAData.WRITE1);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        case 1:
-        {
-            LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /*----------------------------采集（1）-----------------------------*/
-        /* 读 RTD1P */
-        case 2:
-        {
-            /* 读取测量值 */
-            LHAData.RawData[0] = LHA_WR_Data(0);
-            /* 读取配置值 */
-            LHAData.Config[0]  = LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        case 3:
-        {
-            LHAData.RawData[1] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 写 */
-        case 4:
-        {
-            LHAData.RawData[2] = LHA_WR_Data(LHAData.WRITE2);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        case 5:
-        {
-            LHAData.RawData[3] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHAOut = 1;
-            LHAData.LHA_Step++;
-            break;
-        }
-        /*----------------------------采集（2）-----------------------------*/
-        /* 读 RTD1N */
-        case 6:
-        {
-            /* 读取测量值 */
-            LHAData.RawData[4] = LHA_WR_Data(0);
-            /* 读取配置值 */
-            LHAData.Config[1]  = LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        case 7:
-        {
-            LHAData.RawData[5] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 写 */
-        case 8:
-        {
-            LHAData.RawData[6] = LHA_WR_Data(LHAData.WRITE3);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        case 9:
-        {
-            LHAData.RawData[7] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHAOut = 2;
-            LHAData.LHA_Step++;
-            break;
-        }
-        /*----------------------------采集（2）-----------------------------*/
-        /* 读 COLD */
-        case 10:
-        {
-            /* 读取测量值 */
-            LHAData.RawData[8] = LHA_WR_Data(0);
-            /* 读取配置值 */
-            LHAData.Config[2]  = LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        case 11:
-        {
-            LHAData.RawData[9] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 写 */
-        case 12:
-        {
-            LHAData.RawData[10] = LHA_WR_Data(LHAData.WRITE1);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        default:
-        {
-            LHAData.RawData[11] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            /* RTD1 COLD 已有数据 */
-            LHAData.RTDInit = 1;
-            LHAData.LHAOut = 3;
-            LHAData.LHA_Step = 2;
-            break;
-        }
-    }
-    
-    /* 数据4次滤波 */
-    if(LHAData.LHAOut > 0)
-    {
-        LHA7918_LB();
-    }
-    
-    #endif
-    
 }
 
 /************************************************************
-*function		: ReadTC1TC2Data
-*description	: Read the data of TC1 and TC2.
-*On Entry	    : none
+*function		: LHA_RW_MODE1 ~ LHA_RW_MODE4
+*description	: Read RawData.
+*On Entry	    : tLHAxPanel* LHA
 *On Exit		: none
 ************************************************************/
-void ReadTC1TC2Data(void)
+void LHA_RW_MODE1(tLHAxPanel* LHA)
 {
-    switch(LHAData.LHA_Step)
+    switch(LHA->RW_Step)
     {
         /* 初始化 */
         case 0:
         {
-            LHA_WR_Data(LHAData.WRITE1);
+            LHA_WR_Data(LHA->Write[0]);
             LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            (LHA->RW_Step)++;
             break;
         }
         case 1:
         {
             LHA_WR_Data(0);
             LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            (LHA->RW_Step)++;
             break;
         }
         /*----------------------------采集（1）-----------------------------*/
-        /* 读 TC1 */
+        /* 读 */
         case 2:
         {
-            LHAData.RawData[0] = LHA_WR_Data(0);
-            LHAData.Config[0]  = LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            LHA->RawData[0] = LHA_WR_Data(0);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
             break;
         }
         /* 读 */
         case 3:
         {
-            LHAData.RawData[1] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            LHA->RawData[1] = LHA_WR_Data(0);
+            LHA->Config[0] = LHA_WR_Data(0);
+            (LHA->RW_Step)++;
             break;
         }
         /* 写 */
         case 4:
         {
-            LHAData.RawData[2] = LHA_WR_Data(LHAData.WRITE2);
+            LHA->RawData[2] = LHA_WR_Data(LHA->Write[0]);
             LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            (LHA->RW_Step)++;
             break;
         }
         /* 读 */
         case 5:
         {
-            LHAData.RawData[3] = LHA_WR_Data(0);
+            LHA->RawData[3] = LHA_WR_Data(0);
             LHA_WR_Data(0);
-            LHAData.LHAOut = 1;
-            LHAData.LHA_Step++;
-            break;
-        }
-        /*----------------------------采集（2）-----------------------------*/
-        /* 读 TC2 */
-        case 6:
-        {
-            LHAData.RawData[4] = LHA_WR_Data(0);
-            LHAData.Config[1]  = LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        case 7:
-        {
-            LHAData.RawData[5] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 写 */
-        case 8:
-        {
-            LHAData.RawData[6] = LHA_WR_Data(LHAData.WRITE1);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /* 读 */
-        default:
-        {
-            LHAData.RawData[7] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            /* TC1 TC2已有数据 */
-            LHAData.TCInit = 1;
-            LHAData.LHAOut = 2;
-            LHAData.LHA_Step = 2;
+            
+            LHA->LB_Flg = 1;
+            LHA->LHAxInit = 1;
+            (LHA->RW_Step) = 2;
             break;
         }
     }
-    
     /* 数据4次滤波 */
-    if(LHAData.LHAOut > 0)
+    if(LHA->LB_Flg > 0)
     {
-        LHA7918_LB();
+        LHAxDataFLT(LHA);
     }
-    
 }
-/************************************************************
-*function		: ReadTC3TC4Data
-*description	: Read the data of TC3 and TC4.
-*On Entry	    : none
-*On Exit		: none
-************************************************************/
-void ReadTC3TC4Data(void)
+
+void LHA_RW_MODE2(tLHAxPanel* LHA)
 {
-    static uint8_t LHA_Step = 0;
-    
-    switch(LHA_Step)
+    switch(LHA->RW_Step)
     {
         /* 初始化 */
         case 0:
         {
-            LHA_WR_Data(LHAData.WRITE3);
+            LHA_WR_Data(LHA->Write[0]);
             LHA_WR_Data(0);
-            LHA_Step++;
+            (LHA->RW_Step)++;
             break;
         }
         case 1:
         {
             LHA_WR_Data(0);
             LHA_WR_Data(0);
-            LHA_Step++;
+            (LHA->RW_Step)++;
             break;
         }
         /*----------------------------采集（1）-----------------------------*/
-        /* 读 TC1 */
-        case 2:
-        {
-            LHAData.RawData[8] = LHA_WR_Data(0);
-            LHAData.Config[2]  = LHA_WR_Data(0);
-            LHA_Step++;
-            break;
-        }
         /* 读 */
-        case 3:
-        {
-            LHAData.RawData[9] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHA_Step++;
-            break;
-        }
-        /* 写 */
-        case 4:
-        {
-            LHAData.RawData[10] = LHA_WR_Data(LHAData.WRITE4);
-            LHA_WR_Data(0);
-            LHA_Step++;
-            break;
-        }
-        /* 读 */
-        case 5:
-        {
-            LHAData.RawData[11] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHAOut = 3;
-            LHA_Step++;
-            break;
-        }
-        /*----------------------------采集（2）-----------------------------*/
-        /* 读 TC2 */
-        case 6:
-        {
-            LHAData.RawData[12] = LHA_WR_Data(0);
-            LHAData.Config[3]  = LHA_WR_Data(0);
-            LHA_Step++;
-            break;
-        }
-        /* 读 */
-        case 7:
-        {
-            LHAData.RawData[13] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHA_Step++;
-            break;
-        }
-        /* 写 */
-        case 8:
-        {
-            LHAData.RawData[14] = LHA_WR_Data(LHAData.WRITE3);
-            LHA_WR_Data(0);
-            LHA_Step++;
-            break;
-        }
-        /* 读 */
-        default:
-        {
-            LHAData.RawData[15] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            /* TC3 TC4已有数据 */
-            LHAData.TCInit = 1;
-            LHAData.LHAOut = 4;
-            LHA_Step = 2;
-            break;
-        }
-    }
-    
-    /* 数据4次滤波 */
-    if(LHAData.LHAOut > 0)
-    {
-        LHA7918_LB();
-    }
-}
-/************************************************************
-*function		: ReadRTD1RTD2Data
-*description	: Read the data of RTD1 RTD2.
-*On Entry	    : none
-*On Exit		: none
-************************************************************/
-void ReadRTD1RTD2Data(void)
-{
-    switch(LHAData.LHA_Step)
-    {
-        /* 初始化 */
-        case 0:
-        {
-            LHA_WR_Data(LHAData.WRITE1);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        case 1:
-        {
-            LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
-            break;
-        }
-        /*----------------------------采集（1）-----------------------------*/
-        /* 读 RTD1P */
         case 2:
         {
             /* 读取测量值 */
-            LHAData.RawData[0] = LHA_WR_Data(0);
-            /* 读取配置值 */
-            LHAData.Config[0]  = LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            LHA->RawData[0] = LHA_WR_Data(0);
+            LHA->Config[0] = LHA_WR_Data(0);
+            (LHA->RW_Step)++;
             break;
         }
         /* 读 */
         case 3:
         {
-            LHAData.RawData[1] = LHA_WR_Data(0);
+            LHA->RawData[1] = LHA_WR_Data(0);
             LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            (LHA->RW_Step)++;
             break;
         }
         /* 写 */
         case 4:
         {
-            /* 写入下次采集的配置值 */
-            LHAData.RawData[2] = LHA_WR_Data(LHAData.WRITE2);
+            LHA->RawData[2] = LHA_WR_Data(LHA->Write[1]);
             LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            (LHA->RW_Step)++;
             break;
         }
         /* 读 */
         case 5:
         {
-            LHAData.RawData[3] = LHA_WR_Data(0);
+            LHA->RawData[3] = LHA_WR_Data(0);
             LHA_WR_Data(0);
-            /* 对 RawData[0] ~ RawData[3] 进行滤波 */
-            LHAData.LHAOut = 1;
-            LHAData.LHA_Step++;
+            
+            LHA->LB_Flg = 1;
+            (LHA->RW_Step)++;
             break;
         }
         /*----------------------------采集（2）-----------------------------*/
-        /* 读 RTD1N */
+        /* 读 */
         case 6:
         {
-            /* 读取测量值 */
-            LHAData.RawData[4] = LHA_WR_Data(0);
-            /* 读取配置值 */
-            LHAData.Config[1]  = LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            LHA->RawData[4] = LHA_WR_Data(0);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
             break;
         }
         /* 读 */
         case 7:
         {
-            LHAData.RawData[5] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            LHA->RawData[5] = LHA_WR_Data(0);
+            LHA->Config[1] = LHA_WR_Data(0);
+            (LHA->RW_Step)++;
             break;
         }
         /* 写 */
         case 8:
         {
-            /* 写入下次采集的配置值 */
-            LHAData.RawData[6] = LHA_WR_Data(LHAData.WRITE3);
+            LHA->RawData[6] = LHA_WR_Data(LHA->Write[0]);
             LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            (LHA->RW_Step)++;
             break;
         }
         /* 读 */
         case 9:
         {
-            LHAData.RawData[7] = LHA_WR_Data(0);
+            LHA->RawData[7] = LHA_WR_Data(0);
             LHA_WR_Data(0);
-            /* 对 RawData[4] ~ RawData[7] 进行滤波 */
-            LHAData.LHAOut = 2;
-            LHAData.LHA_Step++;
+            
+            LHA->LB_Flg = 2;
+            LHA->LHAxInit = 1;
+            (LHA->RW_Step) = 2;
+            break;
+        }
+    }
+    /* 数据4次滤波 */
+    if(LHA->LB_Flg > 0)
+    {
+        LHAxDataFLT(LHA);
+    }
+}
+
+void LHA_RW_MODE3(tLHAxPanel* LHA)
+{
+    switch(LHA->RW_Step)
+    {
+        /* 初始化 */
+        case 0:
+        {
+            LHA_WR_Data(LHA->Write[0]);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        case 1:
+        {
+            LHA_WR_Data(0);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /*----------------------------采集（1）-----------------------------*/
+        /* 读 */
+        case 2:
+        {
+            /* 读取测量值 */
+            LHA->RawData[0] = LHA_WR_Data(0);
+            LHA->Config[0] = LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /* 读 */
+        case 3:
+        {
+            LHA->RawData[1] = LHA_WR_Data(0);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /* 写 */
+        case 4:
+        {
+            LHA->RawData[2] = LHA_WR_Data(LHA->Write[1]);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /* 读 */
+        case 5:
+        {
+            LHA->RawData[3] = LHA_WR_Data(0);
+            LHA_WR_Data(0);
+            
+            LHA->LB_Flg = 1;
+            (LHA->RW_Step)++;
+            break;
+        }
+        /*----------------------------采集（2）-----------------------------*/
+        /* 读 */
+        case 6:
+        {
+            /* 读取测量值 */
+            LHA->RawData[4] = LHA_WR_Data(0);
+            LHA->Config[1] = LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /* 读 */
+        case 7:
+        {
+            LHA->RawData[5] = LHA_WR_Data(0);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /* 写 */
+        case 8:
+        {
+            LHA->RawData[6] = LHA_WR_Data(LHA->Write[2]);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /* 读 */
+        case 9:
+        {
+            LHA->RawData[7] = LHA_WR_Data(0);
+            LHA_WR_Data(0);
+            
+            LHA->LB_Flg = 2;
+            (LHA->RW_Step)++;
             break;
         }
         /*----------------------------采集（3）-----------------------------*/
-        /* 读 RTD2P */
+        /* 读 */
         case 10:
         {
-            /* 读取测量值 */
-            LHAData.RawData[8] = LHA_WR_Data(0);
-            /* 读取配置值 */
-            LHAData.Config[2]  = LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            LHA->RawData[8] = LHA_WR_Data(0);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
             break;
         }
         /* 读 */
         case 11:
         {
-            LHAData.RawData[9] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            LHA->RawData[9] = LHA_WR_Data(0);
+            LHA->Config[2] = LHA_WR_Data(0);
+            (LHA->RW_Step)++;
             break;
         }
         /* 写 */
         case 12:
         {
-            /* 写入下次采集的配置值 */
-            LHAData.RawData[10] = LHA_WR_Data(LHAData.WRITE4);
+            LHA->RawData[10] = LHA_WR_Data(LHA->Write[0]);
             LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            (LHA->RW_Step)++;
             break;
         }
         /* 读 */
         case 13:
         {
-            LHAData.RawData[11] = LHA_WR_Data(0);
+            LHA->RawData[11] = LHA_WR_Data(0);
             LHA_WR_Data(0);
-            /* 对 RawData[8] ~ RawData[11] 进行滤波 */
-            LHAData.LHAOut = 3;
-            LHAData.LHA_Step++;
+            
+            LHA->LB_Flg = 3;
+            LHA->LHAxInit = 1;
+            (LHA->RW_Step) = 2;
             break;
         }
-        /*----------------------------采集（4）-----------------------------*/
-        /* 读 RTD2N */
-        case 14:
+    }
+    /* 数据4次滤波 */
+    if(LHA->LB_Flg > 0)
+    {
+        LHAxDataFLT(LHA);
+    }
+}
+
+void LHA_RW_MODE4(tLHAxPanel* LHA)
+{
+    switch(LHA->RW_Step)
+    {
+        /* 初始化 */
+        case 0:
+        {
+            LHA_WR_Data(LHA->Write[0]);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        case 1:
+        {
+            LHA_WR_Data(0);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /*----------------------------采集（1）-----------------------------*/
+        /* 读 */
+        case 2:
         {
             /* 读取测量值 */
-            LHAData.RawData[12] = LHA_WR_Data(0);
-            /* 读取配置值 */
-            LHAData.Config[3]   = LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            LHA->RawData[0] = LHA_WR_Data(0);
+            LHA->Config[0] = LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /* 读 */
+        case 3:
+        {
+            LHA->RawData[1] = LHA_WR_Data(0);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /* 写 */
+        case 4:
+        {
+            LHA->RawData[2] = LHA_WR_Data(LHA->Write[1]);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /* 读 */
+        case 5:
+        {
+            LHA->RawData[3] = LHA_WR_Data(0);
+            LHA_WR_Data(0);
+            
+            LHA->LB_Flg = 1;
+            (LHA->RW_Step)++;
+            break;
+        }
+        /*----------------------------采集（2）-----------------------------*/
+        /* 读 */
+        case 6:
+        {
+            /* 读取测量值 */
+            LHA->RawData[4] = LHA_WR_Data(0);
+            LHA->Config[1] = LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /* 读 */
+        case 7:
+        {
+            LHA->RawData[5] = LHA_WR_Data(0);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /* 写 */
+        case 8:
+        {
+            LHA->RawData[6] = LHA_WR_Data(LHA->Write[2]);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /* 读 */
+        case 9:
+        {
+            LHA->RawData[7] = LHA_WR_Data(0);
+            LHA_WR_Data(0);
+            
+            LHA->LB_Flg = 2;
+            (LHA->RW_Step)++;
+            break;
+        }
+        /*----------------------------采集（3）-----------------------------*/
+        /* 读 */
+        case 10:
+        {
+            /* 读取测量值 */
+            LHA->RawData[8] = LHA_WR_Data(0);
+            LHA->Config[2] = LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /* 读 */
+        case 11:
+        {
+            LHA->RawData[9] = LHA_WR_Data(0);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /* 写 */
+        case 12:
+        {
+            LHA->RawData[10] = LHA_WR_Data(LHA->Write[3]);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
+            break;
+        }
+        /* 读 */
+        case 13:
+        {
+            LHA->RawData[11] = LHA_WR_Data(0);
+            LHA_WR_Data(0);
+            
+            LHA->LB_Flg = 3;
+            (LHA->RW_Step)++;
+            break;
+        }
+        /*----------------------------采集（3）-----------------------------*/
+        /* 读 */
+        case 14:
+        {
+            LHA->RawData[12] = LHA_WR_Data(0);
+            LHA_WR_Data(0);
+            (LHA->RW_Step)++;
             break;
         }
         /* 读 */
         case 15:
         {
-            LHAData.RawData[13] = LHA_WR_Data(0);
-            LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            LHA->RawData[13] = LHA_WR_Data(0);
+            LHA->Config[3] = LHA_WR_Data(0);
+            (LHA->RW_Step)++;
             break;
         }
         /* 写 */
         case 16:
         {
-            /* 写入下次采集的配置值 */
-            LHAData.RawData[14] = LHA_WR_Data(LHAData.WRITE1);
+            LHA->RawData[14] = LHA_WR_Data(LHA->Write[0]);
             LHA_WR_Data(0);
-            LHAData.LHA_Step++;
+            (LHA->RW_Step)++;
             break;
         }
         /* 读 */
-        default:
+        case 17:
         {
-            LHAData.RawData[15] = LHA_WR_Data(0);
+            LHA->RawData[15] = LHA_WR_Data(0);
             LHA_WR_Data(0);
-            /* RTD1 RTD2已有数据 */
-            LHAData.RTDInit = 1;
-            /* 对 RawData[12] ~ RawData[15] 进行滤波 */
-            LHAData.LHAOut = 4;
-            LHAData.LHA_Step = 2;
+            
+            LHA->LB_Flg = 4;
+            LHA->LHAxInit = 1;
+            (LHA->RW_Step) = 2;
             break;
         }
     }
-    
     /* 数据4次滤波 */
-    if(LHAData.LHAOut > 0)
+    if(LHA->LB_Flg > 0)
     {
-        LHA7918_LB();
+        LHAxDataFLT(LHA);
     }
-    
 }
 
 
+void RunSingleLHA(tLHAxPanel* LHA1)
+{
+    if((LHA1->Thermotype[0] < 9 || LHA1->Thermotype[1] < 9 )&& LHA1->TCxV2Step < 5)
+    {
+        ReadTCxV2(LHA1);
+    }
+    else
+    {
+        ((void(*)(tLHAxPanel*))(LHA_RW_MODE[LHA1->LHAMODE]))(LHA1);
+    }
+}
+
+void RunDoubleLHA(tLHAxPanel* LHA1,tLHAxPanel* LHA2)
+{
+    if(LHAData.CS_Flg == 1)
+    {
+        if((LHA1->Thermotype[0] < 9 || LHA1->Thermotype[1] < 9 )&& LHA1->TCxV2Step < 5)
+        {
+            ReadTCxV2(LHA1);
+        }
+        else
+        {
+            ((void(*)(tLHAxPanel*))(LHA_RW_MODE[LHA1->LHAMODE]))(LHA1);
+        }
+        
+        PUCS1_PDCS2();
+        LHAData.CS_Flg = 2;
+    }
+    else if(LHAData.CS_Flg == 2)
+    {
+        if((LHA2->Thermotype[0] < 9 || LHA2->Thermotype[1] < 9 )&& LHA2->TCxV2Step < 5)
+        {
+            ReadTCxV2(LHA2);
+        }
+        else
+        {
+            ((void(*)(tLHAxPanel*))(LHA_RW_MODE[LHA2->LHAMODE]))(LHA2);
+        }
+        
+        PDCS1_PUCS2();
+        LHAData.CS_Flg = 1;
+    }
+}
+
 
 /************************************************************
-*function		: LHA7918_LB
+*function		: LHAxDataFLT
 *description	: Filter the data. （均值滤波）
 *On Entry	    : none
 *On Exit		: none
 ************************************************************/
-void LHA7918_LB(void)
+void LHAxDataFLT(tLHAxPanel* LHA)
 {
-    static uint8_t LHA_LB_CNT = 4;
+    const uint8_t LHA_LB_CNT = 4;
     uint8_t ui;
     uint8_t LHA_FSR,LHA_MUX;
     int16_t RegDataTemp = 0;
     int32_t RegDataSum  = 0;
-    
     int32_t LHADataTemp = 0;
     
-    
-    for( ui = (LHA_LB_CNT*(LHAData.LHAOut-1)); ui < (LHA_LB_CNT*LHAData.LHAOut); ui++ )
+    for( ui=(LHA_LB_CNT*(LHA->LB_Flg-1));ui<(LHA_LB_CNT*LHA->LB_Flg);ui++ )
     {
-        RegDataTemp = (int16_t)(LHAData.RawData[ui]);
+        RegDataTemp = (int16_t)(LHA->RawData[ui]);
         RegDataSum += RegDataTemp;
     }
-    
     /* 滤波后的原始数据 */
-    LHAData.RawDataLB[LHAData.LHAOut-1] = RegDataSum / LHA_LB_CNT;
-    CONVData.LHA_AINx_AINx = LHAData.RawDataLB[LHAData.LHAOut-1];
+    CONVData.LHA_AINx_AINx = RegDataSum / LHA_LB_CNT;
     
     /*-------------------------------------------------数据修正处理----------------------------------------------------*/
     
     /* 获取当前配置的量程 FSR */
-    LHA_FSR = GetLHAFSR(LHAData.Config[LHAData.LHAOut-1]);
+    LHA_FSR = GetLHAFSR(LHA->Config[LHA->LB_Flg-1]);
     
     /* 转换值扣除零点后进行温漂补偿 */
     LHADataTemp = (CONVData.LHA_AINx_AINx - LHA_ZERO_OFFSET(LHA_FSR)) * TcrCorrectFactor(LHA_FSR) / 32768;
-    if(LHADataTemp > 32767)
-        LHADataTemp = 32767;
-    else if(LHADataTemp < -32768)
-        LHADataTemp = -32768;
     
-    CONVData.LHA_AINx_AINx_TCR = LHADataTemp;
-
-	
-    /* 转换值温漂补偿后进行精度修正 */
-    LHADataTemp = CONVData.LHA_AINx_AINx_TCR * LHA7918_CAL(LHA_FSR) / 32768;
+    /* 限幅 */
     if(LHADataTemp > 32767)
-        LHADataTemp = 32767;
+    {
+        CONVData.LHA_AINx_AINx_TCR = 32767;
+    }
     else if(LHADataTemp < -32768)
+    {
+        CONVData.LHA_AINx_AINx_TCR = -32768;
+    }
+    else
+    {
+        CONVData.LHA_AINx_AINx_TCR = LHADataTemp;
+    }
+    /* 转换值温漂补偿后进行精度修正 */
+    LHADataTemp = LHADataTemp * LHA7918_CAL(LHA_FSR) / 32768;
+    
+    /* 限幅 */
+    if(LHADataTemp > 32767)
+    {
+        LHADataTemp = 32767;
+    }
+    else if(LHADataTemp < -32768)
+    {
         LHADataTemp = -32768;
+    }
     
     CONVData.LHA_AINx_AINx_ACC = LHADataTemp;
     
     
     /* 将修正后的数据赋值给 LHAData.AdcData[0] ~ LHAData.AdcData[3] */
-    LHAData.AdcData[LHAData.LHAOut-1] = CONVData.LHA_AINx_AINx_ACC;
+    LHA->AdcData[LHA->LB_Flg-1] = CONVData.LHA_AINx_AINx_ACC;
     
     /* 仅 LHAData.LHAOut == 1 时更新 AIN0_AIN1 或 AIN0_GND 的数据 */
-    if(LHAData.LHAOut == 1)
+    if(LHA->LB_Flg == 1)
     {
         /* 获取当前的多路复用器配置 */
-        LHA_MUX = GetLHAMUX(LHAData.Config[LHAData.LHAOut-1]);
+        LHA_MUX = GetLHAMUX(LHA->Config[LHA->LB_Flg-1]);
         
         /* AIN0_AIN1 数据更新 */
         if(LHA_MUX == 1)
@@ -1159,8 +954,7 @@ void LHA7918_LB(void)
     
     /*----------------------------------------------------------------------------------------------------------------*/
     
-    LHAData.LHAOut = 0;
-    
+    LHA->LB_Flg = 0;
 }
 
 /************************************************************
@@ -1171,6 +965,9 @@ void LHA7918_LB(void)
 ************************************************************/
 uint8_t CalcPoint(uint16_t left,uint16_t right,uint16_t num)
 {
+    /* 防止分母为0 */
+    if(left == right) return 0;
+    
     return 10*(left - num)/(left - right);
 }
 
@@ -1181,9 +978,9 @@ uint8_t CalcPoint(uint16_t left,uint16_t right,uint16_t num)
 *On Exit		: 数组的首地址
 ************************************************************/
 /* 返回正分度表数组首地址 */
-uint16_t* PostTableAddr()
+uint16_t* PostTableAddr(uint8_t TMP_SNS)
 {
-    switch(LHAData.thermotype)
+    switch(TMP_SNS)
 	{
 		case 1: return (uint16_t*)k_type_p;
 		case 2: return (uint16_t*)e_type_p;
@@ -1203,9 +1000,9 @@ uint16_t* PostTableAddr()
 }
 
 /* 返回负分度表数组首地址 */
-uint16_t* NegatTableAddr()
+uint16_t* NegatTableAddr(uint8_t TMP_SNS)
 {
-	switch(LHAData.thermotype)
+	switch(TMP_SNS)
 	{
 		case 1:return (uint16_t*)k_type_n;
 		case 2:return (uint16_t*)e_type_n;
@@ -1230,22 +1027,22 @@ uint16_t* NegatTableAddr()
 *On Exit		: 数组的长度
 ************************************************************/
 /* 返回正分度表长度 */
-uint16_t PostTableLen()
+uint16_t PostTableLen(uint8_t TMP_SNS)
 {
-    return (arrPlenth[LHAData.thermotype] - 1);
+    return (arrPlenth[TMP_SNS]);
 }
 
 /* 返回负分度表长度 */
-uint16_t NegatTableLen()
+uint16_t NegatTableLen(uint8_t TMP_SNS)
 {
-    return (arrNlenth[LHAData.thermotype] - 1);
+    return (arrNlenth[TMP_SNS]);
 }
 
 /************************************************************
 *function		: LookupTableMethod
 *description	: Use binary search to look up the table. （二分法）
 *On Entry	    : 数组首地址，数组长度，待查数据
-*On Exit		: 返回 (10*index + Point)
+*On Exit		: 返回 10*(索引值 + 小数点后一位)
 ************************************************************/
 uint16_t LookupTableMethod(uint16_t *table, uint16_t table_len, uint16_t CheckNum)
 {
@@ -1253,7 +1050,8 @@ uint16_t LookupTableMethod(uint16_t *table, uint16_t table_len, uint16_t CheckNu
     uint8_t order = 0;
     uint8_t point = 0;
     uint16_t mid = 0, low = 0;
-    uint16_t high = table_len - 1;
+    uint16_t high = (table_len > 0) ? --table_len : 0;
+    
     
     /* 判断数组是递增还是递减  0递增 1递减 */
     if(table[low] > table[high]) order = 1;
@@ -1261,13 +1059,13 @@ uint16_t LookupTableMethod(uint16_t *table, uint16_t table_len, uint16_t CheckNu
     /* 出界判断 */
     if(order == 0)
     {
-        if(CheckNum > table[high]) return 10*high;
-        else if(CheckNum < table[low]) return 0;
+        if(CheckNum >= table[high]) return 10*high;
+        else if(CheckNum <= table[low]) return 0;
     }
     else /* if(order == 1) */
     {
-        if(CheckNum < table[high]) return 10*high;
-        else if(CheckNum > table[low]) return 0;
+        if(CheckNum <= table[high]) return 10*high;
+        else if(CheckNum >= table[low]) return 0;
     }
     
     while(low<=high)
@@ -1317,150 +1115,34 @@ uint16_t LookupTableMethod(uint16_t *table, uint16_t table_len, uint16_t CheckNu
     return 10*mid + point;
     
 }
-
-/************************************************************
-*function		: 
-*description	: 查找热电偶的温度值
-*On Entry	    : 
-*On Exit		: 
-************************************************************/
-
-
-uint32_t NtcArray(uint16_t index)
-{
-	switch(ADCData.ntcPN)
-	{
-		case 0:return ntc_type_p[index];
-		case 1:return ntc_type_n[index];
-		default:return 0;
-	}
-}
-
-int16_t CheckTableNTC(uint32_t CheckRes)
-{
-    uint16_t low = 0,high = 0,mid = 0;
-    
-    if(CheckRes > 13723)ADCData.ntcPN = 1;
-    else ADCData.ntcPN = 0;
-    
-    if(!ADCData.ntcPN) high = 125;
-    else high = 40;
-    
-    if(!ADCData.ntcPN)                  //出界判断
-    {
-        if(CheckRes < NtcArray(high)) return 9999;
-    }
-    else
-    {
-        if(CheckRes > NtcArray(high)) return -9999;
-    }
-    
-    while(low<=high)
-    {
-        mid = (low + high)/2;
-        if(NtcArray(mid) == CheckRes)break;
-        if(!ADCData.ntcPN)      //正表
-        {
-            if(NtcArray(mid) > CheckRes) low = mid + 1;
-            else high = mid - 1;
-        }
-        else                    //负表
-        {
-            if(NtcArray(mid) < CheckRes) low = mid + 1;
-            else high = mid - 1;
-        }
-    }
-    
-    if(ADCData.ntcPN == 0 && CheckRes > NtcArray(mid)) mid--;            //正表
-    else if(ADCData.ntcPN == 1 && CheckRes < NtcArray(mid)) mid--;       //负表
-    
-    if(!ADCData.ntcPN) return mid;
-    else return -1*mid;
-}
-/************************************************************
-*function		: LHA_Config_Set
-*description	: 切换热电偶、热电阻 进行不同的配置 （放在菜单中更改参数之后）
-*On Entry	: none
-*On Exit		: none
-************************************************************/
-void LHA_Config_Set(void)
-{
-    LHAData.thermotype  = gParcode.Item.SensorType;
-    LHAData.CascadeSwon = gParcode.Item.CascadeSwon;
-    
-	if(LHAData.thermotype < 9)
-    {
-        /* 选择热电偶模式 */
-        Sensor_Mode_Select(TC_MODE);
-        
-        #if (TempCtrl_WF48x || TempCtrl_WF72x)
-        
-        LHAData.WRITE0 = TC1V2;
-        LHAData.WRITE1 = TC1;
-        LHAData.WRITE2 = LHACOLD;
-        
-        #else /* if (TempCtrl_WF96x || TempCtrl_WF49x || TempCtrl_WT03 || TempCtrl_WT07) */
-        
-        LHAData.WRITE0 = TC1V2;
-        LHAData.WRITE1 = TC1;
-        if(LHAData.CascadeSwon == 2) LHAData.WRITE2 = TC2;
-        
-        #endif
-
-        LHAData.TC1MeasTemp = 0;
-        LHAData.TC2MeasTemp = 0;
-        LHAData.TCInit = 0;
-        LHAData.TC_V2_Flg = 0;
-        LHAData.LHA_Step = 0;
-	}
-    else
-    {
-        /* 选择热电阻模式 */
-        Sensor_Mode_Select(RTD_MODE);
-        
-        #if (TempCtrl_WF48x || TempCtrl_WF72x)
-        
-        LHAData.WRITE1 = RTD1P;
-        LHAData.WRITE2 = RTD1N;
-        LHAData.WRITE3 = LHACOLD;
-        
-        #else /* if (TempCtrl_WF96x || TempCtrl_WF49x || TempCtrl_WT03 || TempCtrl_WT07) */
-        
-        LHAData.WRITE1 = RTD1P;
-        LHAData.WRITE2 = RTD1N;
-        if(LHAData.CascadeSwon == 2)
-        {
-            LHAData.WRITE3 = RTD2P;
-            LHAData.WRITE4 = RTD2N;
-        }
-        
-        #endif
-        
-        LHAData.RTD1MeasTemp = 0;
-        LHAData.RTD2MeasTemp = 0;
-        LHAData.RTDInit = 0;
-        LHAData.LHA_Step = 2;
-    }
-    
-    /* 写入默认值，防止第一次启动时 LHA_MISO_I 不置低电平 */
-    LHA_WR_Data(TC1);
-    LHA_WR_Data(0);
-}
 /************************************************************
 *function		: CheckColdTemp
 *description	: 查找冷端温度
 *On Entry	    : none
 *On Exit		: none
 ************************************************************/
-uint16_t CheckColdTemp(uint16_t index)
+int16_t CheckColdTemp(uint16_t index)
 {
-    uint16_t temp = 0;
+    int16_t temp = 0;
     
-    temp = (-30 + index/10.0f - 1);
+    temp = (-30 + index/10);
     
     return ( 10*temp + index%10 );
 }
-
+/************************************************************
+*function		: CheckNtcTemp
+*description	: 查找冷端温度
+*On Entry	    : none
+*On Exit		: none
+************************************************************/
+int16_t CheckNtcTemp(uint16_t index)
+{
+    int16_t temp = 0;
+    
+    temp = (-40 + index/10);
+    
+    return ( 10*temp + index%10 );
+}
 /************************************************************
 *function		: CalcColdTemp
 *description	: 计算冷端温度
@@ -1469,50 +1151,33 @@ uint16_t CheckColdTemp(uint16_t index)
 ************************************************************/
 void CalcColdTemp(void)
 {
-    #if (TempCtrl_WF48x || TempCtrl_WF72x)
+    #if (TempCtrl_WK02 || TempCtrl_WK04)
     {
         uint16_t TableIndex = 0;
-        uint16_t ColdAdcData = 0;
+        uint16_t CurrentColdVol = 0;
         
-        if((LHAData.thermotype < 9 && LHAData.TCInit == 1) || (LHAData.thermotype > 9 && LHAData.RTDInit == 1))
+        if(ADCData.RefDataLB)
         {
-            if(LHAData.thermotype < 9)
-            {
-                ColdAdcData = LHAData.AdcData[1];
-            }
-            else
-            {
-                ColdAdcData = LHAData.AdcData[2];
-            }
+            CurrentColdVol = 2500 * ADCData.ColdDataLB / ADCData.RefDataLB;
             
-            TableIndex = LookupTableMethod((uint16_t*)WF48WF72_lha, 121, ColdAdcData);
+            TableIndex = LookupTableMethod((uint16_t*)WF49_WF96_vout, 121, 10*CurrentColdVol);
             
-            ADCData.ColdMeasTemp = CheckColdTemp(TableIndex)/10.0f;
+            ADCData.ColdMeasTemp = CheckColdTemp(TableIndex) - CALData.cold_temp_offset;
         }
     }
-    #elif (TempCtrl_WF96x || TempCtrl_WF49x)
+    #elif (TempCtrl_WT07)
     {
         uint16_t TableIndex = 0;
+        uint16_t CurrentColdVol = 0;
         
-        if(ADCData.RefDataLB == 0)  ADCData.RefDataLB = 2048;
+        if(ADCData.RefDataLB)
+        {
+            CurrentColdVol = 2500 * ADCData.ColdDataLB / ADCData.RefDataLB;
         
-        ADCData.CurrentColdVol = 2500 * ADCData.ColdDataLB / ADCData.RefDataLB;
+            TableIndex = LookupTableMethod((uint16_t*)WT3_WT7_vout, 121, 10*CurrentColdVol);
         
-        TableIndex = LookupTableMethod((uint16_t*)WF49_WF96_vout, 121, 10*ADCData.CurrentColdVol);
-        
-        ADCData.ColdMeasTemp = CheckColdTemp(TableIndex)/10.0f;
-    }
-    #elif (TempCtrl_WT03 || TempCtrl_WT07)
-    {
-        uint16_t TableIndex = 0;
-        
-        if(ADCData.RefDataLB == 0)  ADCData.RefDataLB = 3103;
-        
-        ADCData.CurrentColdVol = 2500 * ADCData.ColdDataLB / ADCData.RefDataLB;
-        
-        TableIndex = LookupTableMethod((uint16_t*)WT3_WT7_vout, 121, 10*ADCData.CurrentColdVol);
-        
-        ADCData.ColdMeasTemp = CheckColdTemp(TableIndex)/10.0f;
+            ADCData.ColdMeasTemp = CheckColdTemp(TableIndex) - CALData.cold_temp_offset;
+        }
     }
     #endif
     
@@ -1525,15 +1190,15 @@ void CalcColdTemp(void)
 ************************************************************/
 void CalcNtcTemp()
 {
-    /* 公式 R_ntc = (5000*ADC_max)/ADC_out - 5000 */
+    uint16_t TableIndex = 0;
     
-    if(ADCData.TDataLB == 0)  ADCData.TDataLB = 2048;
-    
-    ADCData.Rntc = 5000 * 4095 / ADCData.TDataLB - 5000;
-    
-	/* 查表得到NTC温度 */
-    
-	ADCData.NTCMeasTemp = CheckTableNTC(ADCData.Rntc);
+    if(ADCData.TDataLB)
+    {
+        TableIndex = LookupTableMethod((uint16_t*)ntc_adc_out, 166, ADCData.TDataLB);
+        
+        /* 查表得到NTC温度 */
+        ADCData.NTCMeasTemp = CheckNtcTemp(TableIndex);
+    }
     
 }
 
@@ -1543,65 +1208,88 @@ void CalcNtcTemp()
 *On Entry	    : none
 *On Exit		: none
 ************************************************************/
-void CalcSensorTemp(void)
+int16_t Calc_TC_Panel(int32_t V1, uint8_t TC_Type)
 {
-    if(LHAData.thermotype < 9 && LHAData.TCInit == 1)
+    int16_t TCxGetTemp;
+    
+    TCxGetTemp = (V1>0) ? LookupTableMethod( PostTableAddr(TC_Type), PostTableLen(TC_Type), V1) + ADCData.ColdMeasTemp : \
+                         -LookupTableMethod(NegatTableAddr(TC_Type),NegatTableLen(TC_Type),-V1) + ADCData.ColdMeasTemp ;
+    
+    /* B型热电偶特殊处理 */
+    if(TC_Type == 8)
     {
-        int16_t TCxGetTemp = 0;
-        
-        /* 计算热电偶测量电压 LHAData.CalcVolt[x]（放大1000倍） */
-        TC_Panel_Calc();
-        
-        TCxGetTemp = (LHAData.CalcVolt[0]>0) ? \
-                      LookupTableMethod( PostTableAddr(), PostTableLen(), LHAData.CalcVolt[0]) + 10*ADCData.ColdMeasTemp : \
-                     -LookupTableMethod(NegatTableAddr(),NegatTableLen(),-LHAData.CalcVolt[0]) + 10*ADCData.ColdMeasTemp ;
-        
-        /* B型热电偶特殊处理 */
-        if(LHAData.thermotype == 8)
-        {
-            TCxGetTemp += 500;
-        }
-        
-        LHAData.TC1MeasTemp = TCxGetTemp;
-        
-        if(LHAData.CascadeSwon == 2)
-        {
-            TCxGetTemp = (LHAData.CalcVolt[1]>0) ? \
-                          LookupTableMethod( PostTableAddr(), PostTableLen(), LHAData.CalcVolt[1]) + 10*ADCData.ColdMeasTemp : \
-                         -LookupTableMethod(NegatTableAddr(),NegatTableLen(),-LHAData.CalcVolt[1]) + 10*ADCData.ColdMeasTemp ;
-            
-            /* B型热电偶特殊处理 */
-            if(LHAData.thermotype == 8)
-            {
-                TCxGetTemp += 500;
-            }
-            
-            LHAData.TC2MeasTemp = TCxGetTemp;
-        }
-        else
-        {
-            LHAData.TC2MeasTemp = 0;
-        }
+        TCxGetTemp += 500;
     }
-    else if(LHAData.thermotype > 9 && LHAData.RTDInit == 1)
+    
+    return TCxGetTemp;
+}
+
+int16_t Calc_RTD_Panel(int32_t V1, int32_t V2, uint8_t RTD_Type)
+{
+    uint16_t RTDValue;
+    int16_t  RTDxGetTemp;
+    
+    RTDValue = (V1 - 2*V2)*CALData.Res_ref*0.1 / (CALData.V_ref - V1*0.001);
+    
+    RTDxGetTemp = (RTDValue>10000) ? LookupTableMethod( PostTableAddr(RTD_Type), PostTableLen(RTD_Type),RTDValue) : \
+                                    -LookupTableMethod(NegatTableAddr(RTD_Type),NegatTableLen(RTD_Type),RTDValue) ;
+    
+    return RTDxGetTemp;
+}
+
+
+
+void CalcLHAxData(tLHAxPanel* LHA)
+{
+    if(LHA->LHAxInit)
     {
-        /* 计算热电阻的阻值 LHAData.RTDxValue（未放大） */
-        RTD_Panel_Calc();
-        
-        LHAData.RTD1MeasTemp = (LHAData.RTD1Value>100) ? \
-                                LookupTableMethod( PostTableAddr(), PostTableLen(),100*LHAData.RTD1Value) : \
-                               -LookupTableMethod(NegatTableAddr(),NegatTableLen(),100*LHAData.RTD1Value) ;
-        
-        if(LHAData.CascadeSwon == 2)
+        if(LHA->LHAMODE == 0)
         {
-            LHAData.RTD2MeasTemp = (LHAData.RTD2Value>100) ? \
-                                    LookupTableMethod( PostTableAddr(), PostTableLen(),100*LHAData.RTD2Value) : \
-                                   -LookupTableMethod(NegatTableAddr(),NegatTableLen(),100*LHAData.RTD2Value) ;
+            LHA->CalcVolt[0] = LHA->AdcData[0] * 1000 * LHA_FSR_64;
+            (LHA->LHACode == 1) ? (LHA->TxMeasTemp[0] = Calc_TC_Panel(LHA->CalcVolt[0],LHA->Thermotype[0])) :
+                                  (LHA->TxMeasTemp[1] = Calc_TC_Panel(LHA->CalcVolt[0],LHA->Thermotype[1])) ;
         }
-        else
+        else if(LHA->LHAMODE == 1)
         {
-            LHAData.RTD2MeasTemp = 0;
+            LHA->CalcVolt[0] = LHA->AdcData[0] * 1000 * LHA_FSR_64;
+            LHA->CalcVolt[1] = LHA->AdcData[1] * 1000 * LHA_FSR_64;
+            if(LHA->LHACode == 5)
+            {
+                LHA->TxMeasTemp[0] = Calc_TC_Panel(LHA->CalcVolt[0],LHA->Thermotype[0]);
+                LHA->TxMeasTemp[1] = Calc_TC_Panel(LHA->CalcVolt[1],LHA->Thermotype[1]);
+            }
+            else //if(LHA->LHACode == 3 || 4)
+            {
+                (LHA->LHACode == 3) ? (LHA->TxMeasTemp[0] = Calc_RTD_Panel(LHA->CalcVolt[0],LHA->CalcVolt[1],LHA->Thermotype[0])) :
+                                      (LHA->TxMeasTemp[1] = Calc_RTD_Panel(LHA->CalcVolt[0],LHA->CalcVolt[1],LHA->Thermotype[1])) ;
+            }
         }
+        else if(LHA->LHAMODE == 2)
+        {
+            LHA->CalcVolt[0] = LHA->AdcData[0] * 1000 * LHA_FSR_64;
+            LHA->CalcVolt[1] = LHA->AdcData[1] * 1000 * LHA_FSR_64;
+            LHA->CalcVolt[2] = LHA->AdcData[2] * 1000 * LHA_FSR_64;
+            if(LHA->LHACode == 6)
+            {
+                LHA->TxMeasTemp[0] = Calc_TC_Panel(LHA->CalcVolt[0],LHA->Thermotype[0]);
+                LHA->TxMeasTemp[1] = Calc_RTD_Panel(LHA->CalcVolt[1],LHA->CalcVolt[2],LHA->Thermotype[1]);
+            }
+            else //if(LHA->LHACode == 7)
+            {
+                LHA->TxMeasTemp[0] = Calc_RTD_Panel(LHA->CalcVolt[0],LHA->CalcVolt[1],LHA->Thermotype[0]);
+                LHA->TxMeasTemp[1] = Calc_TC_Panel(LHA->CalcVolt[2],LHA->Thermotype[1]);
+            }
+        }
+        else if(LHA->LHAMODE == 3)
+        {
+            LHA->CalcVolt[0] = LHA->AdcData[0] * 1000 * LHA_FSR_64;
+            LHA->CalcVolt[1] = LHA->AdcData[1] * 1000 * LHA_FSR_64;
+            LHA->CalcVolt[2] = LHA->AdcData[2] * 1000 * LHA_FSR_64;
+            LHA->CalcVolt[3] = LHA->AdcData[3] * 1000 * LHA_FSR_64;
+            LHA->TxMeasTemp[0] = Calc_RTD_Panel(LHA->CalcVolt[0],LHA->CalcVolt[1],LHA->Thermotype[0]);
+            LHA->TxMeasTemp[1] = Calc_RTD_Panel(LHA->CalcVolt[2],LHA->CalcVolt[3],LHA->Thermotype[1]);
+        }
+        LHA->LHAxCalcFlg = 1;
     }
 }
 
@@ -1618,11 +1306,8 @@ void CalcTempValue(void)
         /* 计算冷端温度 */
         CalcColdTemp();
         
-        /* 计算NTC的测量温度 */
-        CalcNtcTemp();
-        
-        /* 计算传感器的测量温度 */
-        CalcSensorTemp();
+        CalcLHAxData(&LHA1Panel);
+        CalcLHAxData(&LHA2Panel);
     }
 }
 
@@ -1634,48 +1319,27 @@ void CalcTempValue(void)
 ************************************************************/
 int16_t T1TempValue(void)
 {
-    if(LHAData.thermotype > 9)
-        return LHAData.RTD1MeasTemp;
-    else
-        return LHAData.TC1MeasTemp;
+    return LHA1Panel.TxMeasTemp[0];
 }
 int16_t T2TempValue(void)
 {
-    if(LHAData.thermotype > 9)
-        return LHAData.RTD2MeasTemp;
-    else
-        return LHAData.TC2MeasTemp;
+    return LHA1Panel.TxMeasTemp[1];
 }
-/************************************************************
-*function		: TC_Panel_Calc  RTD_Panel_Calc
-*description	: 获取热电偶测量电压    计算热电阻阻值
-*On Entry	: none
-*On Exit		: none
-************************************************************/
-void TC_Panel_Calc(void)
+int16_t T3TempValue(void)
 {
-    LHAData.CalcVolt[0] = LHAData.AdcData[0] * 1000 * LHA_FSR_64;             //Vreg放大1000倍
-    if(LHAData.CascadeSwon == 2) LHAData.CalcVolt[1] = LHAData.AdcData[1] * 1000 * LHA_FSR_64;
+    return LHA2Panel.TxMeasTemp[0];
 }
-void RTD_Panel_Calc(void)
+int16_t T4TempValue(void)
 {
-    LHAData.CalcVolt[0] = LHAData.AdcData[0] * 1000 * LHA_FSR_64;             //Vreg放大1000倍
-    LHAData.CalcVolt[1] = LHAData.AdcData[1] * 1000 * LHA_FSR_64;
-    
-    if(LHAData.CascadeSwon == 2)
-    {
-        LHAData.CalcVolt[2] = LHAData.AdcData[2] * 1000 * LHA_FSR_64;
-        LHAData.CalcVolt[3] = LHAData.AdcData[3] * 1000 * LHA_FSR_64;
-    }
-    
-    if(LHAData.CalcVolt[0] < 60000)
-        LHAData.RTD1Value = (LHAData.CalcVolt[0] - 2*LHAData.CalcVolt[1])*(CALData.Res_ref/1000) / (CALData.V_ref - LHAData.AdcData[0]*LHA_FSR_64);
-    
-    if(LHAData.CascadeSwon == 2)
-    {
-        if(LHAData.CalcVolt[2] < 60000)
-            LHAData.RTD2Value = (LHAData.CalcVolt[2] - 2*LHAData.CalcVolt[3])*(CALData.Res_ref/1000) / (CALData.V_ref - LHAData.AdcData[2]*LHA_FSR_64);
-    }
+    return LHA2Panel.TxMeasTemp[1];
+}
+uint8_t LHA1ValueFin(void)
+{
+    return LHA1Panel.LHAxCalcFlg;
+}
+uint8_t LHA2ValueFin(void)
+{
+    return LHA2Panel.LHAxCalcFlg;
 }
 /************************************************************
 *function		: ADCPanelUpdate
@@ -1704,11 +1368,16 @@ void MCUADC_Read(void)
     
     ADCData.TDataSum    += ADC_GetResult(16);
     
-    #else /* if (TempCtrl_WF96x || TempCtrl_WF49x || TempCtrl_WT03 || TempCtrl_WT07) */
+    #elif (TempCtrl_WF96x || TempCtrl_WF49x || TempCtrl_WT03) 
     
     ADCData.RefDataSum  += ADC_GetResult(8);
     ADCData.TDataSum    += ADC_GetResult(16);
     ADCData.ColdDataSum += ADC_GetResult(17);
+    
+    #elif (TempCtrl_WK02 || TempCtrl_WK04 || TempCtrl_WT07)
+    
+    ADCData.RefDataSum  += ADC_GetResult(13);
+    ADCData.ColdDataSum += ADC_GetResult(14);
     
     #endif
     
@@ -1765,7 +1434,8 @@ uint8_t GetLHAMUX(uint16_t LHA_CONFIG)
     if(LHA_MUX == 0)      return 1;      /* 000:AIN0_AIN1 */
     else if(LHA_MUX == 3) return 2;      /* 011:AIN2_AIN3 */
     else if(LHA_MUX == 4) return 3;      /* 100:AIN0_GND  */
-    else                  return 0;
+    
+    return 0;
 }
 
 /************************************************************
@@ -1800,36 +1470,42 @@ uint16_t LHA7918_CAL(uint8_t LHA_PGA)
 ************************************************************/
 uint16_t TcrCorrectFactor(uint8_t LHA_PGA)
 {
-    const int16_t cold_temp[6] = {-325, 0, 200, 400, 600, 800};
+    uint8_t  point;
+    uint16_t index;
+    uint16_t cold_loca;
+    int16_t  ColdTemp;
     
-    uint8_t ui;
-    uint16_t factor_interval;
-    float cold_temp_ratio;
+    ColdTemp = ADCData.ColdMeasTemp;
     
-    
-    /* 出界判断 */
-    if(10*ADCData.ColdMeasTemp >= cold_temp[5])
+    /* 判断冷端温度是否超出界限 */
+    /*   -32.5   0   20.0  40.0  60.0  80.0 */
+    if(ColdTemp >= 800)
     {
-        return tcr_array[LHA_PGA-1][5];
+        return tcr_factor_array[LHA_PGA-1][5];
     }
-    else if(10*ADCData.ColdMeasTemp <= cold_temp[0])
+    else if(ColdTemp <= -325)
     {
-        return tcr_array[LHA_PGA-1][0];
-    }
-    
-    for(ui = 0; ui < 6; ui++)
-    {
-        if(10*ADCData.ColdMeasTemp>=cold_temp[ui] && 10*ADCData.ColdMeasTemp<=cold_temp[ui+1])
-        {
-            cold_temp_ratio = (10*ADCData.ColdMeasTemp - cold_temp[ui])/(cold_temp[ui+1] - cold_temp[ui]);
-            
-            factor_interval = tcr_array[LHA_PGA-1][ui+1] - tcr_array[LHA_PGA-1][ui];
-            
-            return (cold_temp_ratio * factor_interval + tcr_array[LHA_PGA-1][ui]);
-        }
+        return tcr_factor_array[LHA_PGA-1][0];
     }
     
-    return 32850;
+    
+    if(ColdTemp > 0)
+    {
+        cold_loca = LookupTableMethod((uint16_t*)tcr_coldtemp_arry, 5, ColdTemp);
+        
+        /* 查的表中没有 -32.5 的数据，所以要加上10 */
+        cold_loca = cold_loca + 10;
+    }
+    else
+    {
+        cold_loca = 10*(ColdTemp + 325) / 325;
+    }
+    
+    index = cold_loca/10;
+    point = cold_loca%10;
+    
+    return tcr_factor_array[LHA_PGA-1][index] + 0.1*point*(tcr_factor_array[LHA_PGA-1][index+1]-tcr_factor_array[LHA_PGA-1][index]);
+    
 }
 /************************************************************
 *function		: TempErrorWarn
@@ -1839,64 +1515,8 @@ uint16_t TcrCorrectFactor(uint8_t LHA_PGA)
 ************************************************************/
 void TempErrorWarn(void)
 {
-    if((LHAData.thermotype < 9 && LHAData.CalcVolt[0] > 63970)|| \
-       (LHAData.thermotype > 9 && LHAData.CalcVolt[0] > 63970))
-        SetErrorCode(6);    //ERROR 5
-    
-    if((LHAData.thermotype < 9 && LHAData.Read_TC1_V2 < 0x7FEF && LHAData.TC_V2_Flg >= 1)|| \
-       (LHAData.thermotype > 9 && LHAData.CalcVolt[0] <= 2*LHAData.CalcVolt[1]))
-        SetErrorCode(12);   //ERROR 11
-    
-    if(ADCData.NTCMeasTemp >= 90)
-        SetErrorCode(15);   //ERROR 14
-    
-    
-    
-    ///---------------T2_ERROR----------------///
-#if 0
-    
-    if(LHAData.CascadeSwon == 2)
-    {
-        if((LHAData.thermotype < 9 && LHAData.Data2 > 0x7FF0 && LHAData.Data2PN == 0)|| \
-           (LHAData.thermotype > 9 && LHAData.Data3 > 0x7FF0 && LHAData.Data3PN == 0))
-            SetErrorCode(6);    //ERROR 5
-        
-        if((LHAData.thermotype < 9 && LHAData.Read_TC2_V2 < 0x7FEF && LHAData.TC_V2_Flag == 2)|| \
-           (LHAData.thermotype > 9 && LHAData.Data3 <= 2*LHAData.Data4))
-            SetErrorCode(12);   //ERROR 11
-        
-    }
-#endif
-    
+    //NULL
 }
 
-//uint16_t MAF_AddData(uint16_t new_value)
-//{
-//    static uint8_t count = 0;
-//    static uint8_t index = 0;
-//    static uint32_t sum = 0;
-//    static uint16_t out_value = 0;
-//    static uint16_t buffer[WINDOW_SIZE] = {};
-//    
-//    /* 初始阶段，未填满 WINDOW_SIZE */
-//    if(count < WINDOW_SIZE)
-//    {
-//        sum += new_value;
-//        buffer[index] = new_value;
-//        index = (index + 1)%(WINDOW_SIZE);
-//        count++;
-//        out_value = (sum + count/2)/count;
-//        
-//        return out_value;
-//    }
-//    /* 稳定阶段 */
-//    sum -= buffer[index];               //移除旧数据
-//    sum += new_value;                   //添加新数据
-//    buffer[index] = new_value;          //更新缓冲区
-//    index = (index + 1)%WINDOW_SIZE;
-//    out_value = (sum + WINDOW_SIZE/2)/WINDOW_SIZE;
-//    
-//    return out_value;
-//}
 
 
