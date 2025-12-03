@@ -284,7 +284,7 @@ void MappIOCntFunc(void)
 
 void MappIOAdcFunc(void)
 {
-    static uint8_t LHA_Init_Flag = 0;
+//    static uint8_t LHA_Init_Flag = 0;
     
 	if(tTestPara.AdcCnt<15)
 	{

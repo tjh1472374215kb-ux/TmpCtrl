@@ -168,72 +168,28 @@ void SetParaDefault(void)
 ************************************************************/
 void SetCodeInitial(void)
 {
-	int16_t tmpMin,tmpMax;
-
-	tmpMin = RxTempRange[gParcode[gCodeId].Item.SensorType-1][0];
-	tmpMax = RxTempRange[gParcode[gCodeId].Item.SensorType-1][1];
-
-	ParaCodeTAB[emTmpUpLimit][1]=tmpMin;
-	ParaCodeTAB[emTmpUpLimit][2]=tmpMax;
-	ParaCodeTAB[emTmpDnLimit][1]=tmpMin;
-	ParaCodeTAB[emTmpDnLimit][2]=tmpMax;
-
-	SetTempFlag(0,1);
-	SetTempFlag(1,1);
-	SetTempFlag(2,1);
-	SetTempFlag(3,1);
+	SetTempFlag(gCodeId,1);
 	
-	SetUpDnErrWarn(0);
-	SetUpDnErrWarn(1);
-	SetUpDnErrWarn(2);
-	SetUpDnErrWarn(3);
+	SetUpDnErrWarn(gCodeId);
 	
-	InitTempRampParm();
-
-	SetCommBaudrate();
-
-	SetCommXXFormat();
+	InitTempRamp(gCodeId,1);
 	
-	SetOutpTmpToRef(0,gParcode[0].Item.TempSetVal);
-	SetOutpTmpToRef(1,gParcode[1].Item.TempSetVal);
-	SetOutpTmpToRef(2,gParcode[2].Item.TempSetVal);
-	SetOutpTmpToRef(3,gParcode[3].Item.TempSetVal);
+	SetOutpTmpToRef(gCodeId,gParcode[gCodeId].Item.TempSetVal);
 
 	//Auto to run...
-	if(gParcode[0].Item.CtrlMethod==1)
+	if(gParcode[gCodeId].Item.CtrlMethod==1)
 	{
-		SetOutputSwitch(0,1);
+		SetOutputSwitch(gCodeId,1);
 	}
 	else
 	{
-		SetOutputSwitch(0,0);
+		SetOutputSwitch(gCodeId,0);
 	}
 	
-	if(gParcode[1].Item.CtrlMethod==1)
+	if(gCodeId==0)
 	{
-		SetOutputSwitch(1,1);
-	}
-	else
-	{
-		SetOutputSwitch(1,0);
-	}
-	
-	if(gParcode[2].Item.CtrlMethod==1)
-	{
-		SetOutputSwitch(2,1);
-	}
-	else
-	{
-		SetOutputSwitch(2,0);
-	}
-	
-	if(gParcode[3].Item.CtrlMethod==1)
-	{
-		SetOutputSwitch(3,1);
-	}
-	else
-	{
-		SetOutputSwitch(3,0);
+		SetCommBaudrate();
+		SetCommXXFormat();
 	}
 }
 

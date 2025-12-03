@@ -24,8 +24,6 @@ typedef struct{
 
 SCAN_PARA dtScan;
 
-uint8_t gLedBuff[9];
-
 uint8_t uLedBuff[8][4];
 
 void drvLightLed(uint8_t *buf);

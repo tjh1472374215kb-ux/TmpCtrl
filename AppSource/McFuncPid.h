@@ -38,7 +38,8 @@ typedef struct
 	int32_t	iKp;
 	int32_t	iKi;
 	int32_t	iKd;
-
+	int32_t	iKr;
+	
 	int32_t	qErrP0;
 	int32_t	qErrI0;
 	int32_t	qErrD0;

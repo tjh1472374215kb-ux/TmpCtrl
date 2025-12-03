@@ -148,6 +148,9 @@ void CalcPidPar1(tPIDParm *v)
 		v->iKi = 36;
 		v->iKd = 56000;
 	}
+
+	v->iKi = (v->iKi*v->iKr)>>1;
+	v->iKd = (v->iKd<<1)/v->iKr;
 }
 
 /*---------------------------------------------------------------------
@@ -199,6 +202,9 @@ void CalcPidPar2(tPIDParm *v)
 		v->iKi = 36;
 		v->iKd = 56000;
 	}
+
+	v->iKi = (v->iKi*v->iKr)>>1;
+	v->iKd = (v->iKd<<1)/v->iKr;
 }
 /*---------------------------------------------------------------------
 ;Functional prototype: void CalcPidParm1( void )
@@ -216,39 +222,32 @@ void CalcPidPar3(tPIDParm *v)
 	if(v->qRef>=8000)//800.0°C
 	{
 		v->iKp = 65536;
-		v->iKi = 328;
-		v->iKd = 240000;
 	}
 	else if(v->qRef>=6000)//500.0°C
 	{
 		tmpdata = 8000-v->qRef;
 		
 		v->iKp = 65536 - tmpdata*10;
-		v->iKi = 328 - (tmpdata*64)/1000;
-		v->iKd = 240000 - tmpdata*40;
 	}
 	else if(v->qRef>=4000)
 	{
 		tmpdata = 6000-v->qRef;
 		
 		v->iKp = 45536 - tmpdata*8;
-		v->iKi = 200 - (tmpdata*50)/1000;
-		v->iKd = 160000 - tmpdata*32;
 	}
 	else if(v->qRef>=2000)
 	{
 		tmpdata = 4000-v->qRef;
 		
 		v->iKp = 29536 - tmpdata*5;
-		v->iKi = 100 - (tmpdata*32)/1000;
-		v->iKd = 96000 - tmpdata*20;
 	}
 	else
 	{
 		v->iKp = 19536;
-		v->iKi = 36;
-		v->iKd = 56000;
 	}
+	
+	v->iKi = 0;
+	v->iKd = 0;
 }
 
 /*---------------------------------------------------------------------

@@ -19,11 +19,6 @@ void SetSensorType(void)
 
 		tmpMin = RxTempRange[gParcode[gCodeId].Item.SensorType-1][0];
 		tmpMax = RxTempRange[gParcode[gCodeId].Item.SensorType-1][1];
-
-		ParaCodeTAB[emTmpUpLimit][1]=tmpMin;
-		ParaCodeTAB[emTmpUpLimit][2]=tmpMax;
-		ParaCodeTAB[emTmpDnLimit][1]=tmpMin;
-		ParaCodeTAB[emTmpDnLimit][2]=tmpMax;
 		
 		if(gParcode[gCodeId].Item.TmpUpLimit>tmpMax)
 			gParcode[gCodeId].Item.TmpUpLimit=tmpMax;

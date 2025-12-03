@@ -460,7 +460,13 @@ void Menu_MainPswd(void)
 			if(stMenu.u16Pswd==123)
 			{
 				stMenu.MenuID[gCodeId]=MENU_MAINFUNC;
-				stMenu.u8FuncID = 1;
+				
+				//added at 2025.12.03
+				if(gCodeId==0)
+					stMenu.u8FuncID = 0;
+				else
+					stMenu.u8FuncID = 1;
+				
 				DispMenuFunc(gCodeId,stMenu.u8FuncID);
 			}
 			else if(stMenu.u16Pswd==789)
@@ -524,7 +530,15 @@ void Menu_MainFunc(void)
 			stMenu.MenuID[gCodeId]=MENU_SUBFUNC;
 		
 			stMenu.u16Para = gParcode[gCodeId].u16Buff[stMenu.u8FuncID];
+	
+			stMenu.u16DatMin = RxTempRange[gParcode[gCodeId].Item.SensorType-1][0];
+			stMenu.u16DatMax = RxTempRange[gParcode[gCodeId].Item.SensorType-1][1];
 
+			ParaCodeTAB[emTmpUpLimit][1]=stMenu.u16DatMin;
+			ParaCodeTAB[emTmpUpLimit][2]=stMenu.u16DatMax;
+			ParaCodeTAB[emTmpDnLimit][1]=stMenu.u16DatMin;
+			ParaCodeTAB[emTmpDnLimit][2]=stMenu.u16DatMax;
+		
 			stMenu.u8DatDot = GetDotBitno(stMenu.u8FuncID);
 			stMenu.u16DatMax = GetMaxPara(stMenu.u8FuncID);
 			stMenu.u16DatMin = GetMinPara(stMenu.u8FuncID);
@@ -605,13 +619,24 @@ void Menu_MainFunc(void)
 				if(stMenu.u8FuncID<emqPID12Kd)
 					stMenu.u8FuncID++;
 			}
+
+			//added at 2025.12.03 xts
+			if(gCodeId>0)
+			{
+				if(stMenu.u8FuncID>=emuCommAddr&&stMenu.u8FuncID<=emuCommTimer)
+					stMenu.u8FuncID = emuRstDefault;
+			}
+			
 			DispMenuFunc(gCodeId,stMenu.u8FuncID);
 			break;
 		case KEY_DOWN:
 			if(stMenu.u16Pswd==123)
 			{
-				if(stMenu.u8FuncID>1)
+				if(gCodeId==0&&stMenu.u8FuncID>0)
 					stMenu.u8FuncID--;
+				else if(stMenu.u8FuncID>1)
+					stMenu.u8FuncID--;
+				
 	#if(TempCtrlType<TempCtrlWK02)
 				if(stMenu.u8FuncID==emInnerTemp2)
 					stMenu.u8FuncID--;
@@ -621,6 +646,12 @@ void Menu_MainFunc(void)
 			{
 				if(stMenu.u8FuncID>emqPID01Kp)
 					stMenu.u8FuncID--;
+			}
+			//added at 2025.12.03 xts
+			if(gCodeId>0)
+			{
+				if(stMenu.u8FuncID>=emuCommAddr&&stMenu.u8FuncID<=emuCommTimer)
+					stMenu.u8FuncID = emErrCorrectedV;
 			}
 			DispMenuFunc(gCodeId,stMenu.u8FuncID);
 			break;
@@ -666,6 +697,13 @@ void Menu_SubFunc(void)
 			{
 				if(stMenu.u8FuncID<emqPID12Kd)
 					stMenu.u8FuncID++;
+			}
+
+			//added at 2025.12.03 xts
+			if(gCodeId>0)
+			{
+				if(stMenu.u8FuncID>=emuCommAddr&&stMenu.u8FuncID<=emuCommTimer)
+					stMenu.u8FuncID = emuRstDefault;
 			}
 			break;
 		case KEY_UP:

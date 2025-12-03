@@ -296,9 +296,10 @@ int main(void)
 				/* 计算温度值 */
 				CalcTempValue();       //2025.9.19 by
 				
-				SetRxINTmpToFed(gCodeId,T1TempValue());
-
-				SetRxINTmpToSub(gCodeId,T2TempValue());
+				SetRxINTmpToFed(0,T1TempValue());
+				SetRxINTmpToFed(1,T2TempValue());
+				SetRxINTmpToFed(2,T3TempValue());
+				SetRxINTmpToFed(3,T4TempValue());
 			}
 
 			if(dtSysTime.u81000MS)
@@ -552,7 +553,15 @@ void MappPowerOn(void)
 			dtMain.U8InitStp++;
 			break;
 		case 7:
+			gCodeId = 0;
 			SetCodeInitial();
+			gCodeId = 1;
+			SetCodeInitial();
+			gCodeId = 2;
+			SetCodeInitial();
+			gCodeId = 3;
+			SetCodeInitial();
+			gCodeId = 0;
 			dtMain.U8InitStp++;
 			break;
 		case 8:

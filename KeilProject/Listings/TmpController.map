@@ -95,13 +95,13 @@ Section Cross References
     mappmain.o(i.main) refers to mctrlrxin.o(i.T1TempValue) for T1TempValue
     mappmain.o(i.main) refers to mctrlmain.o(i.SetRxINTmpToFed) for SetRxINTmpToFed
     mappmain.o(i.main) refers to mctrlrxin.o(i.T2TempValue) for T2TempValue
-    mappmain.o(i.main) refers to mctrlmain.o(i.SetRxINTmpToSub) for SetRxINTmpToSub
+    mappmain.o(i.main) refers to mctrlrxin.o(i.T3TempValue) for T3TempValue
+    mappmain.o(i.main) refers to mctrlrxin.o(i.T4TempValue) for T4TempValue
     mappmain.o(i.main) refers to mctrlmain.o(i.DoMainCtrlLoop) for DoMainCtrlLoop
     mappmain.o(i.main) refers to mappmenu.o(i.MenuTime1000MS) for MenuTime1000MS
     mappmain.o(i.main) refers to mappmain.o(.bss) for dtMain
     mappmain.o(i.main) refers to mappmenu.o(.bss) for stMenu
     mappmain.o(i.main) refers to mappcode.o(.bss) for gParcode
-    mappmain.o(i.main) refers to mappcode.o(.data) for gCodeId
     mappmain.o(i.main) refers to mctrlrxin.o(.data) for LHAData
     mappcode.o(i.CheckPassWord) refers to mappcode.o(i.GetEncryptionCode) for GetEncryptionCode
     mappcode.o(i.CheckPassWord) refers to mappcode.o(.bss) for gEncryption
@@ -178,6 +178,7 @@ Section Cross References
     mappmenu.o(i.Menu_MainFunc) refers to mappmenu.o(.bss) for stMenu
     mappmenu.o(i.Menu_MainFunc) refers to mappcode.o(.data) for gCodeId
     mappmenu.o(i.Menu_MainFunc) refers to mappcode.o(.bss) for gParcode
+    mappmenu.o(i.Menu_MainFunc) refers to mctrlrxin.o(.data) for RxTempRange
     mappmenu.o(i.Menu_MainFunc) refers to mappcode.o(.constdata) for WarnOutSwTab
     mappmenu.o(i.Menu_MainPswd) refers to drvforpanel.o(i.GetMsgKeyData) for GetMsgKeyData
     mappmenu.o(i.Menu_MainPswd) refers to drvforpanel.o(i.GetMsgKeyCnt) for GetMsgKeyCnt
@@ -216,14 +217,13 @@ Section Cross References
     mappmenu.o(i.SetCascadeSwon) refers to mctrlrxin.o(i.LHA7918_Init) for LHA7918_Init
     mappmenu.o(i.SetCodeInitial) refers to mappshow.o(i.SetTempFlag) for SetTempFlag
     mappmenu.o(i.SetCodeInitial) refers to mctrlwarn.o(i.SetUpDnErrWarn) for SetUpDnErrWarn
-    mappmenu.o(i.SetCodeInitial) refers to mctrltemp.o(i.InitTempRampParm) for InitTempRampParm
-    mappmenu.o(i.SetCodeInitial) refers to mappcomm.o(i.SetCommBaudrate) for SetCommBaudrate
-    mappmenu.o(i.SetCodeInitial) refers to mappcomm.o(i.SetCommXXFormat) for SetCommXXFormat
+    mappmenu.o(i.SetCodeInitial) refers to mctrltemp.o(i.InitTempRamp) for InitTempRamp
     mappmenu.o(i.SetCodeInitial) refers to mctrlmain.o(i.SetOutpTmpToRef) for SetOutpTmpToRef
     mappmenu.o(i.SetCodeInitial) refers to mctrlmain.o(i.SetOutputSwitch) for SetOutputSwitch
+    mappmenu.o(i.SetCodeInitial) refers to mappcomm.o(i.SetCommBaudrate) for SetCommBaudrate
+    mappmenu.o(i.SetCodeInitial) refers to mappcomm.o(i.SetCommXXFormat) for SetCommXXFormat
     mappmenu.o(i.SetCodeInitial) refers to mappcode.o(.data) for gCodeId
     mappmenu.o(i.SetCodeInitial) refers to mappcode.o(.bss) for gParcode
-    mappmenu.o(i.SetCodeInitial) refers to mctrlrxin.o(.data) for RxTempRange
     mappmenu.o(i.SetCommFormat) refers to mappcomm.o(i.SetCommXXFormat) for SetCommXXFormat
     mappmenu.o(i.SetCommSpeed) refers to mappcomm.o(i.SetCommBaudrate) for SetCommBaudrate
     mappmenu.o(i.SetControlMode) refers to mctrlrxin.o(i.LHA7918_Init) for LHA7918_Init
@@ -396,6 +396,8 @@ Section Cross References
     mappshow.o(i.DispShowNum2) refers to aeabi_sdiv.o(.text) for __aeabi_idivmod
     mappshow.o(i.DispShowNum2) refers to mappshow.o(.constdata) for strNo
     mappshow.o(i.DispShowNum2) refers to drvforpanel.o(.bss) for uLedBuff
+    mappshow.o(i.DoLedBitScan) refers to mappshow.o(.bss) for tShowBit
+    mappshow.o(i.DoLedBitScan) refers to drvforpanel.o(.bss) for uLedBuff
     mappshow.o(i.SetAlamFlag) refers to mappshow.o(.bss) for tShowBit
     mappshow.o(i.SetOutpFlag) refers to mappshow.o(.bss) for tShowBit
     mappshow.o(i.SetTempFlag) refers to mappshow.o(.bss) for tShowBit
@@ -490,11 +492,9 @@ Section Cross References
     mappcomm.o(i.MappUxComTime) refers to mappcomm.o(.bss) for dtComm
     mappcomm.o(i.SetCommBaudrate) refers to system_cms32m67xx.o(i.__ARM_common_switch8) for __ARM_common_switch8
     mappcomm.o(i.SetCommBaudrate) refers to aeabi_sdiv.o(.text) for __aeabi_uidivmod
-    mappcomm.o(i.SetCommBaudrate) refers to mappcode.o(.data) for gCodeId
     mappcomm.o(i.SetCommBaudrate) refers to mappcode.o(.bss) for gParcode
     mappcomm.o(i.SetCommBaudrate) refers to mappcomm.o(.bss) for dtComm
     mappcomm.o(i.SetCommXXFormat) refers to system_cms32m67xx.o(i.__ARM_common_switch8) for __ARM_common_switch8
-    mappcomm.o(i.SetCommXXFormat) refers to mappcode.o(.data) for gCodeId
     mappcomm.o(i.SetCommXXFormat) refers to mappcode.o(.bss) for gParcode
     mappcomm.o(i.UART0_IRQHandler) refers to mappcomm.o(.bss) for dtComm
     mapptest.o(i.MappIOAdcFunc) refers to drvforadc.o(i.ADC_GetResult) for ADC_GetResult
@@ -517,7 +517,6 @@ Section Cross References
     mapptest.o(i.MappMTestFunc) refers to mapptest.o(.bss) for tTestPara
     mcfuncpid.o(i.CalcPidPar1) refers to aeabi_sdiv.o(.text) for __aeabi_idivmod
     mcfuncpid.o(i.CalcPidPar2) refers to aeabi_sdiv.o(.text) for __aeabi_idivmod
-    mcfuncpid.o(i.CalcPidPar3) refers to aeabi_sdiv.o(.text) for __aeabi_idivmod
     mcfuncpid.o(i.InitPidParm) refers to aeabi_sdiv.o(.text) for __aeabi_idivmod
     mcfuncpid.o(i.InitPidParm) refers to mappcode.o(.data) for gCodeId
     mcfuncpid.o(i.InitPidParm) refers to mappcode.o(.bss) for gParcode
@@ -554,6 +553,7 @@ Section Cross References
     mctrlmain.o(i.DoMainCtrlFunx) refers to mctrltemp.o(.bss) for tTempRamp
     mctrlmain.o(i.DoMainCtrlFunx) refers to mcfuncpid.o(.bss) for tTempPid
     mctrlmain.o(i.DoMainCtrlLoop) refers to mctrlmain.o(i.DoMainCtrlFunx) for DoMainCtrlFunx
+    mctrlmain.o(i.DoMainCtrlLoop) refers to mappcode.o(.bss) for gParcode
     mctrlmain.o(i.GetOutputFlag) refers to mctrlmain.o(.bss) for tCtrlOutParm
     mctrlmain.o(i.SetOutpTmpToRef) refers to mctrltemp.o(i.SetTempToRef) for SetTempToRef
     mctrlmain.o(i.SetOutpTmpToRef) refers to mctrlmain.o(.bss) for tCtrlOutParm
@@ -563,12 +563,11 @@ Section Cross References
     mctrlmain.o(i.SetOutputSwitch) refers to mctrlmain.o(.bss) for tCtrlOutParm
     mctrlmain.o(i.SetOutputSwitch) refers to mappcode.o(.bss) for gParcode
     mctrlmain.o(i.SetOutputSwitch) refers to mctrltemp.o(.bss) for tTempRamp
+    mctrlmain.o(i.SetOutputSwitch) refers to mcfuncpid.o(.bss) for tTempPid
     mctrlmain.o(i.SetRxINTmpToFed) refers to mappmain.o(i.SetErrorCode) for SetErrorCode
     mctrlmain.o(i.SetRxINTmpToFed) refers to mctrltemp.o(i.SetTempToFed) for SetTempToFed
     mctrlmain.o(i.SetRxINTmpToFed) refers to mappcode.o(.bss) for gParcode
     mctrlmain.o(i.SetRxINTmpToFed) refers to mctrlmain.o(.bss) for tCtrlOutParm
-    mctrlmain.o(i.SetRxINTmpToSub) refers to mappcode.o(.bss) for gParcode
-    mctrlmain.o(i.SetRxINTmpToSub) refers to mctrlmain.o(.bss) for tCtrlOutParm
     mctrlmain.o(i.TIMER0_IRQHandler) refers to mctrloutp.o(i.SetOutxDC12V) for SetOutxDC12V
     mctrlmain.o(i.TIMER0_IRQHandler) refers to mctrloutp.o(i.SetOutxRelay) for SetOutxRelay
     mctrlmain.o(i.TIMER0_IRQHandler) refers to mctrlmain.o(.bss) for tCtrlOutParm
@@ -880,7 +879,6 @@ Removing Unused input sections from the image.
     Removing mapptest.o(i.MappIOLedFunc), (244 bytes).
     Removing mapptest.o(i.MappIOOutFunc), (652 bytes).
     Removing mapptest.o(i.MappMTestFunc), (312 bytes).
-    Removing mapptest.o(.data), (1 bytes).
     Removing mcfuncpid.o(.rev16_text), (4 bytes).
     Removing mcfuncpid.o(.revsh_text), (4 bytes).
     Removing mcfuncpid.o(i.CalcPicFunc), (158 bytes).
@@ -892,6 +890,7 @@ Removing Unused input sections from the image.
     Removing mctrlmain.o(.revsh_text), (4 bytes).
     Removing mctrltemp.o(.rev16_text), (4 bytes).
     Removing mctrltemp.o(.revsh_text), (4 bytes).
+    Removing mctrltemp.o(i.InitTempRampParm), (36 bytes).
     Removing mctrlrxin.o(.rev16_text), (4 bytes).
     Removing mctrlrxin.o(.revsh_text), (4 bytes).
     Removing mctrlrxin.o(i.CalcNtcTemp), (48 bytes).
@@ -909,7 +908,7 @@ Removing Unused input sections from the image.
     Removing mctrlwarn.o(.rev16_text), (4 bytes).
     Removing mctrlwarn.o(.revsh_text), (4 bytes).
 
-80 unused section(s) (total 2875 bytes) removed from the image.
+80 unused section(s) (total 2910 bytes) removed from the image.
 
 ==============================================================================
 
@@ -926,59 +925,59 @@ Image Symbol Table
     ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit3.o ABSOLUTE
     ../clib/angel/boardlib.s                 0x00000000   Number         0  boardshut.o ABSOLUTE
     ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_zi.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry2.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry4.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit2.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit.o ABSOLUTE
-    ../clib/angel/rt.s                       0x00000000   Number         0  rt_raise.o ABSOLUTE
-    ../clib/angel/rt.s                       0x00000000   Number         0  aeabi_idiv0.o ABSOLUTE
-    ../clib/angel/rt.s                       0x00000000   Number         0  aeabi_idiv0_sigfpe.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry.o ABSOLUTE
     ../clib/angel/rt.s                       0x00000000   Number         0  rt_div0.o ABSOLUTE
+    ../clib/angel/rt.s                       0x00000000   Number         0  rt_raise.o ABSOLUTE
+    ../clib/angel/rt.s                       0x00000000   Number         0  aeabi_idiv0_sigfpe.o ABSOLUTE
+    ../clib/angel/rt.s                       0x00000000   Number         0  aeabi_idiv0.o ABSOLUTE
     ../clib/angel/scatterp.s                 0x00000000   Number         0  __scatter.o ABSOLUTE
     ../clib/angel/startup.s                  0x00000000   Number         0  __main.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  use_no_semi.o ABSOLUTE
-    ../clib/angel/sys.s                      0x00000000   Number         0  indicate_semi.o ABSOLUTE
+    ../clib/angel/sys.s                      0x00000000   Number         0  sys_stackheap_outer.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  libspace.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  tempstk.o ABSOLUTE
-    ../clib/angel/sys.s                      0x00000000   Number         0  sys_stackheap_outer.o ABSOLUTE
+    ../clib/angel/sys.s                      0x00000000   Number         0  indicate_semi.o ABSOLUTE
     ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_wrch.o ABSOLUTE
-    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_command.o ABSOLUTE
     ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_exit.o ABSOLUTE
-    ../clib/armsys.c                         0x00000000   Number         0  _get_argv_nomalloc.o ABSOLUTE
+    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_command.o ABSOLUTE
     ../clib/armsys.c                         0x00000000   Number         0  no_argv.o ABSOLUTE
     ../clib/armsys.c                         0x00000000   Number         0  argv_veneer.o ABSOLUTE
-    ../clib/division.s                       0x00000000   Number         0  aeabi_sdiv_div0.o ABSOLUTE
+    ../clib/armsys.c                         0x00000000   Number         0  _get_argv_nomalloc.o ABSOLUTE
     ../clib/division.s                       0x00000000   Number         0  aeabi_sdiv.o ABSOLUTE
+    ../clib/division.s                       0x00000000   Number         0  aeabi_sdiv_div0.o ABSOLUTE
     ../clib/heapalloc.c                      0x00000000   Number         0  hrguard.o ABSOLUTE
     ../clib/heapaux.c                        0x00000000   Number         0  heapauxi.o ABSOLUTE
     ../clib/libinit.s                        0x00000000   Number         0  libinit2.o ABSOLUTE
-    ../clib/libinit.s                        0x00000000   Number         0  libshutdown.o ABSOLUTE
     ../clib/libinit.s                        0x00000000   Number         0  libinit.o ABSOLUTE
+    ../clib/libinit.s                        0x00000000   Number         0  libshutdown.o ABSOLUTE
     ../clib/libinit.s                        0x00000000   Number         0  libshutdown2.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_general.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_other.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_formal.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_abrt_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtred_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_outer.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_exit.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_stak_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_segv_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  __raise.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtred_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_abrt_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_fpe_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_pvfn_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_cppl_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  __raise.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_general.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_fpe_formal.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_fpe_outer.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_other.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_segv_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_cppl_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_pvfn_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_exit.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_stak_inner.o ABSOLUTE
     ../clib/signal.s                         0x00000000   Number         0  defsig.o ABSOLUTE
     ../clib/stdlib.c                         0x00000000   Number         0  exit.o ABSOLUTE
     ../fplib/cfplib/daddsub.c                0x00000000   Number         0  daddsub.o ABSOLUTE
     ../fplib/cfplib/ddiv.c                   0x00000000   Number         0  ddiv.o ABSOLUTE
     ../fplib/cfplib/dmul.c                   0x00000000   Number         0  dmul.o ABSOLUTE
-    ../fplib/cfplib/ffix.c                   0x00000000   Number         0  dfixi.o ABSOLUTE
     ../fplib/cfplib/ffix.c                   0x00000000   Number         0  dfixui.o ABSOLUTE
+    ../fplib/cfplib/ffix.c                   0x00000000   Number         0  dfixi.o ABSOLUTE
     ../fplib/cfplib/fflt.c                   0x00000000   Number         0  dflti.o ABSOLUTE
     ../fplib/cfplib/fpinit.c                 0x00000000   Number         0  fpinit.o ABSOLUTE
     ../fplib/usenofp.s                       0x00000000   Number         0  usenofp.o ABSOLUTE
@@ -1104,234 +1103,232 @@ Image Symbol Table
     i.CalcCRCChksum                          0x00001048   Section        0  mappcomm.o(i.CalcCRCChksum)
     i.CalcColdTemp                           0x0000108c   Section        0  mctrlrxin.o(i.CalcColdTemp)
     i.CalcCoolTmpOutput                      0x000010e4   Section        0  mctrlmain.o(i.CalcCoolTmpOutput)
-    i.CalcHeatTmpOutput                      0x000013d8   Section        0  mctrlmain.o(i.CalcHeatTmpOutput)
-    i.CalcLHAxData                           0x000016cc   Section        0  mctrlrxin.o(i.CalcLHAxData)
-    i.CalcLRCChksum                          0x00001914   Section        0  mappcomm.o(i.CalcLRCChksum)
-    i.CalcPidFunc                            0x0000193c   Section        0  mcfuncpid.o(i.CalcPidFunc)
-    i.CalcPidPar1                            0x000019a0   Section        0  mcfuncpid.o(i.CalcPidPar1)
-    i.CalcPidPar2                            0x00001aa4   Section        0  mcfuncpid.o(i.CalcPidPar2)
-    i.CalcPidPar3                            0x00001ba8   Section        0  mcfuncpid.o(i.CalcPidPar3)
-    i.CalcPoint                              0x00001cac   Section        0  mctrlrxin.o(i.CalcPoint)
-    i.CalcTempRamp                           0x00001cce   Section        0  mctrltemp.o(i.CalcTempRamp)
-    i.CalcTempValue                          0x00001d90   Section        0  mctrlrxin.o(i.CalcTempValue)
-    i.Calc_RTD_Panel                         0x00001db8   Section        0  mctrlrxin.o(i.Calc_RTD_Panel)
-    i.Calc_TC_Panel                          0x00001e80   Section        0  mctrlrxin.o(i.Calc_TC_Panel)
-    i.CheckColdTemp                          0x00001ee8   Section        0  mctrlrxin.o(i.CheckColdTemp)
-    i.CheckLHAPanel                          0x00001f0c   Section        0  mctrlrxin.o(i.CheckLHAPanel)
-    i.CheckWKxxInitPanel                     0x00002050   Section        0  mctrlrxin.o(i.CheckWKxxInitPanel)
-    i.DispErrorCode                          0x00002124   Section        0  mappshow.o(i.DispErrorCode)
-    i.DispMenuEnd                            0x000021e4   Section        0  mappshow.o(i.DispMenuEnd)
-    i.DispMenuFunc                           0x00002250   Section        0  mappshow.o(i.DispMenuFunc)
-    i.DispMenuNum2                           0x00002304   Section        0  mappshow.o(i.DispMenuNum2)
-    i.DispMenuOff1                           0x00002384   Section        0  mappshow.o(i.DispMenuOff1)
-    i.DispMenuOff2                           0x000023ac   Section        0  mappshow.o(i.DispMenuOff2)
-    i.DispMenuPswd                           0x000023d4   Section        0  mappshow.o(i.DispMenuPswd)
-    i.DispShowFrc1                           0x00002468   Section        0  mappshow.o(i.DispShowFrc1)
-    i.DispShowFrc2                           0x000024ec   Section        0  mappshow.o(i.DispShowFrc2)
-    i.DispShowNum1                           0x00002570   Section        0  mappshow.o(i.DispShowNum1)
-    i.DispShowNum2                           0x0000260c   Section        0  mappshow.o(i.DispShowNum2)
-    i.Do485Time10MS                          0x000026a8   Section        0  mappcomm.o(i.Do485Time10MS)
-    i.DoLedBitScan                           0x000026d0   Section        0  mappshow.o(i.DoLedBitScan)
-    i.DoLedKeyScan                           0x000026d4   Section        0  drvforpanel.o(i.DoLedKeyScan)
-    i.DoMainCtrlFunx                         0x000028bc   Section        0  mctrlmain.o(i.DoMainCtrlFunx)
-    i.DoMainCtrlLoop                         0x00002bbc   Section        0  mctrlmain.o(i.DoMainCtrlLoop)
-    i.DoModbusAscciiCmd                      0x00002bd8   Section        0  mappcomm.o(i.DoModbusAscciiCmd)
-    i.DoModbusRTUCmd                         0x00002c68   Section        0  mappcomm.o(i.DoModbusRTUCmd)
-    i.DoModbusScan                           0x00002cf8   Section        0  mappcomm.o(i.DoModbusScan)
-    i.DoReadnRegister1                       0x00002fd8   Section        0  mappcomm.o(i.DoReadnRegister1)
-    i.DoReadnRegister2                       0x000034dc   Section        0  mappcomm.o(i.DoReadnRegister2)
-    i.DoSave1FromComm                        0x0000393c   Section        0  mappmenu.o(i.DoSave1FromComm)
-    i.DoSavenFromComm                        0x00003a3c   Section        0  mappmenu.o(i.DoSavenFromComm)
-    i.DoSendData                             0x00003b88   Section        0  mappcomm.o(i.DoSendData)
-    i.DoWarnAutoReset                        0x00003bb8   Section        0  mctrlwarn.o(i.DoWarnAutoReset)
-    i.DoWrite1Register1                      0x00003e94   Section        0  mappcomm.o(i.DoWrite1Register1)
-    i.DoWrite1Register2                      0x00004134   Section        0  mappcomm.o(i.DoWrite1Register2)
-    i.DoWritenRegister1                      0x0000440c   Section        0  mappcomm.o(i.DoWritenRegister1)
-    i.DoWritenRegister2                      0x00004564   Section        0  mappcomm.o(i.DoWritenRegister2)
-    i.DoubleLHA_Init                         0x00004688   Section        0  mctrlrxin.o(i.DoubleLHA_Init)
-    i.FMC_ErasePage                          0x000046f8   Section        0  drvforfmc.o(i.FMC_ErasePage)
-    i.FMC_Program                            0x00004738   Section        0  drvforfmc.o(i.FMC_Program)
-    i.GPIOConfiguration                      0x00004784   Section        0  drvforgpio.o(i.GPIOConfiguration)
-    i.GPIOResetOutput                        0x0000484c   Section        0  drvforgpio.o(i.GPIOResetOutput)
-    i.GetASCiiByte                           0x00004864   Section        0  mappcomm.o(i.GetASCiiByte)
-    i.GetASCiiCode                           0x0000487e   Section        0  mappcomm.o(i.GetASCiiCode)
-    i.GetASCiiData                           0x00004894   Section        0  mappcomm.o(i.GetASCiiData)
-    i.GetASCiiWord                           0x000048a8   Section        0  mappcomm.o(i.GetASCiiWord)
-    i.GetDotBitno                            0x000048dc   Section        0  mappcode.o(i.GetDotBitno)
-    i.GetErrorCode                           0x000048f0   Section        0  mappmain.o(i.GetErrorCode)
-    i.GetIfRWFlag                            0x00004900   Section        0  mappcode.o(i.GetIfRWFlag)
-    i.GetLHAFSR                              0x00004918   Section        0  mctrlrxin.o(i.GetLHAFSR)
-    i.GetLHAMUX                              0x0000493a   Section        0  mctrlrxin.o(i.GetLHAMUX)
-    i.GetMaxPara                             0x0000495c   Section        0  mappcode.o(i.GetMaxPara)
-    i.GetMenuIndex                           0x00004970   Section        0  mappcode.o(i.GetMenuIndex)
-    i.GetMinPara                             0x000049f4   Section        0  mappcode.o(i.GetMinPara)
-    i.GetMsgIfKeyIn                          0x00004a08   Section        0  drvforpanel.o(i.GetMsgIfKeyIn)
-    i.GetMsgKeyCnt                           0x00004a24   Section        0  drvforpanel.o(i.GetMsgKeyCnt)
-    i.GetMsgKeyData                          0x00004a30   Section        0  drvforpanel.o(i.GetMsgKeyData)
-    i.GetOutputFlag                          0x00004a3c   Section        0  mctrlmain.o(i.GetOutputFlag)
-    i.GetParaChkSum                          0x00004a4c   Section        0  mappmenu.o(i.GetParaChkSum)
-    i.InitPidParm                            0x00004a78   Section        0  mcfuncpid.o(i.InitPidParm)
-    i.InitTempRamp                           0x00004b74   Section        0  mctrltemp.o(i.InitTempRamp)
-    i.InitTempRampParm                       0x00004c50   Section        0  mctrltemp.o(i.InitTempRampParm)
-    i.LHA7918_CAL                            0x00004c74   Section        0  mctrlrxin.o(i.LHA7918_CAL)
-    i.LHA7918_Init                           0x00004c98   Section        0  mctrlrxin.o(i.LHA7918_Init)
-    i.LHA7918_Read                           0x00004cf0   Section        0  mctrlrxin.o(i.LHA7918_Read)
-    i.LHA_RW_MODE1                           0x00004d24   Section        0  mctrlrxin.o(i.LHA_RW_MODE1)
-    i.LHA_RW_MODE2                           0x00004dd2   Section        0  mctrlrxin.o(i.LHA_RW_MODE2)
-    i.LHA_RW_MODE3                           0x00004ee8   Section        0  mctrlrxin.o(i.LHA_RW_MODE3)
-    i.LHA_RW_MODE4                           0x00005064   Section        0  mctrlrxin.o(i.LHA_RW_MODE4)
-    i.LHA_WR_Data                            0x00005248   Section        0  drvforlha.o(i.LHA_WR_Data)
-    i.LHA_WR_Delay                           0x000052b0   Section        0  drvforlha.o(i.LHA_WR_Delay)
-    i.LHA_ZERO_OFFSET                        0x000052c0   Section        0  mctrlrxin.o(i.LHA_ZERO_OFFSET)
-    i.LHAxDataFLT                            0x000052e8   Section        0  mctrlrxin.o(i.LHAxDataFLT)
-    i.LVDConfiguration                       0x0000542c   Section        0  drvformain.o(i.LVDConfiguration)
-    i.LVI_IRQHandler                         0x0000544c   Section        0  mappmain.o(i.LVI_IRQHandler)
-    i.LookupTableMethod                      0x00005454   Section        0  mctrlrxin.o(i.LookupTableMethod)
-    i.MCUADC_LB                              0x00005560   Section        0  mctrlrxin.o(i.MCUADC_LB)
-    i.MCUADC_Read                            0x0000559c   Section        0  mctrlrxin.o(i.MCUADC_Read)
-    i.MappMainMenu                           0x000055e0   Section        0  mappmenu.o(i.MappMainMenu)
-    i.MappMenu100MS                          0x00005654   Section        0  mappmenu.o(i.MappMenu100MS)
-    i.MappMenu_Init                          0x000058e4   Section        0  mappmenu.o(i.MappMenu_Init)
-    i.MappPowerOn                            0x00005910   Section        0  mappmain.o(i.MappPowerOn)
-    i.MappTimeCnt                            0x00005cc8   Section        0  mappmain.o(i.MappTimeCnt)
-    i.MappUxComTime                          0x00005d24   Section        0  mappcomm.o(i.MappUxComTime)
-    i.MenuTime1000MS                         0x00005d40   Section        0  mappmenu.o(i.MenuTime1000MS)
-    i.Menu_MainFunc                          0x00005dec   Section        0  mappmenu.o(i.Menu_MainFunc)
-    i.Menu_MainPswd                          0x000061c4   Section        0  mappmenu.o(i.Menu_MainPswd)
-    i.Menu_MainShow                          0x00006308   Section        0  mappmenu.o(i.Menu_MainShow)
-    i.Menu_SubFunc                           0x000065f8   Section        0  mappmenu.o(i.Menu_SubFunc)
-    i.NVICConfiguration                      0x00006820   Section        0  drvformain.o(i.NVICConfiguration)
-    i.NVIC_EnableIRQ                         0x00006840   Section        0  drvformain.o(i.NVIC_EnableIRQ)
-    NVIC_EnableIRQ                           0x00006841   Thumb Code    14  drvformain.o(i.NVIC_EnableIRQ)
-    i.NVIC_SetPriority                       0x00006854   Section        0  drvformain.o(i.NVIC_SetPriority)
-    NVIC_SetPriority                         0x00006855   Thumb Code   110  drvformain.o(i.NVIC_SetPriority)
-    i.NegatTableAddr                         0x000068cc   Section        0  mctrlrxin.o(i.NegatTableAddr)
-    i.NegatTableLen                          0x00006930   Section        0  mctrlrxin.o(i.NegatTableLen)
-    i.PDCS1_PUCS2                            0x00006940   Section        0  drvforlha.o(i.PDCS1_PUCS2)
-    i.PUCS1_PDCS2                            0x00006954   Section        0  drvforlha.o(i.PUCS1_PDCS2)
-    i.PostTableAddr                          0x00006968   Section        0  mctrlrxin.o(i.PostTableAddr)
-    i.PostTableLen                           0x000069d4   Section        0  mctrlrxin.o(i.PostTableLen)
-    i.PreKeyCheck                            0x000069e4   Section        0  mappmenu.o(i.PreKeyCheck)
-    i.ReadCodeAtRom0                         0x00006a80   Section        0  mappcode.o(i.ReadCodeAtRom0)
-    i.ReadCodeAtRom1                         0x00006aa8   Section        0  mappcode.o(i.ReadCodeAtRom1)
-    i.ReadTCxV2                              0x00006ad0   Section        0  mctrlrxin.o(i.ReadTCxV2)
-    i.RunDoubleLHA                           0x00006b5c   Section        0  mctrlrxin.o(i.RunDoubleLHA)
-    i.RunSingleLHA                           0x00006be0   Section        0  mctrlrxin.o(i.RunSingleLHA)
-    i.SPI_Delay                              0x00006c10   Section        0  drvforpanel.o(i.SPI_Delay)
-    i.SYSConfiguration                       0x00006c20   Section        0  drvformain.o(i.SYSConfiguration)
-    i.SaveCHIPID1Code                        0x00006c54   Section        0  mappcode.o(i.SaveCHIPID1Code)
-    i.SaveCodeAtRom0                         0x00006c70   Section        0  mappcode.o(i.SaveCodeAtRom0)
-    i.SaveCodeAtRom1                         0x00006c8c   Section        0  mappcode.o(i.SaveCodeAtRom1)
-    i.SaveParaToRom                          0x00006ca8   Section        0  mappmenu.o(i.SaveParaToRom)
-    i.SetAlamFlag                            0x00006ccc   Section        0  mappshow.o(i.SetAlamFlag)
-    i.SetCascadeSwon                         0x00006cdc   Section        0  mappmenu.o(i.SetCascadeSwon)
-    i.SetCodeDefault                         0x00006ce4   Section        0  mappcode.o(i.SetCodeDefault)
-    i.SetCodeInitial                         0x00006d18   Section        0  mappmenu.o(i.SetCodeInitial)
-    i.SetCommAddr                            0x00006e5c   Section        0  mappmenu.o(i.SetCommAddr)
-    i.SetCommBaudrate                        0x00006e60   Section        0  mappcomm.o(i.SetCommBaudrate)
-    i.SetCommFormat                          0x00006f38   Section        0  mappmenu.o(i.SetCommFormat)
-    i.SetCommMode                            0x00006f40   Section        0  mappmenu.o(i.SetCommMode)
-    i.SetCommSpeed                           0x00006f42   Section        0  mappmenu.o(i.SetCommSpeed)
-    i.SetCommTimer                           0x00006f4a   Section        0  mappmenu.o(i.SetCommTimer)
-    i.SetCommXXFormat                        0x00006f4c   Section        0  mappcomm.o(i.SetCommXXFormat)
-    i.SetControlMode                         0x00006fb0   Section        0  mappmenu.o(i.SetControlMode)
-    i.SetCoolAccRate                         0x00006fb8   Section        0  mappmenu.o(i.SetCoolAccRate)
-    i.SetCoolAnlgErr                         0x00006fcc   Section        0  mappmenu.o(i.SetCoolAnlgErr)
-    i.SetCoolAnlgMax                         0x00006fce   Section        0  mappmenu.o(i.SetCoolAnlgMax)
-    i.SetCoolAnlgMin                         0x00006fd0   Section        0  mappmenu.o(i.SetCoolAnlgMin)
-    i.SetCoolDecRate                         0x00006fd4   Section        0  mappmenu.o(i.SetCoolDecRate)
-    i.SetCoolOutput                          0x00006fe8   Section        0  mappmenu.o(i.SetCoolOutput)
-    i.SetCoolPeriod                          0x000070f0   Section        0  mappmenu.o(i.SetCoolPeriod)
-    i.SetCscdT2Limit                         0x00007144   Section        0  mappmenu.o(i.SetCscdT2Limit)
-    i.SetCtrlMethod                          0x00007148   Section        0  mappmenu.o(i.SetCtrlMethod)
-    i.SetCtrlStyle                           0x00007180   Section        0  mappmenu.o(i.SetCtrlStyle)
-    i.SetDnErrWarn                           0x00007208   Section        0  mappmenu.o(i.SetDnErrWarn)
-    i.SetDnLmtWarn                           0x0000721c   Section        0  mappmenu.o(i.SetDnLmtWarn)
-    i.SetErrCorrectedV                       0x0000721e   Section        0  mappmenu.o(i.SetErrCorrectedV)
-    i.SetErrorCode                           0x00007220   Section        0  mappmain.o(i.SetErrorCode)
-    i.SetHeatAccRate                         0x00007430   Section        0  mappmenu.o(i.SetHeatAccRate)
-    i.SetHeatAnlgErr                         0x00007444   Section        0  mappmenu.o(i.SetHeatAnlgErr)
-    i.SetHeatAnlgMax                         0x00007446   Section        0  mappmenu.o(i.SetHeatAnlgMax)
-    i.SetHeatAnlgMin                         0x00007448   Section        0  mappmenu.o(i.SetHeatAnlgMin)
-    i.SetHeatCoolErr                         0x0000744a   Section        0  mappmenu.o(i.SetHeatCoolErr)
-    i.SetHeatDecRate                         0x0000744c   Section        0  mappmenu.o(i.SetHeatDecRate)
-    i.SetHeatOutput                          0x00007460   Section        0  mappmenu.o(i.SetHeatOutput)
-    i.SetHeatPeriod                          0x00007568   Section        0  mappmenu.o(i.SetHeatPeriod)
-    i.SetInnerTemp                           0x000075bc   Section        0  mappmenu.o(i.SetInnerTemp)
-    i.SetInnerTemp2                          0x000075be   Section        0  mappmenu.o(i.SetInnerTemp2)
-    i.SetMnVertion                           0x000075c0   Section        0  mappmenu.o(i.SetMnVertion)
-    i.SetModeSelect                          0x000075c4   Section        0  mctrlrxin.o(i.SetModeSelect)
-    i.SetOutpFlag                            0x000075f4   Section        0  mappshow.o(i.SetOutpFlag)
-    i.SetOutpTmpToRef                        0x00007604   Section        0  mctrlmain.o(i.SetOutpTmpToRef)
-    i.SetOutputSwitch                        0x00007624   Section        0  mctrlmain.o(i.SetOutputSwitch)
-    i.SetOutxDACxV                           0x000076fc   Section        0  mctrloutp.o(i.SetOutxDACxV)
-    i.SetOutxDC12V                           0x0000775c   Section        0  mctrloutp.o(i.SetOutxDC12V)
-    i.SetOutxRelay                           0x000077bc   Section        0  mctrloutp.o(i.SetOutxRelay)
-    i.SetParaDefault                         0x00007838   Section        0  mappmenu.o(i.SetParaDefault)
-    i.SetParameterCode                       0x00007888   Section        0  mappmenu.o(i.SetParameterCode)
-    i.SetRstDefault                          0x00007948   Section        0  mappmenu.o(i.SetRstDefault)
-    i.SetRxINTmpToFed                        0x00007970   Section        0  mctrlmain.o(i.SetRxINTmpToFed)
-    i.SetRxINTmpToSub                        0x00007a00   Section        0  mctrlmain.o(i.SetRxINTmpToSub)
-    i.SetSensorType                          0x00007a78   Section        0  mappmenu.o(i.SetSensorType)
-    i.SetSwVertion                           0x00007d04   Section        0  mappmenu.o(i.SetSwVertion)
-    i.SetTempFlag                            0x00007d08   Section        0  mappshow.o(i.SetTempFlag)
-    i.SetTempToFed                           0x00007d18   Section        0  mctrltemp.o(i.SetTempToFed)
-    i.SetTempToRef                           0x00007d28   Section        0  mctrltemp.o(i.SetTempToRef)
-    i.SetTemperatxUnit                       0x00007d60   Section        0  mappmenu.o(i.SetTemperatxUnit)
-    i.SetTmpDnLimit                          0x00007d64   Section        0  mappmenu.o(i.SetTmpDnLimit)
-    i.SetTmpSetLock                          0x00007ee0   Section        0  mappmenu.o(i.SetTmpSetLock)
-    i.SetTmpUpLimit                          0x00007ee4   Section        0  mappmenu.o(i.SetTmpUpLimit)
-    i.SetUpDnErrWarn                         0x00008060   Section        0  mctrlwarn.o(i.SetUpDnErrWarn)
-    i.SetUpErrWarn                           0x0000809c   Section        0  mappmenu.o(i.SetUpErrWarn)
-    i.SetUpLmtWarn                           0x000080b0   Section        0  mappmenu.o(i.SetUpLmtWarn)
-    i.SetWKxxMode                            0x000080b4   Section        0  drvforlha.o(i.SetWKxxMode)
-    i.SetWarnReset                           0x00008114   Section        0  mappmenu.o(i.SetWarnReset)
-    i.SetWarnSwitch                          0x00008116   Section        0  mappmenu.o(i.SetWarnSwitch)
-    i.SetXRunSwitch                          0x00008118   Section        0  mappmenu.o(i.SetXRunSwitch)
-    i.SetqPID01Kd                            0x0000811a   Section        0  mappmenu.o(i.SetqPID01Kd)
-    i.SetqPID01Ki                            0x00008122   Section        0  mappmenu.o(i.SetqPID01Ki)
-    i.SetqPID01Kp                            0x0000812a   Section        0  mappmenu.o(i.SetqPID01Kp)
-    i.SetqPID02Kd                            0x00008132   Section        0  mappmenu.o(i.SetqPID02Kd)
-    i.SetqPID02Ki                            0x0000813a   Section        0  mappmenu.o(i.SetqPID02Ki)
-    i.SetqPID02Kp                            0x00008142   Section        0  mappmenu.o(i.SetqPID02Kp)
-    i.SetqPID11Kd                            0x0000814a   Section        0  mappmenu.o(i.SetqPID11Kd)
-    i.SetqPID11Ki                            0x00008152   Section        0  mappmenu.o(i.SetqPID11Ki)
-    i.SetqPID11Kp                            0x0000815a   Section        0  mappmenu.o(i.SetqPID11Kp)
-    i.SysTick_Handler                        0x00008164   Section        0  mappmain.o(i.SysTick_Handler)
-    i.SystemInit                             0x00008174   Section        0  system_cms32m67xx.o(i.SystemInit)
-    i.T1TempValue                            0x00008208   Section        0  mctrlrxin.o(i.T1TempValue)
-    i.T2TempValue                            0x00008214   Section        0  mctrlrxin.o(i.T2TempValue)
-    i.T3TempValue                            0x00008224   Section        0  mctrlrxin.o(i.T3TempValue)
-    i.T4TempValue                            0x00008230   Section        0  mctrlrxin.o(i.T4TempValue)
-    i.TIMER0_IRQHandler                      0x00008240   Section        0  mctrlmain.o(i.TIMER0_IRQHandler)
-    i.TMRConfiguration                       0x00008408   Section        0  drvformain.o(i.TMRConfiguration)
-    i.TcrCorrectFactor                       0x0000844c   Section        0  mctrlrxin.o(i.TcrCorrectFactor)
-    i.UART0_IRQHandler                       0x00008554   Section        0  mappcomm.o(i.UART0_IRQHandler)
-    i.UARTConfiguration                      0x000085e8   Section        0  drvforuart.o(i.UARTConfiguration)
-    i.Write_LHA_Default                      0x0000860c   Section        0  mctrlrxin.o(i.Write_LHA_Default)
-    i.__ARM_common_switch8                   0x00008640   Section        0  system_cms32m67xx.o(i.__ARM_common_switch8)
-    i.drvLightLed                            0x0000865c   Section        0  drvforpanel.o(i.drvLightLed)
-    i.main                                   0x00008740   Section        0  mappmain.o(i.main)
-    .constdata                               0x00008a88   Section       32  mappcode.o(.constdata)
-    x$fpl$usenofp                            0x00008a88   Section        0  usenofp.o(x$fpl$usenofp)
-    .constdata                               0x00008aa8   Section       21  mappshow.o(.constdata)
-    .constdata                               0x00008ac0   Section    27506  mctrlrxin.o(.constdata)
-    .constdata                               0x0000f632   Section      128  ddiv.o(.constdata)
-    ddiv_reciptbl                            0x0000f632   Data         128  ddiv.o(.constdata)
+    i.CalcHeatTmpOutput                      0x00001404   Section        0  mctrlmain.o(i.CalcHeatTmpOutput)
+    i.CalcLHAxData                           0x00001738   Section        0  mctrlrxin.o(i.CalcLHAxData)
+    i.CalcLRCChksum                          0x00001980   Section        0  mappcomm.o(i.CalcLRCChksum)
+    i.CalcPidFunc                            0x000019a8   Section        0  mcfuncpid.o(i.CalcPidFunc)
+    i.CalcPidPar1                            0x00001a0c   Section        0  mcfuncpid.o(i.CalcPidPar1)
+    i.CalcPidPar2                            0x00001b24   Section        0  mcfuncpid.o(i.CalcPidPar2)
+    i.CalcPidPar3                            0x00001c3c   Section        0  mcfuncpid.o(i.CalcPidPar3)
+    i.CalcPoint                              0x00001ccc   Section        0  mctrlrxin.o(i.CalcPoint)
+    i.CalcTempRamp                           0x00001cee   Section        0  mctrltemp.o(i.CalcTempRamp)
+    i.CalcTempValue                          0x00001db0   Section        0  mctrlrxin.o(i.CalcTempValue)
+    i.Calc_RTD_Panel                         0x00001dd8   Section        0  mctrlrxin.o(i.Calc_RTD_Panel)
+    i.Calc_TC_Panel                          0x00001ea0   Section        0  mctrlrxin.o(i.Calc_TC_Panel)
+    i.CheckColdTemp                          0x00001f08   Section        0  mctrlrxin.o(i.CheckColdTemp)
+    i.CheckLHAPanel                          0x00001f2c   Section        0  mctrlrxin.o(i.CheckLHAPanel)
+    i.CheckWKxxInitPanel                     0x00002070   Section        0  mctrlrxin.o(i.CheckWKxxInitPanel)
+    i.DispErrorCode                          0x00002144   Section        0  mappshow.o(i.DispErrorCode)
+    i.DispMenuEnd                            0x00002204   Section        0  mappshow.o(i.DispMenuEnd)
+    i.DispMenuFunc                           0x00002270   Section        0  mappshow.o(i.DispMenuFunc)
+    i.DispMenuNum2                           0x00002324   Section        0  mappshow.o(i.DispMenuNum2)
+    i.DispMenuOff1                           0x000023a4   Section        0  mappshow.o(i.DispMenuOff1)
+    i.DispMenuOff2                           0x000023cc   Section        0  mappshow.o(i.DispMenuOff2)
+    i.DispMenuPswd                           0x000023f4   Section        0  mappshow.o(i.DispMenuPswd)
+    i.DispShowFrc1                           0x00002488   Section        0  mappshow.o(i.DispShowFrc1)
+    i.DispShowFrc2                           0x0000250c   Section        0  mappshow.o(i.DispShowFrc2)
+    i.DispShowNum1                           0x00002590   Section        0  mappshow.o(i.DispShowNum1)
+    i.DispShowNum2                           0x0000262c   Section        0  mappshow.o(i.DispShowNum2)
+    i.Do485Time10MS                          0x000026c8   Section        0  mappcomm.o(i.Do485Time10MS)
+    i.DoLedBitScan                           0x000026f0   Section        0  mappshow.o(i.DoLedBitScan)
+    i.DoLedKeyScan                           0x0000279c   Section        0  drvforpanel.o(i.DoLedKeyScan)
+    i.DoMainCtrlFunx                         0x00002984   Section        0  mctrlmain.o(i.DoMainCtrlFunx)
+    i.DoMainCtrlLoop                         0x00002ca8   Section        0  mctrlmain.o(i.DoMainCtrlLoop)
+    i.DoModbusAscciiCmd                      0x00002cec   Section        0  mappcomm.o(i.DoModbusAscciiCmd)
+    i.DoModbusRTUCmd                         0x00002d7c   Section        0  mappcomm.o(i.DoModbusRTUCmd)
+    i.DoModbusScan                           0x00002e0c   Section        0  mappcomm.o(i.DoModbusScan)
+    i.DoReadnRegister1                       0x000030ec   Section        0  mappcomm.o(i.DoReadnRegister1)
+    i.DoReadnRegister2                       0x000035ec   Section        0  mappcomm.o(i.DoReadnRegister2)
+    i.DoSave1FromComm                        0x00003a48   Section        0  mappmenu.o(i.DoSave1FromComm)
+    i.DoSavenFromComm                        0x00003b48   Section        0  mappmenu.o(i.DoSavenFromComm)
+    i.DoSendData                             0x00003c94   Section        0  mappcomm.o(i.DoSendData)
+    i.DoWarnAutoReset                        0x00003cc4   Section        0  mctrlwarn.o(i.DoWarnAutoReset)
+    i.DoWrite1Register1                      0x00003f98   Section        0  mappcomm.o(i.DoWrite1Register1)
+    i.DoWrite1Register2                      0x00004238   Section        0  mappcomm.o(i.DoWrite1Register2)
+    i.DoWritenRegister1                      0x00004510   Section        0  mappcomm.o(i.DoWritenRegister1)
+    i.DoWritenRegister2                      0x00004668   Section        0  mappcomm.o(i.DoWritenRegister2)
+    i.DoubleLHA_Init                         0x0000478c   Section        0  mctrlrxin.o(i.DoubleLHA_Init)
+    i.FMC_ErasePage                          0x000047fc   Section        0  drvforfmc.o(i.FMC_ErasePage)
+    i.FMC_Program                            0x0000483c   Section        0  drvforfmc.o(i.FMC_Program)
+    i.GPIOConfiguration                      0x00004888   Section        0  drvforgpio.o(i.GPIOConfiguration)
+    i.GPIOResetOutput                        0x00004950   Section        0  drvforgpio.o(i.GPIOResetOutput)
+    i.GetASCiiByte                           0x00004968   Section        0  mappcomm.o(i.GetASCiiByte)
+    i.GetASCiiCode                           0x00004982   Section        0  mappcomm.o(i.GetASCiiCode)
+    i.GetASCiiData                           0x00004998   Section        0  mappcomm.o(i.GetASCiiData)
+    i.GetASCiiWord                           0x000049ac   Section        0  mappcomm.o(i.GetASCiiWord)
+    i.GetDotBitno                            0x000049e0   Section        0  mappcode.o(i.GetDotBitno)
+    i.GetErrorCode                           0x000049f4   Section        0  mappmain.o(i.GetErrorCode)
+    i.GetIfRWFlag                            0x00004a04   Section        0  mappcode.o(i.GetIfRWFlag)
+    i.GetLHAFSR                              0x00004a1c   Section        0  mctrlrxin.o(i.GetLHAFSR)
+    i.GetLHAMUX                              0x00004a3e   Section        0  mctrlrxin.o(i.GetLHAMUX)
+    i.GetMaxPara                             0x00004a60   Section        0  mappcode.o(i.GetMaxPara)
+    i.GetMenuIndex                           0x00004a74   Section        0  mappcode.o(i.GetMenuIndex)
+    i.GetMinPara                             0x00004af8   Section        0  mappcode.o(i.GetMinPara)
+    i.GetMsgIfKeyIn                          0x00004b0c   Section        0  drvforpanel.o(i.GetMsgIfKeyIn)
+    i.GetMsgKeyCnt                           0x00004b28   Section        0  drvforpanel.o(i.GetMsgKeyCnt)
+    i.GetMsgKeyData                          0x00004b34   Section        0  drvforpanel.o(i.GetMsgKeyData)
+    i.GetOutputFlag                          0x00004b40   Section        0  mctrlmain.o(i.GetOutputFlag)
+    i.GetParaChkSum                          0x00004b50   Section        0  mappmenu.o(i.GetParaChkSum)
+    i.InitPidParm                            0x00004b7c   Section        0  mcfuncpid.o(i.InitPidParm)
+    i.InitTempRamp                           0x00004c78   Section        0  mctrltemp.o(i.InitTempRamp)
+    i.LHA7918_CAL                            0x00004d54   Section        0  mctrlrxin.o(i.LHA7918_CAL)
+    i.LHA7918_Init                           0x00004d78   Section        0  mctrlrxin.o(i.LHA7918_Init)
+    i.LHA7918_Read                           0x00004dd0   Section        0  mctrlrxin.o(i.LHA7918_Read)
+    i.LHA_RW_MODE1                           0x00004e04   Section        0  mctrlrxin.o(i.LHA_RW_MODE1)
+    i.LHA_RW_MODE2                           0x00004eb2   Section        0  mctrlrxin.o(i.LHA_RW_MODE2)
+    i.LHA_RW_MODE3                           0x00004fc8   Section        0  mctrlrxin.o(i.LHA_RW_MODE3)
+    i.LHA_RW_MODE4                           0x00005144   Section        0  mctrlrxin.o(i.LHA_RW_MODE4)
+    i.LHA_WR_Data                            0x00005328   Section        0  drvforlha.o(i.LHA_WR_Data)
+    i.LHA_WR_Delay                           0x00005390   Section        0  drvforlha.o(i.LHA_WR_Delay)
+    i.LHA_ZERO_OFFSET                        0x000053a0   Section        0  mctrlrxin.o(i.LHA_ZERO_OFFSET)
+    i.LHAxDataFLT                            0x000053c8   Section        0  mctrlrxin.o(i.LHAxDataFLT)
+    i.LVDConfiguration                       0x0000550c   Section        0  drvformain.o(i.LVDConfiguration)
+    i.LVI_IRQHandler                         0x0000552c   Section        0  mappmain.o(i.LVI_IRQHandler)
+    i.LookupTableMethod                      0x00005534   Section        0  mctrlrxin.o(i.LookupTableMethod)
+    i.MCUADC_LB                              0x00005640   Section        0  mctrlrxin.o(i.MCUADC_LB)
+    i.MCUADC_Read                            0x0000567c   Section        0  mctrlrxin.o(i.MCUADC_Read)
+    i.MappMainMenu                           0x000056c0   Section        0  mappmenu.o(i.MappMainMenu)
+    i.MappMenu100MS                          0x00005734   Section        0  mappmenu.o(i.MappMenu100MS)
+    i.MappMenu_Init                          0x000059c4   Section        0  mappmenu.o(i.MappMenu_Init)
+    i.MappPowerOn                            0x000059f0   Section        0  mappmain.o(i.MappPowerOn)
+    i.MappTimeCnt                            0x00005dd0   Section        0  mappmain.o(i.MappTimeCnt)
+    i.MappUxComTime                          0x00005e2c   Section        0  mappcomm.o(i.MappUxComTime)
+    i.MenuTime1000MS                         0x00005e48   Section        0  mappmenu.o(i.MenuTime1000MS)
+    i.Menu_MainFunc                          0x00005ef4   Section        0  mappmenu.o(i.Menu_MainFunc)
+    i.Menu_MainPswd                          0x000063a0   Section        0  mappmenu.o(i.Menu_MainPswd)
+    i.Menu_MainShow                          0x000064f4   Section        0  mappmenu.o(i.Menu_MainShow)
+    i.Menu_SubFunc                           0x000067e4   Section        0  mappmenu.o(i.Menu_SubFunc)
+    i.NVICConfiguration                      0x00006a2c   Section        0  drvformain.o(i.NVICConfiguration)
+    i.NVIC_EnableIRQ                         0x00006a4c   Section        0  drvformain.o(i.NVIC_EnableIRQ)
+    NVIC_EnableIRQ                           0x00006a4d   Thumb Code    14  drvformain.o(i.NVIC_EnableIRQ)
+    i.NVIC_SetPriority                       0x00006a60   Section        0  drvformain.o(i.NVIC_SetPriority)
+    NVIC_SetPriority                         0x00006a61   Thumb Code   110  drvformain.o(i.NVIC_SetPriority)
+    i.NegatTableAddr                         0x00006ad8   Section        0  mctrlrxin.o(i.NegatTableAddr)
+    i.NegatTableLen                          0x00006b3c   Section        0  mctrlrxin.o(i.NegatTableLen)
+    i.PDCS1_PUCS2                            0x00006b4c   Section        0  drvforlha.o(i.PDCS1_PUCS2)
+    i.PUCS1_PDCS2                            0x00006b60   Section        0  drvforlha.o(i.PUCS1_PDCS2)
+    i.PostTableAddr                          0x00006b74   Section        0  mctrlrxin.o(i.PostTableAddr)
+    i.PostTableLen                           0x00006be0   Section        0  mctrlrxin.o(i.PostTableLen)
+    i.PreKeyCheck                            0x00006bf0   Section        0  mappmenu.o(i.PreKeyCheck)
+    i.ReadCodeAtRom0                         0x00006c8c   Section        0  mappcode.o(i.ReadCodeAtRom0)
+    i.ReadCodeAtRom1                         0x00006cb4   Section        0  mappcode.o(i.ReadCodeAtRom1)
+    i.ReadTCxV2                              0x00006cdc   Section        0  mctrlrxin.o(i.ReadTCxV2)
+    i.RunDoubleLHA                           0x00006d68   Section        0  mctrlrxin.o(i.RunDoubleLHA)
+    i.RunSingleLHA                           0x00006dec   Section        0  mctrlrxin.o(i.RunSingleLHA)
+    i.SPI_Delay                              0x00006e1c   Section        0  drvforpanel.o(i.SPI_Delay)
+    i.SYSConfiguration                       0x00006e2c   Section        0  drvformain.o(i.SYSConfiguration)
+    i.SaveCHIPID1Code                        0x00006e60   Section        0  mappcode.o(i.SaveCHIPID1Code)
+    i.SaveCodeAtRom0                         0x00006e7c   Section        0  mappcode.o(i.SaveCodeAtRom0)
+    i.SaveCodeAtRom1                         0x00006e98   Section        0  mappcode.o(i.SaveCodeAtRom1)
+    i.SaveParaToRom                          0x00006eb4   Section        0  mappmenu.o(i.SaveParaToRom)
+    i.SetAlamFlag                            0x00006ed8   Section        0  mappshow.o(i.SetAlamFlag)
+    i.SetCascadeSwon                         0x00006ee8   Section        0  mappmenu.o(i.SetCascadeSwon)
+    i.SetCodeDefault                         0x00006ef0   Section        0  mappcode.o(i.SetCodeDefault)
+    i.SetCodeInitial                         0x00006f24   Section        0  mappmenu.o(i.SetCodeInitial)
+    i.SetCommAddr                            0x00006fa4   Section        0  mappmenu.o(i.SetCommAddr)
+    i.SetCommBaudrate                        0x00006fa8   Section        0  mappcomm.o(i.SetCommBaudrate)
+    i.SetCommFormat                          0x00007070   Section        0  mappmenu.o(i.SetCommFormat)
+    i.SetCommMode                            0x00007078   Section        0  mappmenu.o(i.SetCommMode)
+    i.SetCommSpeed                           0x0000707a   Section        0  mappmenu.o(i.SetCommSpeed)
+    i.SetCommTimer                           0x00007082   Section        0  mappmenu.o(i.SetCommTimer)
+    i.SetCommXXFormat                        0x00007084   Section        0  mappcomm.o(i.SetCommXXFormat)
+    i.SetControlMode                         0x000070d8   Section        0  mappmenu.o(i.SetControlMode)
+    i.SetCoolAccRate                         0x000070e0   Section        0  mappmenu.o(i.SetCoolAccRate)
+    i.SetCoolAnlgErr                         0x000070f4   Section        0  mappmenu.o(i.SetCoolAnlgErr)
+    i.SetCoolAnlgMax                         0x000070f6   Section        0  mappmenu.o(i.SetCoolAnlgMax)
+    i.SetCoolAnlgMin                         0x000070f8   Section        0  mappmenu.o(i.SetCoolAnlgMin)
+    i.SetCoolDecRate                         0x000070fc   Section        0  mappmenu.o(i.SetCoolDecRate)
+    i.SetCoolOutput                          0x00007110   Section        0  mappmenu.o(i.SetCoolOutput)
+    i.SetCoolPeriod                          0x00007218   Section        0  mappmenu.o(i.SetCoolPeriod)
+    i.SetCscdT2Limit                         0x0000726c   Section        0  mappmenu.o(i.SetCscdT2Limit)
+    i.SetCtrlMethod                          0x00007270   Section        0  mappmenu.o(i.SetCtrlMethod)
+    i.SetCtrlStyle                           0x000072a8   Section        0  mappmenu.o(i.SetCtrlStyle)
+    i.SetDnErrWarn                           0x00007330   Section        0  mappmenu.o(i.SetDnErrWarn)
+    i.SetDnLmtWarn                           0x00007344   Section        0  mappmenu.o(i.SetDnLmtWarn)
+    i.SetErrCorrectedV                       0x00007346   Section        0  mappmenu.o(i.SetErrCorrectedV)
+    i.SetErrorCode                           0x00007348   Section        0  mappmain.o(i.SetErrorCode)
+    i.SetHeatAccRate                         0x00007558   Section        0  mappmenu.o(i.SetHeatAccRate)
+    i.SetHeatAnlgErr                         0x0000756c   Section        0  mappmenu.o(i.SetHeatAnlgErr)
+    i.SetHeatAnlgMax                         0x0000756e   Section        0  mappmenu.o(i.SetHeatAnlgMax)
+    i.SetHeatAnlgMin                         0x00007570   Section        0  mappmenu.o(i.SetHeatAnlgMin)
+    i.SetHeatCoolErr                         0x00007572   Section        0  mappmenu.o(i.SetHeatCoolErr)
+    i.SetHeatDecRate                         0x00007574   Section        0  mappmenu.o(i.SetHeatDecRate)
+    i.SetHeatOutput                          0x00007588   Section        0  mappmenu.o(i.SetHeatOutput)
+    i.SetHeatPeriod                          0x00007690   Section        0  mappmenu.o(i.SetHeatPeriod)
+    i.SetInnerTemp                           0x000076e4   Section        0  mappmenu.o(i.SetInnerTemp)
+    i.SetInnerTemp2                          0x000076e6   Section        0  mappmenu.o(i.SetInnerTemp2)
+    i.SetMnVertion                           0x000076e8   Section        0  mappmenu.o(i.SetMnVertion)
+    i.SetModeSelect                          0x000076ec   Section        0  mctrlrxin.o(i.SetModeSelect)
+    i.SetOutpFlag                            0x0000771c   Section        0  mappshow.o(i.SetOutpFlag)
+    i.SetOutpTmpToRef                        0x0000772c   Section        0  mctrlmain.o(i.SetOutpTmpToRef)
+    i.SetOutputSwitch                        0x0000774c   Section        0  mctrlmain.o(i.SetOutputSwitch)
+    i.SetOutxDACxV                           0x00007868   Section        0  mctrloutp.o(i.SetOutxDACxV)
+    i.SetOutxDC12V                           0x000078c8   Section        0  mctrloutp.o(i.SetOutxDC12V)
+    i.SetOutxRelay                           0x00007928   Section        0  mctrloutp.o(i.SetOutxRelay)
+    i.SetParaDefault                         0x000079a4   Section        0  mappmenu.o(i.SetParaDefault)
+    i.SetParameterCode                       0x000079f4   Section        0  mappmenu.o(i.SetParameterCode)
+    i.SetRstDefault                          0x00007ab4   Section        0  mappmenu.o(i.SetRstDefault)
+    i.SetRxINTmpToFed                        0x00007adc   Section        0  mctrlmain.o(i.SetRxINTmpToFed)
+    i.SetSensorType                          0x00007b6c   Section        0  mappmenu.o(i.SetSensorType)
+    i.SetSwVertion                           0x00007de8   Section        0  mappmenu.o(i.SetSwVertion)
+    i.SetTempFlag                            0x00007dec   Section        0  mappshow.o(i.SetTempFlag)
+    i.SetTempToFed                           0x00007dfc   Section        0  mctrltemp.o(i.SetTempToFed)
+    i.SetTempToRef                           0x00007e0c   Section        0  mctrltemp.o(i.SetTempToRef)
+    i.SetTemperatxUnit                       0x00007e44   Section        0  mappmenu.o(i.SetTemperatxUnit)
+    i.SetTmpDnLimit                          0x00007e48   Section        0  mappmenu.o(i.SetTmpDnLimit)
+    i.SetTmpSetLock                          0x00007fc4   Section        0  mappmenu.o(i.SetTmpSetLock)
+    i.SetTmpUpLimit                          0x00007fc8   Section        0  mappmenu.o(i.SetTmpUpLimit)
+    i.SetUpDnErrWarn                         0x00008144   Section        0  mctrlwarn.o(i.SetUpDnErrWarn)
+    i.SetUpErrWarn                           0x00008180   Section        0  mappmenu.o(i.SetUpErrWarn)
+    i.SetUpLmtWarn                           0x00008194   Section        0  mappmenu.o(i.SetUpLmtWarn)
+    i.SetWKxxMode                            0x00008198   Section        0  drvforlha.o(i.SetWKxxMode)
+    i.SetWarnReset                           0x000081f8   Section        0  mappmenu.o(i.SetWarnReset)
+    i.SetWarnSwitch                          0x000081fa   Section        0  mappmenu.o(i.SetWarnSwitch)
+    i.SetXRunSwitch                          0x000081fc   Section        0  mappmenu.o(i.SetXRunSwitch)
+    i.SetqPID01Kd                            0x000081fe   Section        0  mappmenu.o(i.SetqPID01Kd)
+    i.SetqPID01Ki                            0x00008206   Section        0  mappmenu.o(i.SetqPID01Ki)
+    i.SetqPID01Kp                            0x0000820e   Section        0  mappmenu.o(i.SetqPID01Kp)
+    i.SetqPID02Kd                            0x00008216   Section        0  mappmenu.o(i.SetqPID02Kd)
+    i.SetqPID02Ki                            0x0000821e   Section        0  mappmenu.o(i.SetqPID02Ki)
+    i.SetqPID02Kp                            0x00008226   Section        0  mappmenu.o(i.SetqPID02Kp)
+    i.SetqPID11Kd                            0x0000822e   Section        0  mappmenu.o(i.SetqPID11Kd)
+    i.SetqPID11Ki                            0x00008236   Section        0  mappmenu.o(i.SetqPID11Ki)
+    i.SetqPID11Kp                            0x0000823e   Section        0  mappmenu.o(i.SetqPID11Kp)
+    i.SysTick_Handler                        0x00008248   Section        0  mappmain.o(i.SysTick_Handler)
+    i.SystemInit                             0x00008258   Section        0  system_cms32m67xx.o(i.SystemInit)
+    i.T1TempValue                            0x000082ec   Section        0  mctrlrxin.o(i.T1TempValue)
+    i.T2TempValue                            0x000082f8   Section        0  mctrlrxin.o(i.T2TempValue)
+    i.T3TempValue                            0x00008308   Section        0  mctrlrxin.o(i.T3TempValue)
+    i.T4TempValue                            0x00008314   Section        0  mctrlrxin.o(i.T4TempValue)
+    i.TIMER0_IRQHandler                      0x00008324   Section        0  mctrlmain.o(i.TIMER0_IRQHandler)
+    i.TMRConfiguration                       0x000084e4   Section        0  drvformain.o(i.TMRConfiguration)
+    i.TcrCorrectFactor                       0x00008528   Section        0  mctrlrxin.o(i.TcrCorrectFactor)
+    i.UART0_IRQHandler                       0x00008630   Section        0  mappcomm.o(i.UART0_IRQHandler)
+    i.UARTConfiguration                      0x000086c4   Section        0  drvforuart.o(i.UARTConfiguration)
+    i.Write_LHA_Default                      0x000086e8   Section        0  mctrlrxin.o(i.Write_LHA_Default)
+    i.__ARM_common_switch8                   0x0000871c   Section        0  system_cms32m67xx.o(i.__ARM_common_switch8)
+    i.drvLightLed                            0x00008738   Section        0  drvforpanel.o(i.drvLightLed)
+    i.main                                   0x0000881c   Section        0  mappmain.o(i.main)
+    .constdata                               0x00008b74   Section       32  mappcode.o(.constdata)
+    x$fpl$usenofp                            0x00008b74   Section        0  usenofp.o(x$fpl$usenofp)
+    .constdata                               0x00008b94   Section       21  mappshow.o(.constdata)
+    .constdata                               0x00008bac   Section    27506  mctrlrxin.o(.constdata)
+    .constdata                               0x0000f71e   Section      128  ddiv.o(.constdata)
+    ddiv_reciptbl                            0x0000f71e   Data         128  ddiv.o(.constdata)
     .data                                    0x20000000   Section       12  system_cms32m67xx.o(.data)
     .data                                    0x2000000c   Section      442  mappcode.o(.data)
     .data                                    0x200001c8   Section      220  mappmenu.o(.data)
     .data                                    0x200002a4   Section        4  mappcomm.o(.data)
     .data                                    0x200002a8   Section      120  mctrlrxin.o(.data)
-    .bss                                     0x20000320   Section       51  drvforpanel.o(.bss)
-    .bss                                     0x20000354   Section       36  mappmain.o(.bss)
-    .bss                                     0x20000378   Section      504  mappcode.o(.bss)
-    .bss                                     0x20000570   Section       52  mappmenu.o(.bss)
-    .bss                                     0x200005a4   Section       20  mappshow.o(.bss)
-    .bss                                     0x200005b8   Section      230  mappcomm.o(.bss)
-    .bss                                     0x200006a0   Section       68  mapptest.o(.bss)
-    .bss                                     0x200006e4   Section      336  mcfuncpid.o(.bss)
-    .bss                                     0x20000834   Section      112  mctrlmain.o(.bss)
+    .bss                                     0x20000320   Section       42  drvforpanel.o(.bss)
+    .bss                                     0x2000034a   Section       36  mappmain.o(.bss)
+    .bss                                     0x20000370   Section      504  mappcode.o(.bss)
+    .bss                                     0x20000568   Section       52  mappmenu.o(.bss)
+    .bss                                     0x2000059c   Section       20  mappshow.o(.bss)
+    .bss                                     0x200005b0   Section      230  mappcomm.o(.bss)
+    .bss                                     0x20000698   Section       68  mapptest.o(.bss)
+    .bss                                     0x200006dc   Section      360  mcfuncpid.o(.bss)
+    .bss                                     0x20000844   Section       96  mctrlmain.o(.bss)
     .bss                                     0x200008a4   Section      128  mctrltemp.o(.bss)
     .bss                                     0x20000924   Section      276  mctrlrxin.o(.bss)
     .bss                                     0x20000a38   Section       96  libspace.o(.bss)
@@ -1499,244 +1496,242 @@ Image Symbol Table
     CLK_GetHocoFreq                          0x00000fb1   Thumb Code   100  system_cms32m67xx.o(i.CLK_GetHocoFreq)
     CalcCRCChksum                            0x00001049   Thumb Code    58  mappcomm.o(i.CalcCRCChksum)
     CalcColdTemp                             0x0000108d   Thumb Code    70  mctrlrxin.o(i.CalcColdTemp)
-    CalcCoolTmpOutput                        0x000010e5   Thumb Code   734  mctrlmain.o(i.CalcCoolTmpOutput)
-    CalcHeatTmpOutput                        0x000013d9   Thumb Code   734  mctrlmain.o(i.CalcHeatTmpOutput)
-    CalcLHAxData                             0x000016cd   Thumb Code   574  mctrlrxin.o(i.CalcLHAxData)
-    CalcLRCChksum                            0x00001915   Thumb Code    40  mappcomm.o(i.CalcLRCChksum)
-    CalcPidFunc                              0x0000193d   Thumb Code    98  mcfuncpid.o(i.CalcPidFunc)
-    CalcPidPar1                              0x000019a1   Thumb Code   226  mcfuncpid.o(i.CalcPidPar1)
-    CalcPidPar2                              0x00001aa5   Thumb Code   226  mcfuncpid.o(i.CalcPidPar2)
-    CalcPidPar3                              0x00001ba9   Thumb Code   226  mcfuncpid.o(i.CalcPidPar3)
-    CalcPoint                                0x00001cad   Thumb Code    34  mctrlrxin.o(i.CalcPoint)
-    CalcTempRamp                             0x00001ccf   Thumb Code   194  mctrltemp.o(i.CalcTempRamp)
-    CalcTempValue                            0x00001d91   Thumb Code    28  mctrlrxin.o(i.CalcTempValue)
-    Calc_RTD_Panel                           0x00001db9   Thumb Code   174  mctrlrxin.o(i.Calc_RTD_Panel)
-    Calc_TC_Panel                            0x00001e81   Thumb Code   100  mctrlrxin.o(i.Calc_TC_Panel)
-    CheckColdTemp                            0x00001ee9   Thumb Code    36  mctrlrxin.o(i.CheckColdTemp)
-    CheckLHAPanel                            0x00001f0d   Thumb Code   294  mctrlrxin.o(i.CheckLHAPanel)
-    CheckWKxxInitPanel                       0x00002051   Thumb Code   194  mctrlrxin.o(i.CheckWKxxInitPanel)
-    DispErrorCode                            0x00002125   Thumb Code   166  mappshow.o(i.DispErrorCode)
-    DispMenuEnd                              0x000021e5   Thumb Code    94  mappshow.o(i.DispMenuEnd)
-    DispMenuFunc                             0x00002251   Thumb Code   162  mappshow.o(i.DispMenuFunc)
-    DispMenuNum2                             0x00002305   Thumb Code   114  mappshow.o(i.DispMenuNum2)
-    DispMenuOff1                             0x00002385   Thumb Code    32  mappshow.o(i.DispMenuOff1)
-    DispMenuOff2                             0x000023ad   Thumb Code    32  mappshow.o(i.DispMenuOff2)
-    DispMenuPswd                             0x000023d5   Thumb Code   132  mappshow.o(i.DispMenuPswd)
-    DispShowFrc1                             0x00002469   Thumb Code   110  mappshow.o(i.DispShowFrc1)
-    DispShowFrc2                             0x000024ed   Thumb Code   112  mappshow.o(i.DispShowFrc2)
-    DispShowNum1                             0x00002571   Thumb Code   146  mappshow.o(i.DispShowNum1)
-    DispShowNum2                             0x0000260d   Thumb Code   146  mappshow.o(i.DispShowNum2)
-    Do485Time10MS                            0x000026a9   Thumb Code    36  mappcomm.o(i.Do485Time10MS)
-    DoLedBitScan                             0x000026d1   Thumb Code     2  mappshow.o(i.DoLedBitScan)
-    DoLedKeyScan                             0x000026d5   Thumb Code   476  drvforpanel.o(i.DoLedKeyScan)
-    DoMainCtrlFunx                           0x000028bd   Thumb Code   752  mctrlmain.o(i.DoMainCtrlFunx)
-    DoMainCtrlLoop                           0x00002bbd   Thumb Code    28  mctrlmain.o(i.DoMainCtrlLoop)
-    DoModbusAscciiCmd                        0x00002bd9   Thumb Code   138  mappcomm.o(i.DoModbusAscciiCmd)
-    DoModbusRTUCmd                           0x00002c69   Thumb Code   140  mappcomm.o(i.DoModbusRTUCmd)
-    DoModbusScan                             0x00002cf9   Thumb Code   710  mappcomm.o(i.DoModbusScan)
-    DoReadnRegister1                         0x00002fd9   Thumb Code  1280  mappcomm.o(i.DoReadnRegister1)
-    DoReadnRegister2                         0x000034dd   Thumb Code  1116  mappcomm.o(i.DoReadnRegister2)
-    DoSave1FromComm                          0x0000393d   Thumb Code   236  mappmenu.o(i.DoSave1FromComm)
-    DoSavenFromComm                          0x00003a3d   Thumb Code   312  mappmenu.o(i.DoSavenFromComm)
-    DoSendData                               0x00003b89   Thumb Code    36  mappcomm.o(i.DoSendData)
-    DoWarnAutoReset                          0x00003bb9   Thumb Code   714  mctrlwarn.o(i.DoWarnAutoReset)
-    DoWrite1Register1                        0x00003e95   Thumb Code   654  mappcomm.o(i.DoWrite1Register1)
-    DoWrite1Register2                        0x00004135   Thumb Code   698  mappcomm.o(i.DoWrite1Register2)
-    DoWritenRegister1                        0x0000440d   Thumb Code   336  mappcomm.o(i.DoWritenRegister1)
-    DoWritenRegister2                        0x00004565   Thumb Code   284  mappcomm.o(i.DoWritenRegister2)
-    DoubleLHA_Init                           0x00004689   Thumb Code   104  mctrlrxin.o(i.DoubleLHA_Init)
-    FMC_ErasePage                            0x000046f9   Thumb Code    58  drvforfmc.o(i.FMC_ErasePage)
-    FMC_Program                              0x00004739   Thumb Code    70  drvforfmc.o(i.FMC_Program)
-    GPIOConfiguration                        0x00004785   Thumb Code   196  drvforgpio.o(i.GPIOConfiguration)
-    GPIOResetOutput                          0x0000484d   Thumb Code    18  drvforgpio.o(i.GPIOResetOutput)
-    GetASCiiByte                             0x00004865   Thumb Code    26  mappcomm.o(i.GetASCiiByte)
-    GetASCiiCode                             0x0000487f   Thumb Code    22  mappcomm.o(i.GetASCiiCode)
-    GetASCiiData                             0x00004895   Thumb Code    20  mappcomm.o(i.GetASCiiData)
-    GetASCiiWord                             0x000048a9   Thumb Code    50  mappcomm.o(i.GetASCiiWord)
-    GetDotBitno                              0x000048dd   Thumb Code    16  mappcode.o(i.GetDotBitno)
-    GetErrorCode                             0x000048f1   Thumb Code    10  mappmain.o(i.GetErrorCode)
-    GetIfRWFlag                              0x00004901   Thumb Code    18  mappcode.o(i.GetIfRWFlag)
-    GetLHAFSR                                0x00004919   Thumb Code    34  mctrlrxin.o(i.GetLHAFSR)
-    GetLHAMUX                                0x0000493b   Thumb Code    34  mctrlrxin.o(i.GetLHAMUX)
-    GetMaxPara                               0x0000495d   Thumb Code    14  mappcode.o(i.GetMaxPara)
-    GetMenuIndex                             0x00004971   Thumb Code   128  mappcode.o(i.GetMenuIndex)
-    GetMinPara                               0x000049f5   Thumb Code    14  mappcode.o(i.GetMinPara)
-    GetMsgIfKeyIn                            0x00004a09   Thumb Code    22  drvforpanel.o(i.GetMsgIfKeyIn)
-    GetMsgKeyCnt                             0x00004a25   Thumb Code     6  drvforpanel.o(i.GetMsgKeyCnt)
-    GetMsgKeyData                            0x00004a31   Thumb Code     6  drvforpanel.o(i.GetMsgKeyData)
-    GetOutputFlag                            0x00004a3d   Thumb Code    12  mctrlmain.o(i.GetOutputFlag)
-    GetParaChkSum                            0x00004a4d   Thumb Code    38  mappmenu.o(i.GetParaChkSum)
-    InitPidParm                              0x00004a79   Thumb Code   236  mcfuncpid.o(i.InitPidParm)
-    InitTempRamp                             0x00004b75   Thumb Code   210  mctrltemp.o(i.InitTempRamp)
-    InitTempRampParm                         0x00004c51   Thumb Code    36  mctrltemp.o(i.InitTempRampParm)
-    LHA7918_CAL                              0x00004c75   Thumb Code    30  mctrlrxin.o(i.LHA7918_CAL)
-    LHA7918_Init                             0x00004c99   Thumb Code    62  mctrlrxin.o(i.LHA7918_Init)
-    LHA7918_Read                             0x00004cf1   Thumb Code    40  mctrlrxin.o(i.LHA7918_Read)
-    LHA_RW_MODE1                             0x00004d25   Thumb Code   174  mctrlrxin.o(i.LHA_RW_MODE1)
-    LHA_RW_MODE2                             0x00004dd3   Thumb Code   278  mctrlrxin.o(i.LHA_RW_MODE2)
-    LHA_RW_MODE3                             0x00004ee9   Thumb Code   380  mctrlrxin.o(i.LHA_RW_MODE3)
-    LHA_RW_MODE4                             0x00005065   Thumb Code   482  mctrlrxin.o(i.LHA_RW_MODE4)
-    LHA_WR_Data                              0x00005249   Thumb Code   100  drvforlha.o(i.LHA_WR_Data)
-    LHA_WR_Delay                             0x000052b1   Thumb Code    16  drvforlha.o(i.LHA_WR_Delay)
-    LHA_ZERO_OFFSET                          0x000052c1   Thumb Code    36  mctrlrxin.o(i.LHA_ZERO_OFFSET)
-    LHAxDataFLT                              0x000052e9   Thumb Code   316  mctrlrxin.o(i.LHAxDataFLT)
-    LVDConfiguration                         0x0000542d   Thumb Code    28  drvformain.o(i.LVDConfiguration)
-    LVI_IRQHandler                           0x0000544d   Thumb Code     8  mappmain.o(i.LVI_IRQHandler)
-    LookupTableMethod                        0x00005455   Thumb Code   268  mctrlrxin.o(i.LookupTableMethod)
-    MCUADC_LB                                0x00005561   Thumb Code    54  mctrlrxin.o(i.MCUADC_LB)
-    MCUADC_Read                              0x0000559d   Thumb Code    62  mctrlrxin.o(i.MCUADC_Read)
-    MappMainMenu                             0x000055e1   Thumb Code   106  mappmenu.o(i.MappMainMenu)
-    MappMenu100MS                            0x00005655   Thumb Code   632  mappmenu.o(i.MappMenu100MS)
-    MappMenu_Init                            0x000058e5   Thumb Code    36  mappmenu.o(i.MappMenu_Init)
-    MappPowerOn                              0x00005911   Thumb Code   934  mappmain.o(i.MappPowerOn)
-    MappTimeCnt                              0x00005cc9   Thumb Code    88  mappmain.o(i.MappTimeCnt)
-    MappUxComTime                            0x00005d25   Thumb Code    22  mappcomm.o(i.MappUxComTime)
-    MenuTime1000MS                           0x00005d41   Thumb Code   154  mappmenu.o(i.MenuTime1000MS)
-    Menu_MainFunc                            0x00005ded   Thumb Code   964  mappmenu.o(i.Menu_MainFunc)
-    Menu_MainPswd                            0x000061c5   Thumb Code   312  mappmenu.o(i.Menu_MainPswd)
-    Menu_MainShow                            0x00006309   Thumb Code   720  mappmenu.o(i.Menu_MainShow)
-    Menu_SubFunc                             0x000065f9   Thumb Code   536  mappmenu.o(i.Menu_SubFunc)
-    NVICConfiguration                        0x00006821   Thumb Code    32  drvformain.o(i.NVICConfiguration)
-    NegatTableAddr                           0x000068cd   Thumb Code    64  mctrlrxin.o(i.NegatTableAddr)
-    NegatTableLen                            0x00006931   Thumb Code    10  mctrlrxin.o(i.NegatTableLen)
-    PDCS1_PUCS2                              0x00006941   Thumb Code    16  drvforlha.o(i.PDCS1_PUCS2)
-    PUCS1_PDCS2                              0x00006955   Thumb Code    16  drvforlha.o(i.PUCS1_PDCS2)
-    PostTableAddr                            0x00006969   Thumb Code    68  mctrlrxin.o(i.PostTableAddr)
-    PostTableLen                             0x000069d5   Thumb Code    10  mctrlrxin.o(i.PostTableLen)
-    PreKeyCheck                              0x000069e5   Thumb Code   148  mappmenu.o(i.PreKeyCheck)
-    ReadCodeAtRom0                           0x00006a81   Thumb Code    34  mappcode.o(i.ReadCodeAtRom0)
-    ReadCodeAtRom1                           0x00006aa9   Thumb Code    34  mappcode.o(i.ReadCodeAtRom1)
-    ReadTCxV2                                0x00006ad1   Thumb Code   132  mctrlrxin.o(i.ReadTCxV2)
-    RunDoubleLHA                             0x00006b5d   Thumb Code   122  mctrlrxin.o(i.RunDoubleLHA)
-    RunSingleLHA                             0x00006be1   Thumb Code    44  mctrlrxin.o(i.RunSingleLHA)
-    SPI_Delay                                0x00006c11   Thumb Code    16  drvforpanel.o(i.SPI_Delay)
-    SYSConfiguration                         0x00006c21   Thumb Code    44  drvformain.o(i.SYSConfiguration)
-    SaveCHIPID1Code                          0x00006c55   Thumb Code    24  mappcode.o(i.SaveCHIPID1Code)
-    SaveCodeAtRom0                           0x00006c71   Thumb Code    22  mappcode.o(i.SaveCodeAtRom0)
-    SaveCodeAtRom1                           0x00006c8d   Thumb Code    22  mappcode.o(i.SaveCodeAtRom1)
-    SaveParaToRom                            0x00006ca9   Thumb Code    28  mappmenu.o(i.SaveParaToRom)
-    SetAlamFlag                              0x00006ccd   Thumb Code    12  mappshow.o(i.SetAlamFlag)
-    SetCascadeSwon                           0x00006cdd   Thumb Code     8  mappmenu.o(i.SetCascadeSwon)
-    SetCodeDefault                           0x00006ce5   Thumb Code    38  mappcode.o(i.SetCodeDefault)
-    SetCodeInitial                           0x00006d19   Thumb Code   302  mappmenu.o(i.SetCodeInitial)
-    SetCommAddr                              0x00006e5d   Thumb Code     2  mappmenu.o(i.SetCommAddr)
-    SetCommBaudrate                          0x00006e61   Thumb Code   194  mappcomm.o(i.SetCommBaudrate)
-    SetCommFormat                            0x00006f39   Thumb Code     8  mappmenu.o(i.SetCommFormat)
-    SetCommMode                              0x00006f41   Thumb Code     2  mappmenu.o(i.SetCommMode)
-    SetCommSpeed                             0x00006f43   Thumb Code     8  mappmenu.o(i.SetCommSpeed)
-    SetCommTimer                             0x00006f4b   Thumb Code     2  mappmenu.o(i.SetCommTimer)
-    SetCommXXFormat                          0x00006f4d   Thumb Code    88  mappcomm.o(i.SetCommXXFormat)
-    SetControlMode                           0x00006fb1   Thumb Code     8  mappmenu.o(i.SetControlMode)
-    SetCoolAccRate                           0x00006fb9   Thumb Code    14  mappmenu.o(i.SetCoolAccRate)
-    SetCoolAnlgErr                           0x00006fcd   Thumb Code     2  mappmenu.o(i.SetCoolAnlgErr)
-    SetCoolAnlgMax                           0x00006fcf   Thumb Code     2  mappmenu.o(i.SetCoolAnlgMax)
-    SetCoolAnlgMin                           0x00006fd1   Thumb Code     2  mappmenu.o(i.SetCoolAnlgMin)
-    SetCoolDecRate                           0x00006fd5   Thumb Code    14  mappmenu.o(i.SetCoolDecRate)
-    SetCoolOutput                            0x00006fe9   Thumb Code   252  mappmenu.o(i.SetCoolOutput)
-    SetCoolPeriod                            0x000070f1   Thumb Code    74  mappmenu.o(i.SetCoolPeriod)
-    SetCscdT2Limit                           0x00007145   Thumb Code     2  mappmenu.o(i.SetCscdT2Limit)
-    SetCtrlMethod                            0x00007149   Thumb Code    46  mappmenu.o(i.SetCtrlMethod)
-    SetCtrlStyle                             0x00007181   Thumb Code   124  mappmenu.o(i.SetCtrlStyle)
-    SetDnErrWarn                             0x00007209   Thumb Code    14  mappmenu.o(i.SetDnErrWarn)
-    SetDnLmtWarn                             0x0000721d   Thumb Code     2  mappmenu.o(i.SetDnLmtWarn)
-    SetErrCorrectedV                         0x0000721f   Thumb Code     2  mappmenu.o(i.SetErrCorrectedV)
-    SetErrorCode                             0x00007221   Thumb Code   508  mappmain.o(i.SetErrorCode)
-    SetHeatAccRate                           0x00007431   Thumb Code    14  mappmenu.o(i.SetHeatAccRate)
-    SetHeatAnlgErr                           0x00007445   Thumb Code     2  mappmenu.o(i.SetHeatAnlgErr)
-    SetHeatAnlgMax                           0x00007447   Thumb Code     2  mappmenu.o(i.SetHeatAnlgMax)
-    SetHeatAnlgMin                           0x00007449   Thumb Code     2  mappmenu.o(i.SetHeatAnlgMin)
-    SetHeatCoolErr                           0x0000744b   Thumb Code     2  mappmenu.o(i.SetHeatCoolErr)
-    SetHeatDecRate                           0x0000744d   Thumb Code    14  mappmenu.o(i.SetHeatDecRate)
-    SetHeatOutput                            0x00007461   Thumb Code   252  mappmenu.o(i.SetHeatOutput)
-    SetHeatPeriod                            0x00007569   Thumb Code    74  mappmenu.o(i.SetHeatPeriod)
-    SetInnerTemp                             0x000075bd   Thumb Code     2  mappmenu.o(i.SetInnerTemp)
-    SetInnerTemp2                            0x000075bf   Thumb Code     2  mappmenu.o(i.SetInnerTemp2)
-    SetMnVertion                             0x000075c1   Thumb Code     2  mappmenu.o(i.SetMnVertion)
-    SetModeSelect                            0x000075c5   Thumb Code    40  mctrlrxin.o(i.SetModeSelect)
-    SetOutpFlag                              0x000075f5   Thumb Code    12  mappshow.o(i.SetOutpFlag)
-    SetOutpTmpToRef                          0x00007605   Thumb Code    26  mctrlmain.o(i.SetOutpTmpToRef)
-    SetOutputSwitch                          0x00007625   Thumb Code   202  mctrlmain.o(i.SetOutputSwitch)
-    SetOutxDACxV                             0x000076fd   Thumb Code    92  mctrloutp.o(i.SetOutxDACxV)
-    SetOutxDC12V                             0x0000775d   Thumb Code    92  mctrloutp.o(i.SetOutxDC12V)
-    SetOutxRelay                             0x000077bd   Thumb Code   118  mctrloutp.o(i.SetOutxRelay)
-    SetParaDefault                           0x00007839   Thumb Code    70  mappmenu.o(i.SetParaDefault)
-    SetParameterCode                         0x00007889   Thumb Code   174  mappmenu.o(i.SetParameterCode)
-    SetRstDefault                            0x00007949   Thumb Code    30  mappmenu.o(i.SetRstDefault)
-    SetRxINTmpToFed                          0x00007971   Thumb Code   134  mctrlmain.o(i.SetRxINTmpToFed)
-    SetRxINTmpToSub                          0x00007a01   Thumb Code   110  mctrlmain.o(i.SetRxINTmpToSub)
-    SetSensorType                            0x00007a79   Thumb Code   630  mappmenu.o(i.SetSensorType)
-    SetSwVertion                             0x00007d05   Thumb Code     2  mappmenu.o(i.SetSwVertion)
-    SetTempFlag                              0x00007d09   Thumb Code    12  mappshow.o(i.SetTempFlag)
-    SetTempToFed                             0x00007d19   Thumb Code    10  mctrltemp.o(i.SetTempToFed)
-    SetTempToRef                             0x00007d29   Thumb Code    50  mctrltemp.o(i.SetTempToRef)
-    SetTemperatxUnit                         0x00007d61   Thumb Code     2  mappmenu.o(i.SetTemperatxUnit)
-    SetTmpDnLimit                            0x00007d65   Thumb Code   370  mappmenu.o(i.SetTmpDnLimit)
-    SetTmpSetLock                            0x00007ee1   Thumb Code     2  mappmenu.o(i.SetTmpSetLock)
-    SetTmpUpLimit                            0x00007ee5   Thumb Code   370  mappmenu.o(i.SetTmpUpLimit)
-    SetUpDnErrWarn                           0x00008061   Thumb Code    52  mctrlwarn.o(i.SetUpDnErrWarn)
-    SetUpErrWarn                             0x0000809d   Thumb Code    14  mappmenu.o(i.SetUpErrWarn)
-    SetUpLmtWarn                             0x000080b1   Thumb Code     2  mappmenu.o(i.SetUpLmtWarn)
-    SetWKxxMode                              0x000080b5   Thumb Code    90  drvforlha.o(i.SetWKxxMode)
-    SetWarnReset                             0x00008115   Thumb Code     2  mappmenu.o(i.SetWarnReset)
-    SetWarnSwitch                            0x00008117   Thumb Code     2  mappmenu.o(i.SetWarnSwitch)
-    SetXRunSwitch                            0x00008119   Thumb Code     2  mappmenu.o(i.SetXRunSwitch)
-    SetqPID01Kd                              0x0000811b   Thumb Code     8  mappmenu.o(i.SetqPID01Kd)
-    SetqPID01Ki                              0x00008123   Thumb Code     8  mappmenu.o(i.SetqPID01Ki)
-    SetqPID01Kp                              0x0000812b   Thumb Code     8  mappmenu.o(i.SetqPID01Kp)
-    SetqPID02Kd                              0x00008133   Thumb Code     8  mappmenu.o(i.SetqPID02Kd)
-    SetqPID02Ki                              0x0000813b   Thumb Code     8  mappmenu.o(i.SetqPID02Ki)
-    SetqPID02Kp                              0x00008143   Thumb Code     8  mappmenu.o(i.SetqPID02Kp)
-    SetqPID11Kd                              0x0000814b   Thumb Code     8  mappmenu.o(i.SetqPID11Kd)
-    SetqPID11Ki                              0x00008153   Thumb Code     8  mappmenu.o(i.SetqPID11Ki)
-    SetqPID11Kp                              0x0000815b   Thumb Code     8  mappmenu.o(i.SetqPID11Kp)
-    SysTick_Handler                          0x00008165   Thumb Code    12  mappmain.o(i.SysTick_Handler)
-    SystemInit                               0x00008175   Thumb Code   116  system_cms32m67xx.o(i.SystemInit)
-    T1TempValue                              0x00008209   Thumb Code     8  mctrlrxin.o(i.T1TempValue)
-    T2TempValue                              0x00008215   Thumb Code    10  mctrlrxin.o(i.T2TempValue)
-    T3TempValue                              0x00008225   Thumb Code     8  mctrlrxin.o(i.T3TempValue)
-    T4TempValue                              0x00008231   Thumb Code    10  mctrlrxin.o(i.T4TempValue)
-    TIMER0_IRQHandler                        0x00008241   Thumb Code   448  mctrlmain.o(i.TIMER0_IRQHandler)
-    TMRConfiguration                         0x00008409   Thumb Code    56  drvformain.o(i.TMRConfiguration)
-    TcrCorrectFactor                         0x0000844d   Thumb Code   238  mctrlrxin.o(i.TcrCorrectFactor)
-    UART0_IRQHandler                         0x00008555   Thumb Code   138  mappcomm.o(i.UART0_IRQHandler)
-    UARTConfiguration                        0x000085e9   Thumb Code    28  drvforuart.o(i.UARTConfiguration)
-    Write_LHA_Default                        0x0000860d   Thumb Code    42  mctrlrxin.o(i.Write_LHA_Default)
-    __ARM_common_switch8                     0x00008641   Thumb Code    28  system_cms32m67xx.o(i.__ARM_common_switch8)
-    drvLightLed                              0x0000865d   Thumb Code   222  drvforpanel.o(i.drvLightLed)
-    main                                     0x00008741   Thumb Code   804  mappmain.o(i.main)
-    WarnOutSwTab                             0x00008a88   Data          32  mappcode.o(.constdata)
-    __I$use$fp                               0x00008a88   Number         0  usenofp.o(x$fpl$usenofp)
-    strNo                                    0x00008aa8   Data          10  mappshow.o(.constdata)
-    strCh                                    0x00008ab2   Data          11  mappshow.o(.constdata)
-    k_type_p                                 0x00008ac0   Data        2746  mctrlrxin.o(.constdata)
-    k_type_n                                 0x0000957a   Data         542  mctrlrxin.o(.constdata)
-    e_type_p                                 0x00009798   Data        1712  mctrlrxin.o(.constdata)
-    e_type_n                                 0x00009e48   Data         542  mctrlrxin.o(.constdata)
-    j_type_p                                 0x0000a066   Data        2204  mctrlrxin.o(.constdata)
-    j_type_n                                 0x0000a902   Data         422  mctrlrxin.o(.constdata)
-    t_type_p                                 0x0000aaa8   Data         802  mctrlrxin.o(.constdata)
-    t_type_n                                 0x0000adca   Data         542  mctrlrxin.o(.constdata)
-    n_type_p                                 0x0000afe8   Data        2602  mctrlrxin.o(.constdata)
-    n_type_n                                 0x0000ba12   Data         542  mctrlrxin.o(.constdata)
-    s_type_p                                 0x0000bc30   Data        3538  mctrlrxin.o(.constdata)
-    s_type_n                                 0x0000ca02   Data         102  mctrlrxin.o(.constdata)
-    r_type_p                                 0x0000ca68   Data        3538  mctrlrxin.o(.constdata)
-    r_type_n                                 0x0000d83a   Data         102  mctrlrxin.o(.constdata)
-    b_type_p                                 0x0000d8a0   Data        3542  mctrlrxin.o(.constdata)
-    pt100_p                                  0x0000e676   Data        1322  mctrlrxin.o(.constdata)
-    pt100_n                                  0x0000eba0   Data         402  mctrlrxin.o(.constdata)
-    ni120_p                                  0x0000ed32   Data         620  mctrlrxin.o(.constdata)
-    ni120_n                                  0x0000ef9e   Data         162  mctrlrxin.o(.constdata)
-    WF48_WF72_lha                            0x0000f040   Data         242  mctrlrxin.o(.constdata)
-    WF49_WF96_vout                           0x0000f132   Data         242  mctrlrxin.o(.constdata)
-    WT3_WT7_vout                             0x0000f224   Data         242  mctrlrxin.o(.constdata)
-    ntc_type_p                               0x0000f316   Data         252  mctrlrxin.o(.constdata)
-    ntc_type_n                               0x0000f414   Data         164  mctrlrxin.o(.constdata)
-    ntc_adc_out                              0x0000f4b8   Data         332  mctrlrxin.o(.constdata)
-    tcr_coldtemp_arry                        0x0000f604   Data          10  mctrlrxin.o(.constdata)
-    tcr_factor_array                         0x0000f60e   Data          36  mctrlrxin.o(.constdata)
-    Region$$Table$$Base                      0x0000f6b4   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x0000f6d4   Number         0  anon$$obj.o(Region$$Table)
+    CalcCoolTmpOutput                        0x000010e5   Thumb Code   778  mctrlmain.o(i.CalcCoolTmpOutput)
+    CalcHeatTmpOutput                        0x00001405   Thumb Code   800  mctrlmain.o(i.CalcHeatTmpOutput)
+    CalcLHAxData                             0x00001739   Thumb Code   574  mctrlrxin.o(i.CalcLHAxData)
+    CalcLRCChksum                            0x00001981   Thumb Code    40  mappcomm.o(i.CalcLRCChksum)
+    CalcPidFunc                              0x000019a9   Thumb Code    98  mcfuncpid.o(i.CalcPidFunc)
+    CalcPidPar1                              0x00001a0d   Thumb Code   248  mcfuncpid.o(i.CalcPidPar1)
+    CalcPidPar2                              0x00001b25   Thumb Code   248  mcfuncpid.o(i.CalcPidPar2)
+    CalcPidPar3                              0x00001c3d   Thumb Code   128  mcfuncpid.o(i.CalcPidPar3)
+    CalcPoint                                0x00001ccd   Thumb Code    34  mctrlrxin.o(i.CalcPoint)
+    CalcTempRamp                             0x00001cef   Thumb Code   194  mctrltemp.o(i.CalcTempRamp)
+    CalcTempValue                            0x00001db1   Thumb Code    28  mctrlrxin.o(i.CalcTempValue)
+    Calc_RTD_Panel                           0x00001dd9   Thumb Code   174  mctrlrxin.o(i.Calc_RTD_Panel)
+    Calc_TC_Panel                            0x00001ea1   Thumb Code   100  mctrlrxin.o(i.Calc_TC_Panel)
+    CheckColdTemp                            0x00001f09   Thumb Code    36  mctrlrxin.o(i.CheckColdTemp)
+    CheckLHAPanel                            0x00001f2d   Thumb Code   294  mctrlrxin.o(i.CheckLHAPanel)
+    CheckWKxxInitPanel                       0x00002071   Thumb Code   194  mctrlrxin.o(i.CheckWKxxInitPanel)
+    DispErrorCode                            0x00002145   Thumb Code   166  mappshow.o(i.DispErrorCode)
+    DispMenuEnd                              0x00002205   Thumb Code    94  mappshow.o(i.DispMenuEnd)
+    DispMenuFunc                             0x00002271   Thumb Code   162  mappshow.o(i.DispMenuFunc)
+    DispMenuNum2                             0x00002325   Thumb Code   114  mappshow.o(i.DispMenuNum2)
+    DispMenuOff1                             0x000023a5   Thumb Code    32  mappshow.o(i.DispMenuOff1)
+    DispMenuOff2                             0x000023cd   Thumb Code    32  mappshow.o(i.DispMenuOff2)
+    DispMenuPswd                             0x000023f5   Thumb Code   132  mappshow.o(i.DispMenuPswd)
+    DispShowFrc1                             0x00002489   Thumb Code   110  mappshow.o(i.DispShowFrc1)
+    DispShowFrc2                             0x0000250d   Thumb Code   112  mappshow.o(i.DispShowFrc2)
+    DispShowNum1                             0x00002591   Thumb Code   146  mappshow.o(i.DispShowNum1)
+    DispShowNum2                             0x0000262d   Thumb Code   146  mappshow.o(i.DispShowNum2)
+    Do485Time10MS                            0x000026c9   Thumb Code    36  mappcomm.o(i.Do485Time10MS)
+    DoLedBitScan                             0x000026f1   Thumb Code   164  mappshow.o(i.DoLedBitScan)
+    DoLedKeyScan                             0x0000279d   Thumb Code   476  drvforpanel.o(i.DoLedKeyScan)
+    DoMainCtrlFunx                           0x00002985   Thumb Code   788  mctrlmain.o(i.DoMainCtrlFunx)
+    DoMainCtrlLoop                           0x00002ca9   Thumb Code    62  mctrlmain.o(i.DoMainCtrlLoop)
+    DoModbusAscciiCmd                        0x00002ced   Thumb Code   138  mappcomm.o(i.DoModbusAscciiCmd)
+    DoModbusRTUCmd                           0x00002d7d   Thumb Code   140  mappcomm.o(i.DoModbusRTUCmd)
+    DoModbusScan                             0x00002e0d   Thumb Code   710  mappcomm.o(i.DoModbusScan)
+    DoReadnRegister1                         0x000030ed   Thumb Code  1276  mappcomm.o(i.DoReadnRegister1)
+    DoReadnRegister2                         0x000035ed   Thumb Code  1112  mappcomm.o(i.DoReadnRegister2)
+    DoSave1FromComm                          0x00003a49   Thumb Code   236  mappmenu.o(i.DoSave1FromComm)
+    DoSavenFromComm                          0x00003b49   Thumb Code   312  mappmenu.o(i.DoSavenFromComm)
+    DoSendData                               0x00003c95   Thumb Code    36  mappcomm.o(i.DoSendData)
+    DoWarnAutoReset                          0x00003cc5   Thumb Code   708  mctrlwarn.o(i.DoWarnAutoReset)
+    DoWrite1Register1                        0x00003f99   Thumb Code   654  mappcomm.o(i.DoWrite1Register1)
+    DoWrite1Register2                        0x00004239   Thumb Code   698  mappcomm.o(i.DoWrite1Register2)
+    DoWritenRegister1                        0x00004511   Thumb Code   336  mappcomm.o(i.DoWritenRegister1)
+    DoWritenRegister2                        0x00004669   Thumb Code   284  mappcomm.o(i.DoWritenRegister2)
+    DoubleLHA_Init                           0x0000478d   Thumb Code   104  mctrlrxin.o(i.DoubleLHA_Init)
+    FMC_ErasePage                            0x000047fd   Thumb Code    58  drvforfmc.o(i.FMC_ErasePage)
+    FMC_Program                              0x0000483d   Thumb Code    70  drvforfmc.o(i.FMC_Program)
+    GPIOConfiguration                        0x00004889   Thumb Code   196  drvforgpio.o(i.GPIOConfiguration)
+    GPIOResetOutput                          0x00004951   Thumb Code    18  drvforgpio.o(i.GPIOResetOutput)
+    GetASCiiByte                             0x00004969   Thumb Code    26  mappcomm.o(i.GetASCiiByte)
+    GetASCiiCode                             0x00004983   Thumb Code    22  mappcomm.o(i.GetASCiiCode)
+    GetASCiiData                             0x00004999   Thumb Code    20  mappcomm.o(i.GetASCiiData)
+    GetASCiiWord                             0x000049ad   Thumb Code    50  mappcomm.o(i.GetASCiiWord)
+    GetDotBitno                              0x000049e1   Thumb Code    16  mappcode.o(i.GetDotBitno)
+    GetErrorCode                             0x000049f5   Thumb Code    10  mappmain.o(i.GetErrorCode)
+    GetIfRWFlag                              0x00004a05   Thumb Code    18  mappcode.o(i.GetIfRWFlag)
+    GetLHAFSR                                0x00004a1d   Thumb Code    34  mctrlrxin.o(i.GetLHAFSR)
+    GetLHAMUX                                0x00004a3f   Thumb Code    34  mctrlrxin.o(i.GetLHAMUX)
+    GetMaxPara                               0x00004a61   Thumb Code    14  mappcode.o(i.GetMaxPara)
+    GetMenuIndex                             0x00004a75   Thumb Code   128  mappcode.o(i.GetMenuIndex)
+    GetMinPara                               0x00004af9   Thumb Code    14  mappcode.o(i.GetMinPara)
+    GetMsgIfKeyIn                            0x00004b0d   Thumb Code    22  drvforpanel.o(i.GetMsgIfKeyIn)
+    GetMsgKeyCnt                             0x00004b29   Thumb Code     6  drvforpanel.o(i.GetMsgKeyCnt)
+    GetMsgKeyData                            0x00004b35   Thumb Code     6  drvforpanel.o(i.GetMsgKeyData)
+    GetOutputFlag                            0x00004b41   Thumb Code    12  mctrlmain.o(i.GetOutputFlag)
+    GetParaChkSum                            0x00004b51   Thumb Code    38  mappmenu.o(i.GetParaChkSum)
+    InitPidParm                              0x00004b7d   Thumb Code   236  mcfuncpid.o(i.InitPidParm)
+    InitTempRamp                             0x00004c79   Thumb Code   210  mctrltemp.o(i.InitTempRamp)
+    LHA7918_CAL                              0x00004d55   Thumb Code    30  mctrlrxin.o(i.LHA7918_CAL)
+    LHA7918_Init                             0x00004d79   Thumb Code    62  mctrlrxin.o(i.LHA7918_Init)
+    LHA7918_Read                             0x00004dd1   Thumb Code    40  mctrlrxin.o(i.LHA7918_Read)
+    LHA_RW_MODE1                             0x00004e05   Thumb Code   174  mctrlrxin.o(i.LHA_RW_MODE1)
+    LHA_RW_MODE2                             0x00004eb3   Thumb Code   278  mctrlrxin.o(i.LHA_RW_MODE2)
+    LHA_RW_MODE3                             0x00004fc9   Thumb Code   380  mctrlrxin.o(i.LHA_RW_MODE3)
+    LHA_RW_MODE4                             0x00005145   Thumb Code   482  mctrlrxin.o(i.LHA_RW_MODE4)
+    LHA_WR_Data                              0x00005329   Thumb Code   100  drvforlha.o(i.LHA_WR_Data)
+    LHA_WR_Delay                             0x00005391   Thumb Code    16  drvforlha.o(i.LHA_WR_Delay)
+    LHA_ZERO_OFFSET                          0x000053a1   Thumb Code    36  mctrlrxin.o(i.LHA_ZERO_OFFSET)
+    LHAxDataFLT                              0x000053c9   Thumb Code   316  mctrlrxin.o(i.LHAxDataFLT)
+    LVDConfiguration                         0x0000550d   Thumb Code    28  drvformain.o(i.LVDConfiguration)
+    LVI_IRQHandler                           0x0000552d   Thumb Code     8  mappmain.o(i.LVI_IRQHandler)
+    LookupTableMethod                        0x00005535   Thumb Code   268  mctrlrxin.o(i.LookupTableMethod)
+    MCUADC_LB                                0x00005641   Thumb Code    54  mctrlrxin.o(i.MCUADC_LB)
+    MCUADC_Read                              0x0000567d   Thumb Code    62  mctrlrxin.o(i.MCUADC_Read)
+    MappMainMenu                             0x000056c1   Thumb Code   106  mappmenu.o(i.MappMainMenu)
+    MappMenu100MS                            0x00005735   Thumb Code   632  mappmenu.o(i.MappMenu100MS)
+    MappMenu_Init                            0x000059c5   Thumb Code    36  mappmenu.o(i.MappMenu_Init)
+    MappPowerOn                              0x000059f1   Thumb Code   976  mappmain.o(i.MappPowerOn)
+    MappTimeCnt                              0x00005dd1   Thumb Code    88  mappmain.o(i.MappTimeCnt)
+    MappUxComTime                            0x00005e2d   Thumb Code    22  mappcomm.o(i.MappUxComTime)
+    MenuTime1000MS                           0x00005e49   Thumb Code   154  mappmenu.o(i.MenuTime1000MS)
+    Menu_MainFunc                            0x00005ef5   Thumb Code  1184  mappmenu.o(i.Menu_MainFunc)
+    Menu_MainPswd                            0x000063a1   Thumb Code   328  mappmenu.o(i.Menu_MainPswd)
+    Menu_MainShow                            0x000064f5   Thumb Code   720  mappmenu.o(i.Menu_MainShow)
+    Menu_SubFunc                             0x000067e5   Thumb Code   566  mappmenu.o(i.Menu_SubFunc)
+    NVICConfiguration                        0x00006a2d   Thumb Code    32  drvformain.o(i.NVICConfiguration)
+    NegatTableAddr                           0x00006ad9   Thumb Code    64  mctrlrxin.o(i.NegatTableAddr)
+    NegatTableLen                            0x00006b3d   Thumb Code    10  mctrlrxin.o(i.NegatTableLen)
+    PDCS1_PUCS2                              0x00006b4d   Thumb Code    16  drvforlha.o(i.PDCS1_PUCS2)
+    PUCS1_PDCS2                              0x00006b61   Thumb Code    16  drvforlha.o(i.PUCS1_PDCS2)
+    PostTableAddr                            0x00006b75   Thumb Code    68  mctrlrxin.o(i.PostTableAddr)
+    PostTableLen                             0x00006be1   Thumb Code    10  mctrlrxin.o(i.PostTableLen)
+    PreKeyCheck                              0x00006bf1   Thumb Code   148  mappmenu.o(i.PreKeyCheck)
+    ReadCodeAtRom0                           0x00006c8d   Thumb Code    34  mappcode.o(i.ReadCodeAtRom0)
+    ReadCodeAtRom1                           0x00006cb5   Thumb Code    34  mappcode.o(i.ReadCodeAtRom1)
+    ReadTCxV2                                0x00006cdd   Thumb Code   132  mctrlrxin.o(i.ReadTCxV2)
+    RunDoubleLHA                             0x00006d69   Thumb Code   122  mctrlrxin.o(i.RunDoubleLHA)
+    RunSingleLHA                             0x00006ded   Thumb Code    44  mctrlrxin.o(i.RunSingleLHA)
+    SPI_Delay                                0x00006e1d   Thumb Code    16  drvforpanel.o(i.SPI_Delay)
+    SYSConfiguration                         0x00006e2d   Thumb Code    44  drvformain.o(i.SYSConfiguration)
+    SaveCHIPID1Code                          0x00006e61   Thumb Code    24  mappcode.o(i.SaveCHIPID1Code)
+    SaveCodeAtRom0                           0x00006e7d   Thumb Code    22  mappcode.o(i.SaveCodeAtRom0)
+    SaveCodeAtRom1                           0x00006e99   Thumb Code    22  mappcode.o(i.SaveCodeAtRom1)
+    SaveParaToRom                            0x00006eb5   Thumb Code    28  mappmenu.o(i.SaveParaToRom)
+    SetAlamFlag                              0x00006ed9   Thumb Code    12  mappshow.o(i.SetAlamFlag)
+    SetCascadeSwon                           0x00006ee9   Thumb Code     8  mappmenu.o(i.SetCascadeSwon)
+    SetCodeDefault                           0x00006ef1   Thumb Code    38  mappcode.o(i.SetCodeDefault)
+    SetCodeInitial                           0x00006f25   Thumb Code   120  mappmenu.o(i.SetCodeInitial)
+    SetCommAddr                              0x00006fa5   Thumb Code     2  mappmenu.o(i.SetCommAddr)
+    SetCommBaudrate                          0x00006fa9   Thumb Code   182  mappcomm.o(i.SetCommBaudrate)
+    SetCommFormat                            0x00007071   Thumb Code     8  mappmenu.o(i.SetCommFormat)
+    SetCommMode                              0x00007079   Thumb Code     2  mappmenu.o(i.SetCommMode)
+    SetCommSpeed                             0x0000707b   Thumb Code     8  mappmenu.o(i.SetCommSpeed)
+    SetCommTimer                             0x00007083   Thumb Code     2  mappmenu.o(i.SetCommTimer)
+    SetCommXXFormat                          0x00007085   Thumb Code    76  mappcomm.o(i.SetCommXXFormat)
+    SetControlMode                           0x000070d9   Thumb Code     8  mappmenu.o(i.SetControlMode)
+    SetCoolAccRate                           0x000070e1   Thumb Code    14  mappmenu.o(i.SetCoolAccRate)
+    SetCoolAnlgErr                           0x000070f5   Thumb Code     2  mappmenu.o(i.SetCoolAnlgErr)
+    SetCoolAnlgMax                           0x000070f7   Thumb Code     2  mappmenu.o(i.SetCoolAnlgMax)
+    SetCoolAnlgMin                           0x000070f9   Thumb Code     2  mappmenu.o(i.SetCoolAnlgMin)
+    SetCoolDecRate                           0x000070fd   Thumb Code    14  mappmenu.o(i.SetCoolDecRate)
+    SetCoolOutput                            0x00007111   Thumb Code   252  mappmenu.o(i.SetCoolOutput)
+    SetCoolPeriod                            0x00007219   Thumb Code    74  mappmenu.o(i.SetCoolPeriod)
+    SetCscdT2Limit                           0x0000726d   Thumb Code     2  mappmenu.o(i.SetCscdT2Limit)
+    SetCtrlMethod                            0x00007271   Thumb Code    46  mappmenu.o(i.SetCtrlMethod)
+    SetCtrlStyle                             0x000072a9   Thumb Code   124  mappmenu.o(i.SetCtrlStyle)
+    SetDnErrWarn                             0x00007331   Thumb Code    14  mappmenu.o(i.SetDnErrWarn)
+    SetDnLmtWarn                             0x00007345   Thumb Code     2  mappmenu.o(i.SetDnLmtWarn)
+    SetErrCorrectedV                         0x00007347   Thumb Code     2  mappmenu.o(i.SetErrCorrectedV)
+    SetErrorCode                             0x00007349   Thumb Code   508  mappmain.o(i.SetErrorCode)
+    SetHeatAccRate                           0x00007559   Thumb Code    14  mappmenu.o(i.SetHeatAccRate)
+    SetHeatAnlgErr                           0x0000756d   Thumb Code     2  mappmenu.o(i.SetHeatAnlgErr)
+    SetHeatAnlgMax                           0x0000756f   Thumb Code     2  mappmenu.o(i.SetHeatAnlgMax)
+    SetHeatAnlgMin                           0x00007571   Thumb Code     2  mappmenu.o(i.SetHeatAnlgMin)
+    SetHeatCoolErr                           0x00007573   Thumb Code     2  mappmenu.o(i.SetHeatCoolErr)
+    SetHeatDecRate                           0x00007575   Thumb Code    14  mappmenu.o(i.SetHeatDecRate)
+    SetHeatOutput                            0x00007589   Thumb Code   252  mappmenu.o(i.SetHeatOutput)
+    SetHeatPeriod                            0x00007691   Thumb Code    74  mappmenu.o(i.SetHeatPeriod)
+    SetInnerTemp                             0x000076e5   Thumb Code     2  mappmenu.o(i.SetInnerTemp)
+    SetInnerTemp2                            0x000076e7   Thumb Code     2  mappmenu.o(i.SetInnerTemp2)
+    SetMnVertion                             0x000076e9   Thumb Code     2  mappmenu.o(i.SetMnVertion)
+    SetModeSelect                            0x000076ed   Thumb Code    40  mctrlrxin.o(i.SetModeSelect)
+    SetOutpFlag                              0x0000771d   Thumb Code    12  mappshow.o(i.SetOutpFlag)
+    SetOutpTmpToRef                          0x0000772d   Thumb Code    26  mctrlmain.o(i.SetOutpTmpToRef)
+    SetOutputSwitch                          0x0000774d   Thumb Code   268  mctrlmain.o(i.SetOutputSwitch)
+    SetOutxDACxV                             0x00007869   Thumb Code    92  mctrloutp.o(i.SetOutxDACxV)
+    SetOutxDC12V                             0x000078c9   Thumb Code    92  mctrloutp.o(i.SetOutxDC12V)
+    SetOutxRelay                             0x00007929   Thumb Code   118  mctrloutp.o(i.SetOutxRelay)
+    SetParaDefault                           0x000079a5   Thumb Code    70  mappmenu.o(i.SetParaDefault)
+    SetParameterCode                         0x000079f5   Thumb Code   174  mappmenu.o(i.SetParameterCode)
+    SetRstDefault                            0x00007ab5   Thumb Code    30  mappmenu.o(i.SetRstDefault)
+    SetRxINTmpToFed                          0x00007add   Thumb Code   134  mctrlmain.o(i.SetRxINTmpToFed)
+    SetSensorType                            0x00007b6d   Thumb Code   620  mappmenu.o(i.SetSensorType)
+    SetSwVertion                             0x00007de9   Thumb Code     2  mappmenu.o(i.SetSwVertion)
+    SetTempFlag                              0x00007ded   Thumb Code    12  mappshow.o(i.SetTempFlag)
+    SetTempToFed                             0x00007dfd   Thumb Code    10  mctrltemp.o(i.SetTempToFed)
+    SetTempToRef                             0x00007e0d   Thumb Code    50  mctrltemp.o(i.SetTempToRef)
+    SetTemperatxUnit                         0x00007e45   Thumb Code     2  mappmenu.o(i.SetTemperatxUnit)
+    SetTmpDnLimit                            0x00007e49   Thumb Code   370  mappmenu.o(i.SetTmpDnLimit)
+    SetTmpSetLock                            0x00007fc5   Thumb Code     2  mappmenu.o(i.SetTmpSetLock)
+    SetTmpUpLimit                            0x00007fc9   Thumb Code   370  mappmenu.o(i.SetTmpUpLimit)
+    SetUpDnErrWarn                           0x00008145   Thumb Code    52  mctrlwarn.o(i.SetUpDnErrWarn)
+    SetUpErrWarn                             0x00008181   Thumb Code    14  mappmenu.o(i.SetUpErrWarn)
+    SetUpLmtWarn                             0x00008195   Thumb Code     2  mappmenu.o(i.SetUpLmtWarn)
+    SetWKxxMode                              0x00008199   Thumb Code    90  drvforlha.o(i.SetWKxxMode)
+    SetWarnReset                             0x000081f9   Thumb Code     2  mappmenu.o(i.SetWarnReset)
+    SetWarnSwitch                            0x000081fb   Thumb Code     2  mappmenu.o(i.SetWarnSwitch)
+    SetXRunSwitch                            0x000081fd   Thumb Code     2  mappmenu.o(i.SetXRunSwitch)
+    SetqPID01Kd                              0x000081ff   Thumb Code     8  mappmenu.o(i.SetqPID01Kd)
+    SetqPID01Ki                              0x00008207   Thumb Code     8  mappmenu.o(i.SetqPID01Ki)
+    SetqPID01Kp                              0x0000820f   Thumb Code     8  mappmenu.o(i.SetqPID01Kp)
+    SetqPID02Kd                              0x00008217   Thumb Code     8  mappmenu.o(i.SetqPID02Kd)
+    SetqPID02Ki                              0x0000821f   Thumb Code     8  mappmenu.o(i.SetqPID02Ki)
+    SetqPID02Kp                              0x00008227   Thumb Code     8  mappmenu.o(i.SetqPID02Kp)
+    SetqPID11Kd                              0x0000822f   Thumb Code     8  mappmenu.o(i.SetqPID11Kd)
+    SetqPID11Ki                              0x00008237   Thumb Code     8  mappmenu.o(i.SetqPID11Ki)
+    SetqPID11Kp                              0x0000823f   Thumb Code     8  mappmenu.o(i.SetqPID11Kp)
+    SysTick_Handler                          0x00008249   Thumb Code    12  mappmain.o(i.SysTick_Handler)
+    SystemInit                               0x00008259   Thumb Code   116  system_cms32m67xx.o(i.SystemInit)
+    T1TempValue                              0x000082ed   Thumb Code     8  mctrlrxin.o(i.T1TempValue)
+    T2TempValue                              0x000082f9   Thumb Code    10  mctrlrxin.o(i.T2TempValue)
+    T3TempValue                              0x00008309   Thumb Code     8  mctrlrxin.o(i.T3TempValue)
+    T4TempValue                              0x00008315   Thumb Code    10  mctrlrxin.o(i.T4TempValue)
+    TIMER0_IRQHandler                        0x00008325   Thumb Code   438  mctrlmain.o(i.TIMER0_IRQHandler)
+    TMRConfiguration                         0x000084e5   Thumb Code    56  drvformain.o(i.TMRConfiguration)
+    TcrCorrectFactor                         0x00008529   Thumb Code   238  mctrlrxin.o(i.TcrCorrectFactor)
+    UART0_IRQHandler                         0x00008631   Thumb Code   138  mappcomm.o(i.UART0_IRQHandler)
+    UARTConfiguration                        0x000086c5   Thumb Code    28  drvforuart.o(i.UARTConfiguration)
+    Write_LHA_Default                        0x000086e9   Thumb Code    42  mctrlrxin.o(i.Write_LHA_Default)
+    __ARM_common_switch8                     0x0000871d   Thumb Code    28  system_cms32m67xx.o(i.__ARM_common_switch8)
+    drvLightLed                              0x00008739   Thumb Code   222  drvforpanel.o(i.drvLightLed)
+    main                                     0x0000881d   Thumb Code   824  mappmain.o(i.main)
+    WarnOutSwTab                             0x00008b74   Data          32  mappcode.o(.constdata)
+    __I$use$fp                               0x00008b74   Number         0  usenofp.o(x$fpl$usenofp)
+    strNo                                    0x00008b94   Data          10  mappshow.o(.constdata)
+    strCh                                    0x00008b9e   Data          11  mappshow.o(.constdata)
+    k_type_p                                 0x00008bac   Data        2746  mctrlrxin.o(.constdata)
+    k_type_n                                 0x00009666   Data         542  mctrlrxin.o(.constdata)
+    e_type_p                                 0x00009884   Data        1712  mctrlrxin.o(.constdata)
+    e_type_n                                 0x00009f34   Data         542  mctrlrxin.o(.constdata)
+    j_type_p                                 0x0000a152   Data        2204  mctrlrxin.o(.constdata)
+    j_type_n                                 0x0000a9ee   Data         422  mctrlrxin.o(.constdata)
+    t_type_p                                 0x0000ab94   Data         802  mctrlrxin.o(.constdata)
+    t_type_n                                 0x0000aeb6   Data         542  mctrlrxin.o(.constdata)
+    n_type_p                                 0x0000b0d4   Data        2602  mctrlrxin.o(.constdata)
+    n_type_n                                 0x0000bafe   Data         542  mctrlrxin.o(.constdata)
+    s_type_p                                 0x0000bd1c   Data        3538  mctrlrxin.o(.constdata)
+    s_type_n                                 0x0000caee   Data         102  mctrlrxin.o(.constdata)
+    r_type_p                                 0x0000cb54   Data        3538  mctrlrxin.o(.constdata)
+    r_type_n                                 0x0000d926   Data         102  mctrlrxin.o(.constdata)
+    b_type_p                                 0x0000d98c   Data        3542  mctrlrxin.o(.constdata)
+    pt100_p                                  0x0000e762   Data        1322  mctrlrxin.o(.constdata)
+    pt100_n                                  0x0000ec8c   Data         402  mctrlrxin.o(.constdata)
+    ni120_p                                  0x0000ee1e   Data         620  mctrlrxin.o(.constdata)
+    ni120_n                                  0x0000f08a   Data         162  mctrlrxin.o(.constdata)
+    WF48_WF72_lha                            0x0000f12c   Data         242  mctrlrxin.o(.constdata)
+    WF49_WF96_vout                           0x0000f21e   Data         242  mctrlrxin.o(.constdata)
+    WT3_WT7_vout                             0x0000f310   Data         242  mctrlrxin.o(.constdata)
+    ntc_type_p                               0x0000f402   Data         252  mctrlrxin.o(.constdata)
+    ntc_type_n                               0x0000f500   Data         164  mctrlrxin.o(.constdata)
+    ntc_adc_out                              0x0000f5a4   Data         332  mctrlrxin.o(.constdata)
+    tcr_coldtemp_arry                        0x0000f6f0   Data          10  mctrlrxin.o(.constdata)
+    tcr_factor_array                         0x0000f6fa   Data          36  mctrlrxin.o(.constdata)
+    Region$$Table$$Base                      0x0000f7a0   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x0000f7c0   Number         0  anon$$obj.o(Region$$Table)
     SystemCoreClock                          0x20000000   Data           4  system_cms32m67xx.o(.data)
     SystemAPBClock                           0x20000004   Data           4  system_cms32m67xx.o(.data)
     CyclesPerUs                              0x20000008   Data           4  system_cms32m67xx.o(.data)
@@ -1752,20 +1747,19 @@ Image Symbol Table
     LHA2Init                                 0x2000030a   Data           4  mctrlrxin.o(.data)
     LHA_RW_MODE                              0x20000310   Data          16  mctrlrxin.o(.data)
     dtScan                                   0x20000320   Data          10  drvforpanel.o(.bss)
-    gLedBuff                                 0x2000032a   Data           9  drvforpanel.o(.bss)
-    uLedBuff                                 0x20000333   Data          32  drvforpanel.o(.bss)
-    dtSysTime                                0x20000354   Data           9  mappmain.o(.bss)
-    dtMain                                   0x2000035e   Data          26  mappmain.o(.bss)
-    gParcode                                 0x20000378   Data         464  mappcode.o(.bss)
-    gEncryption                              0x20000548   Data          40  mappcode.o(.bss)
-    stMenu                                   0x20000570   Data          52  mappmenu.o(.bss)
-    tShowBit                                 0x200005a4   Data          20  mappshow.o(.bss)
-    dtComm                                   0x200005b8   Data         230  mappcomm.o(.bss)
-    tTestData                                0x200006a0   Data          34  mapptest.o(.bss)
-    tTestPara                                0x200006c4   Data          32  mapptest.o(.bss)
-    tTempPid                                 0x200006e4   Data         224  mcfuncpid.o(.bss)
-    tSubTPid                                 0x200007c4   Data         112  mcfuncpid.o(.bss)
-    tCtrlOutParm                             0x20000834   Data         112  mctrlmain.o(.bss)
+    uLedBuff                                 0x2000032a   Data          32  drvforpanel.o(.bss)
+    dtSysTime                                0x2000034a   Data           9  mappmain.o(.bss)
+    dtMain                                   0x20000354   Data          26  mappmain.o(.bss)
+    gParcode                                 0x20000370   Data         464  mappcode.o(.bss)
+    gEncryption                              0x20000540   Data          40  mappcode.o(.bss)
+    stMenu                                   0x20000568   Data          52  mappmenu.o(.bss)
+    tShowBit                                 0x2000059c   Data          20  mappshow.o(.bss)
+    dtComm                                   0x200005b0   Data         230  mappcomm.o(.bss)
+    tTestData                                0x20000698   Data          34  mapptest.o(.bss)
+    tTestPara                                0x200006bc   Data          32  mapptest.o(.bss)
+    tTempPid                                 0x200006dc   Data         240  mcfuncpid.o(.bss)
+    tSubTPid                                 0x200007cc   Data         120  mcfuncpid.o(.bss)
+    tCtrlOutParm                             0x20000844   Data          96  mctrlmain.o(.bss)
     tTempRamp                                0x200008a4   Data         128  mctrltemp.o(.bss)
     ADCData                                  0x20000924   Data          24  mctrlrxin.o(.bss)
     CALData                                  0x2000093c   Data          16  mctrlrxin.o(.bss)
@@ -1783,316 +1777,313 @@ Memory Map of the image
 
   Image Entry point : 0x000000c5
 
-  Load Region LR_IROM1 (Base: 0x00000000, Size: 0x0000f9f4, Max: 0x00020000, ABSOLUTE, COMPRESSED[0x0000f87c])
+  Load Region LR_IROM1 (Base: 0x00000000, Size: 0x0000fae0, Max: 0x00020000, ABSOLUTE, COMPRESSED[0x0000f968])
 
-    Execution Region ER_IROM1 (Exec base: 0x00000000, Load base: 0x00000000, Size: 0x0000f6d4, Max: 0x00020000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x00000000, Load base: 0x00000000, Size: 0x0000f7c0, Max: 0x00020000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x00000000   0x00000000   0x000000c0   Data   RO           65    RESET               startup_cms32m67xx.o
     0x000000c0   0x000000c0   0x00000004   Data   RO            6    .ARM.__AT_0x000000C0  system_cms32m67xx.o
-    0x000000c4   0x000000c4   0x00000008   Code   RO         2021  * !!!main             c_p.l(__main.o)
-    0x000000cc   0x000000cc   0x0000003c   Code   RO         2208    !!!scatter          c_p.l(__scatter.o)
-    0x00000108   0x00000108   0x0000001c   Code   RO         2210    !!handler_zi        c_p.l(__scatter_zi.o)
-    0x00000124   0x00000124   0x00000002   Code   RO         2073    .ARM.Collect$$libinit$$00000000  c_p.l(libinit.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2087    .ARM.Collect$$libinit$$00000002  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2089    .ARM.Collect$$libinit$$00000004  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2092    .ARM.Collect$$libinit$$0000000A  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2094    .ARM.Collect$$libinit$$0000000C  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2096    .ARM.Collect$$libinit$$0000000E  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2099    .ARM.Collect$$libinit$$00000011  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2101    .ARM.Collect$$libinit$$00000013  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2103    .ARM.Collect$$libinit$$00000015  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2105    .ARM.Collect$$libinit$$00000017  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2107    .ARM.Collect$$libinit$$00000019  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2109    .ARM.Collect$$libinit$$0000001B  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2111    .ARM.Collect$$libinit$$0000001D  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2113    .ARM.Collect$$libinit$$0000001F  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2115    .ARM.Collect$$libinit$$00000021  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2117    .ARM.Collect$$libinit$$00000023  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2119    .ARM.Collect$$libinit$$00000025  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2123    .ARM.Collect$$libinit$$0000002C  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2125    .ARM.Collect$$libinit$$0000002E  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2127    .ARM.Collect$$libinit$$00000030  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000000   Code   RO         2129    .ARM.Collect$$libinit$$00000032  c_p.l(libinit2.o)
-    0x00000126   0x00000126   0x00000002   Code   RO         2130    .ARM.Collect$$libinit$$00000033  c_p.l(libinit2.o)
-    0x00000128   0x00000128   0x00000002   Code   RO         2161    .ARM.Collect$$libshutdown$$00000000  c_p.l(libshutdown.o)
-    0x0000012a   0x0000012a   0x00000000   Code   RO         2187    .ARM.Collect$$libshutdown$$00000002  c_p.l(libshutdown2.o)
-    0x0000012a   0x0000012a   0x00000000   Code   RO         2189    .ARM.Collect$$libshutdown$$00000004  c_p.l(libshutdown2.o)
-    0x0000012a   0x0000012a   0x00000000   Code   RO         2191    .ARM.Collect$$libshutdown$$00000006  c_p.l(libshutdown2.o)
-    0x0000012a   0x0000012a   0x00000000   Code   RO         2194    .ARM.Collect$$libshutdown$$00000009  c_p.l(libshutdown2.o)
-    0x0000012a   0x0000012a   0x00000000   Code   RO         2197    .ARM.Collect$$libshutdown$$0000000C  c_p.l(libshutdown2.o)
-    0x0000012a   0x0000012a   0x00000000   Code   RO         2199    .ARM.Collect$$libshutdown$$0000000E  c_p.l(libshutdown2.o)
-    0x0000012a   0x0000012a   0x00000000   Code   RO         2202    .ARM.Collect$$libshutdown$$00000011  c_p.l(libshutdown2.o)
-    0x0000012a   0x0000012a   0x00000002   Code   RO         2203    .ARM.Collect$$libshutdown$$00000012  c_p.l(libshutdown2.o)
-    0x0000012c   0x0000012c   0x00000000   Code   RO         2036    .ARM.Collect$$rtentry$$00000000  c_p.l(__rtentry.o)
-    0x0000012c   0x0000012c   0x00000000   Code   RO         2043    .ARM.Collect$$rtentry$$00000002  c_p.l(__rtentry2.o)
-    0x0000012c   0x0000012c   0x00000006   Code   RO         2055    .ARM.Collect$$rtentry$$00000004  c_p.l(__rtentry4.o)
-    0x00000132   0x00000132   0x00000000   Code   RO         2045    .ARM.Collect$$rtentry$$00000009  c_p.l(__rtentry2.o)
-    0x00000132   0x00000132   0x00000004   Code   RO         2046    .ARM.Collect$$rtentry$$0000000A  c_p.l(__rtentry2.o)
-    0x00000136   0x00000136   0x00000000   Code   RO         2048    .ARM.Collect$$rtentry$$0000000C  c_p.l(__rtentry2.o)
-    0x00000136   0x00000136   0x00000008   Code   RO         2049    .ARM.Collect$$rtentry$$0000000D  c_p.l(__rtentry2.o)
-    0x0000013e   0x0000013e   0x00000002   Code   RO         2078    .ARM.Collect$$rtexit$$00000000  c_p.l(rtexit.o)
-    0x00000140   0x00000140   0x00000000   Code   RO         2134    .ARM.Collect$$rtexit$$00000002  c_p.l(rtexit2.o)
-    0x00000140   0x00000140   0x00000004   Code   RO         2135    .ARM.Collect$$rtexit$$00000003  c_p.l(rtexit2.o)
-    0x00000144   0x00000144   0x00000006   Code   RO         2136    .ARM.Collect$$rtexit$$00000004  c_p.l(rtexit2.o)
+    0x000000c4   0x000000c4   0x00000008   Code   RO         2014  * !!!main             c_p.l(__main.o)
+    0x000000cc   0x000000cc   0x0000003c   Code   RO         2201    !!!scatter          c_p.l(__scatter.o)
+    0x00000108   0x00000108   0x0000001c   Code   RO         2203    !!handler_zi        c_p.l(__scatter_zi.o)
+    0x00000124   0x00000124   0x00000002   Code   RO         2066    .ARM.Collect$$libinit$$00000000  c_p.l(libinit.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2080    .ARM.Collect$$libinit$$00000002  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2082    .ARM.Collect$$libinit$$00000004  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2085    .ARM.Collect$$libinit$$0000000A  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2087    .ARM.Collect$$libinit$$0000000C  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2089    .ARM.Collect$$libinit$$0000000E  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2092    .ARM.Collect$$libinit$$00000011  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2094    .ARM.Collect$$libinit$$00000013  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2096    .ARM.Collect$$libinit$$00000015  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2098    .ARM.Collect$$libinit$$00000017  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2100    .ARM.Collect$$libinit$$00000019  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2102    .ARM.Collect$$libinit$$0000001B  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2104    .ARM.Collect$$libinit$$0000001D  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2106    .ARM.Collect$$libinit$$0000001F  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2108    .ARM.Collect$$libinit$$00000021  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2110    .ARM.Collect$$libinit$$00000023  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2112    .ARM.Collect$$libinit$$00000025  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2116    .ARM.Collect$$libinit$$0000002C  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2118    .ARM.Collect$$libinit$$0000002E  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2120    .ARM.Collect$$libinit$$00000030  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000000   Code   RO         2122    .ARM.Collect$$libinit$$00000032  c_p.l(libinit2.o)
+    0x00000126   0x00000126   0x00000002   Code   RO         2123    .ARM.Collect$$libinit$$00000033  c_p.l(libinit2.o)
+    0x00000128   0x00000128   0x00000002   Code   RO         2154    .ARM.Collect$$libshutdown$$00000000  c_p.l(libshutdown.o)
+    0x0000012a   0x0000012a   0x00000000   Code   RO         2180    .ARM.Collect$$libshutdown$$00000002  c_p.l(libshutdown2.o)
+    0x0000012a   0x0000012a   0x00000000   Code   RO         2182    .ARM.Collect$$libshutdown$$00000004  c_p.l(libshutdown2.o)
+    0x0000012a   0x0000012a   0x00000000   Code   RO         2184    .ARM.Collect$$libshutdown$$00000006  c_p.l(libshutdown2.o)
+    0x0000012a   0x0000012a   0x00000000   Code   RO         2187    .ARM.Collect$$libshutdown$$00000009  c_p.l(libshutdown2.o)
+    0x0000012a   0x0000012a   0x00000000   Code   RO         2190    .ARM.Collect$$libshutdown$$0000000C  c_p.l(libshutdown2.o)
+    0x0000012a   0x0000012a   0x00000000   Code   RO         2192    .ARM.Collect$$libshutdown$$0000000E  c_p.l(libshutdown2.o)
+    0x0000012a   0x0000012a   0x00000000   Code   RO         2195    .ARM.Collect$$libshutdown$$00000011  c_p.l(libshutdown2.o)
+    0x0000012a   0x0000012a   0x00000002   Code   RO         2196    .ARM.Collect$$libshutdown$$00000012  c_p.l(libshutdown2.o)
+    0x0000012c   0x0000012c   0x00000000   Code   RO         2029    .ARM.Collect$$rtentry$$00000000  c_p.l(__rtentry.o)
+    0x0000012c   0x0000012c   0x00000000   Code   RO         2036    .ARM.Collect$$rtentry$$00000002  c_p.l(__rtentry2.o)
+    0x0000012c   0x0000012c   0x00000006   Code   RO         2048    .ARM.Collect$$rtentry$$00000004  c_p.l(__rtentry4.o)
+    0x00000132   0x00000132   0x00000000   Code   RO         2038    .ARM.Collect$$rtentry$$00000009  c_p.l(__rtentry2.o)
+    0x00000132   0x00000132   0x00000004   Code   RO         2039    .ARM.Collect$$rtentry$$0000000A  c_p.l(__rtentry2.o)
+    0x00000136   0x00000136   0x00000000   Code   RO         2041    .ARM.Collect$$rtentry$$0000000C  c_p.l(__rtentry2.o)
+    0x00000136   0x00000136   0x00000008   Code   RO         2042    .ARM.Collect$$rtentry$$0000000D  c_p.l(__rtentry2.o)
+    0x0000013e   0x0000013e   0x00000002   Code   RO         2071    .ARM.Collect$$rtexit$$00000000  c_p.l(rtexit.o)
+    0x00000140   0x00000140   0x00000000   Code   RO         2127    .ARM.Collect$$rtexit$$00000002  c_p.l(rtexit2.o)
+    0x00000140   0x00000140   0x00000004   Code   RO         2128    .ARM.Collect$$rtexit$$00000003  c_p.l(rtexit2.o)
+    0x00000144   0x00000144   0x00000006   Code   RO         2129    .ARM.Collect$$rtexit$$00000004  c_p.l(rtexit2.o)
     0x0000014a   0x0000014a   0x00000002   PAD
     0x0000014c   0x0000014c   0x0000003c   Code   RO           66    .text               startup_cms32m67xx.o
-    0x00000188   0x00000188   0x0000015a   Code   RO         2015    .text               c_p.l(aeabi_sdiv.o)
-    0x000002e2   0x000002e2   0x00000006   Code   RO         2019    .text               c_p.l(heapauxi.o)
-    0x000002e8   0x000002e8   0x00000358   Code   RO         2023    .text               fz_ps.l(daddsub.o)
-    0x00000640   0x00000640   0x00000448   Code   RO         2025    .text               fz_ps.l(ddiv.o)
-    0x00000a88   0x00000a88   0x0000006c   Code   RO         2028    .text               fz_ps.l(dfixi.o)
-    0x00000af4   0x00000af4   0x00000048   Code   RO         2030    .text               fz_ps.l(dfixui.o)
-    0x00000b3c   0x00000b3c   0x00000058   Code   RO         2032    .text               fz_ps.l(dflti.o)
-    0x00000b94   0x00000b94   0x00000248   Code   RO         2034    .text               fz_ps.l(dmul.o)
-    0x00000ddc   0x00000ddc   0x0000003e   Code   RO         2059    .text               c_p.l(sys_stackheap_outer.o)
-    0x00000e1a   0x00000e1a   0x00000010   Code   RO         2062    .text               c_p.l(exit.o)
+    0x00000188   0x00000188   0x0000015a   Code   RO         2008    .text               c_p.l(aeabi_sdiv.o)
+    0x000002e2   0x000002e2   0x00000006   Code   RO         2012    .text               c_p.l(heapauxi.o)
+    0x000002e8   0x000002e8   0x00000358   Code   RO         2016    .text               fz_ps.l(daddsub.o)
+    0x00000640   0x00000640   0x00000448   Code   RO         2018    .text               fz_ps.l(ddiv.o)
+    0x00000a88   0x00000a88   0x0000006c   Code   RO         2021    .text               fz_ps.l(dfixi.o)
+    0x00000af4   0x00000af4   0x00000048   Code   RO         2023    .text               fz_ps.l(dfixui.o)
+    0x00000b3c   0x00000b3c   0x00000058   Code   RO         2025    .text               fz_ps.l(dflti.o)
+    0x00000b94   0x00000b94   0x00000248   Code   RO         2027    .text               fz_ps.l(dmul.o)
+    0x00000ddc   0x00000ddc   0x0000003e   Code   RO         2052    .text               c_p.l(sys_stackheap_outer.o)
+    0x00000e1a   0x00000e1a   0x00000010   Code   RO         2055    .text               c_p.l(exit.o)
     0x00000e2a   0x00000e2a   0x00000002   PAD
-    0x00000e2c   0x00000e2c   0x00000008   Code   RO         2074    .text               c_p.l(libspace.o)
-    0x00000e34   0x00000e34   0x0000000c   Code   RO         2131    .text               c_p.l(sys_exit.o)
-    0x00000e40   0x00000e40   0x00000002   Code   RO         2150    .text               c_p.l(use_no_semi.o)
-    0x00000e42   0x00000e42   0x00000000   Code   RO         2152    .text               c_p.l(indicate_semi.o)
-    0x00000e42   0x00000e42   0x00000056   Code   RO         2206    .text               c_p.l(__dczerorl2.o)
+    0x00000e2c   0x00000e2c   0x00000008   Code   RO         2067    .text               c_p.l(libspace.o)
+    0x00000e34   0x00000e34   0x0000000c   Code   RO         2124    .text               c_p.l(sys_exit.o)
+    0x00000e40   0x00000e40   0x00000002   Code   RO         2143    .text               c_p.l(use_no_semi.o)
+    0x00000e42   0x00000e42   0x00000000   Code   RO         2145    .text               c_p.l(indicate_semi.o)
+    0x00000e42   0x00000e42   0x00000056   Code   RO         2199    .text               c_p.l(__dczerorl2.o)
     0x00000e98   0x00000e98   0x0000003c   Code   RO           72    i.ADCConfiguration  drvforadc.o
-    0x00000ed4   0x00000ed4   0x00000018   Code   RO         1661    i.ADCPanelUpdate    mctrlrxin.o
+    0x00000ed4   0x00000ed4   0x00000018   Code   RO         1654    i.ADCPanelUpdate    mctrlrxin.o
     0x00000eec   0x00000eec   0x00000010   Code   RO           73    i.ADC_GetResult     drvforadc.o
     0x00000efc   0x00000efc   0x0000001c   Code   RO           74    i.ADC_Start         drvforadc.o
     0x00000f18   0x00000f18   0x00000098   Code   RO          111    i.CCPConfiguration  drvforccp.o
     0x00000fb0   0x00000fb0   0x00000098   Code   RO            3    i.CLK_GetHocoFreq   system_cms32m67xx.o
     0x00001048   0x00001048   0x00000044   Code   RO         1207    i.CalcCRCChksum     mappcomm.o
-    0x0000108c   0x0000108c   0x00000058   Code   RO         1662    i.CalcColdTemp      mctrlrxin.o
-    0x000010e4   0x000010e4   0x000002f4   Code   RO         1525    i.CalcCoolTmpOutput  mctrlmain.o
-    0x000013d8   0x000013d8   0x000002f4   Code   RO         1526    i.CalcHeatTmpOutput  mctrlmain.o
-    0x000016cc   0x000016cc   0x00000248   Code   RO         1663    i.CalcLHAxData      mctrlrxin.o
-    0x00001914   0x00001914   0x00000028   Code   RO         1208    i.CalcLRCChksum     mappcomm.o
-    0x0000193c   0x0000193c   0x00000062   Code   RO         1418    i.CalcPidFunc       mcfuncpid.o
-    0x0000199e   0x0000199e   0x00000002   PAD
-    0x000019a0   0x000019a0   0x00000104   Code   RO         1419    i.CalcPidPar1       mcfuncpid.o
-    0x00001aa4   0x00001aa4   0x00000104   Code   RO         1420    i.CalcPidPar2       mcfuncpid.o
-    0x00001ba8   0x00001ba8   0x00000104   Code   RO         1421    i.CalcPidPar3       mcfuncpid.o
-    0x00001cac   0x00001cac   0x00000022   Code   RO         1665    i.CalcPoint         mctrlrxin.o
-    0x00001cce   0x00001cce   0x000000c2   Code   RO         1611    i.CalcTempRamp      mctrltemp.o
-    0x00001d90   0x00001d90   0x00000028   Code   RO         1666    i.CalcTempValue     mctrlrxin.o
-    0x00001db8   0x00001db8   0x000000c8   Code   RO         1667    i.Calc_RTD_Panel    mctrlrxin.o
-    0x00001e80   0x00001e80   0x00000068   Code   RO         1668    i.Calc_TC_Panel     mctrlrxin.o
-    0x00001ee8   0x00001ee8   0x00000024   Code   RO         1669    i.CheckColdTemp     mctrlrxin.o
-    0x00001f0c   0x00001f0c   0x00000144   Code   RO         1670    i.CheckLHAPanel     mctrlrxin.o
-    0x00002050   0x00002050   0x000000d4   Code   RO         1672    i.CheckWKxxInitPanel  mctrlrxin.o
-    0x00002124   0x00002124   0x000000c0   Code   RO         1080    i.DispErrorCode     mappshow.o
-    0x000021e4   0x000021e4   0x0000006c   Code   RO         1082    i.DispMenuEnd       mappshow.o
-    0x00002250   0x00002250   0x000000b4   Code   RO         1083    i.DispMenuFunc      mappshow.o
-    0x00002304   0x00002304   0x00000080   Code   RO         1085    i.DispMenuNum2      mappshow.o
-    0x00002384   0x00002384   0x00000028   Code   RO         1086    i.DispMenuOff1      mappshow.o
-    0x000023ac   0x000023ac   0x00000028   Code   RO         1087    i.DispMenuOff2      mappshow.o
-    0x000023d4   0x000023d4   0x00000094   Code   RO         1088    i.DispMenuPswd      mappshow.o
-    0x00002468   0x00002468   0x00000084   Code   RO         1089    i.DispShowFrc1      mappshow.o
-    0x000024ec   0x000024ec   0x00000084   Code   RO         1090    i.DispShowFrc2      mappshow.o
-    0x00002570   0x00002570   0x0000009c   Code   RO         1091    i.DispShowNum1      mappshow.o
-    0x0000260c   0x0000260c   0x0000009c   Code   RO         1092    i.DispShowNum2      mappshow.o
-    0x000026a8   0x000026a8   0x00000028   Code   RO         1209    i.Do485Time10MS     mappcomm.o
-    0x000026d0   0x000026d0   0x00000002   Code   RO         1093    i.DoLedBitScan      mappshow.o
-    0x000026d2   0x000026d2   0x00000002   PAD
-    0x000026d4   0x000026d4   0x000001e8   Code   RO          250    i.DoLedKeyScan      drvforpanel.o
-    0x000028bc   0x000028bc   0x00000300   Code   RO         1527    i.DoMainCtrlFunx    mctrlmain.o
-    0x00002bbc   0x00002bbc   0x0000001c   Code   RO         1528    i.DoMainCtrlLoop    mctrlmain.o
-    0x00002bd8   0x00002bd8   0x00000090   Code   RO         1210    i.DoModbusAscciiCmd  mappcomm.o
-    0x00002c68   0x00002c68   0x00000090   Code   RO         1211    i.DoModbusRTUCmd    mappcomm.o
-    0x00002cf8   0x00002cf8   0x000002e0   Code   RO         1212    i.DoModbusScan      mappcomm.o
-    0x00002fd8   0x00002fd8   0x00000504   Code   RO         1213    i.DoReadnRegister1  mappcomm.o
-    0x000034dc   0x000034dc   0x00000460   Code   RO         1214    i.DoReadnRegister2  mappcomm.o
-    0x0000393c   0x0000393c   0x00000100   Code   RO          621    i.DoSave1FromComm   mappmenu.o
-    0x00003a3c   0x00003a3c   0x0000014c   Code   RO          622    i.DoSavenFromComm   mappmenu.o
-    0x00003b88   0x00003b88   0x00000030   Code   RO         1215    i.DoSendData        mappcomm.o
-    0x00003bb8   0x00003bb8   0x000002dc   Code   RO         1989    i.DoWarnAutoReset   mctrlwarn.o
-    0x00003e94   0x00003e94   0x000002a0   Code   RO         1216    i.DoWrite1Register1  mappcomm.o
-    0x00004134   0x00004134   0x000002d8   Code   RO         1217    i.DoWrite1Register2  mappcomm.o
-    0x0000440c   0x0000440c   0x00000158   Code   RO         1218    i.DoWritenRegister1  mappcomm.o
-    0x00004564   0x00004564   0x00000124   Code   RO         1219    i.DoWritenRegister2  mappcomm.o
-    0x00004688   0x00004688   0x00000070   Code   RO         1673    i.DoubleLHA_Init    mctrlrxin.o
-    0x000046f8   0x000046f8   0x00000040   Code   RO          131    i.FMC_ErasePage     drvforfmc.o
-    0x00004738   0x00004738   0x0000004c   Code   RO          132    i.FMC_Program       drvforfmc.o
-    0x00004784   0x00004784   0x000000c8   Code   RO          169    i.GPIOConfiguration  drvforgpio.o
-    0x0000484c   0x0000484c   0x00000018   Code   RO          170    i.GPIOResetOutput   drvforgpio.o
-    0x00004864   0x00004864   0x0000001a   Code   RO         1220    i.GetASCiiByte      mappcomm.o
-    0x0000487e   0x0000487e   0x00000016   Code   RO         1221    i.GetASCiiCode      mappcomm.o
-    0x00004894   0x00004894   0x00000014   Code   RO         1222    i.GetASCiiData      mappcomm.o
-    0x000048a8   0x000048a8   0x00000032   Code   RO         1223    i.GetASCiiWord      mappcomm.o
-    0x000048da   0x000048da   0x00000002   PAD
-    0x000048dc   0x000048dc   0x00000014   Code   RO          504    i.GetDotBitno       mappcode.o
-    0x000048f0   0x000048f0   0x00000010   Code   RO          382    i.GetErrorCode      mappmain.o
-    0x00004900   0x00004900   0x00000018   Code   RO          506    i.GetIfRWFlag       mappcode.o
-    0x00004918   0x00004918   0x00000022   Code   RO         1674    i.GetLHAFSR         mctrlrxin.o
-    0x0000493a   0x0000493a   0x00000022   Code   RO         1675    i.GetLHAMUX         mctrlrxin.o
-    0x0000495c   0x0000495c   0x00000014   Code   RO          507    i.GetMaxPara        mappcode.o
-    0x00004970   0x00004970   0x00000084   Code   RO          508    i.GetMenuIndex      mappcode.o
-    0x000049f4   0x000049f4   0x00000014   Code   RO          509    i.GetMinPara        mappcode.o
-    0x00004a08   0x00004a08   0x0000001c   Code   RO          251    i.GetMsgIfKeyIn     drvforpanel.o
-    0x00004a24   0x00004a24   0x0000000c   Code   RO          252    i.GetMsgKeyCnt      drvforpanel.o
-    0x00004a30   0x00004a30   0x0000000c   Code   RO          253    i.GetMsgKeyData     drvforpanel.o
-    0x00004a3c   0x00004a3c   0x00000010   Code   RO         1529    i.GetOutputFlag     mctrlmain.o
-    0x00004a4c   0x00004a4c   0x0000002c   Code   RO          623    i.GetParaChkSum     mappmenu.o
-    0x00004a78   0x00004a78   0x000000fc   Code   RO         1422    i.InitPidParm       mcfuncpid.o
-    0x00004b74   0x00004b74   0x000000dc   Code   RO         1612    i.InitTempRamp      mctrltemp.o
-    0x00004c50   0x00004c50   0x00000024   Code   RO         1613    i.InitTempRampParm  mctrltemp.o
-    0x00004c74   0x00004c74   0x00000024   Code   RO         1678    i.LHA7918_CAL       mctrlrxin.o
-    0x00004c98   0x00004c98   0x00000058   Code   RO         1679    i.LHA7918_Init      mctrlrxin.o
-    0x00004cf0   0x00004cf0   0x00000034   Code   RO         1680    i.LHA7918_Read      mctrlrxin.o
-    0x00004d24   0x00004d24   0x000000ae   Code   RO         1681    i.LHA_RW_MODE1      mctrlrxin.o
-    0x00004dd2   0x00004dd2   0x00000116   Code   RO         1682    i.LHA_RW_MODE2      mctrlrxin.o
-    0x00004ee8   0x00004ee8   0x0000017c   Code   RO         1683    i.LHA_RW_MODE3      mctrlrxin.o
-    0x00005064   0x00005064   0x000001e2   Code   RO         1684    i.LHA_RW_MODE4      mctrlrxin.o
-    0x00005246   0x00005246   0x00000002   PAD
-    0x00005248   0x00005248   0x00000068   Code   RO          332    i.LHA_WR_Data       drvforlha.o
-    0x000052b0   0x000052b0   0x00000010   Code   RO          333    i.LHA_WR_Delay      drvforlha.o
-    0x000052c0   0x000052c0   0x00000028   Code   RO         1685    i.LHA_ZERO_OFFSET   mctrlrxin.o
-    0x000052e8   0x000052e8   0x00000144   Code   RO         1686    i.LHAxDataFLT       mctrlrxin.o
-    0x0000542c   0x0000542c   0x00000020   Code   RO          195    i.LVDConfiguration  drvformain.o
-    0x0000544c   0x0000544c   0x00000008   Code   RO          383    i.LVI_IRQHandler    mappmain.o
-    0x00005454   0x00005454   0x0000010c   Code   RO         1687    i.LookupTableMethod  mctrlrxin.o
-    0x00005560   0x00005560   0x0000003c   Code   RO         1688    i.MCUADC_LB         mctrlrxin.o
-    0x0000559c   0x0000559c   0x00000044   Code   RO         1689    i.MCUADC_Read       mctrlrxin.o
-    0x000055e0   0x000055e0   0x00000074   Code   RO          624    i.MappMainMenu      mappmenu.o
-    0x00005654   0x00005654   0x00000290   Code   RO          625    i.MappMenu100MS     mappmenu.o
-    0x000058e4   0x000058e4   0x0000002c   Code   RO          626    i.MappMenu_Init     mappmenu.o
-    0x00005910   0x00005910   0x000003b8   Code   RO          384    i.MappPowerOn       mappmain.o
-    0x00005cc8   0x00005cc8   0x0000005c   Code   RO          385    i.MappTimeCnt       mappmain.o
-    0x00005d24   0x00005d24   0x0000001c   Code   RO         1225    i.MappUxComTime     mappcomm.o
-    0x00005d40   0x00005d40   0x000000ac   Code   RO          627    i.MenuTime1000MS    mappmenu.o
-    0x00005dec   0x00005dec   0x000003d8   Code   RO          628    i.Menu_MainFunc     mappmenu.o
-    0x000061c4   0x000061c4   0x00000144   Code   RO          629    i.Menu_MainPswd     mappmenu.o
-    0x00006308   0x00006308   0x000002f0   Code   RO          630    i.Menu_MainShow     mappmenu.o
-    0x000065f8   0x000065f8   0x00000228   Code   RO          631    i.Menu_SubFunc      mappmenu.o
-    0x00006820   0x00006820   0x00000020   Code   RO          196    i.NVICConfiguration  drvformain.o
-    0x00006840   0x00006840   0x00000014   Code   RO          197    i.NVIC_EnableIRQ    drvformain.o
-    0x00006854   0x00006854   0x00000078   Code   RO          198    i.NVIC_SetPriority  drvformain.o
-    0x000068cc   0x000068cc   0x00000064   Code   RO         1690    i.NegatTableAddr    mctrlrxin.o
-    0x00006930   0x00006930   0x00000010   Code   RO         1691    i.NegatTableLen     mctrlrxin.o
-    0x00006940   0x00006940   0x00000014   Code   RO          334    i.PDCS1_PUCS2       drvforlha.o
-    0x00006954   0x00006954   0x00000014   Code   RO          335    i.PUCS1_PDCS2       drvforlha.o
-    0x00006968   0x00006968   0x0000006c   Code   RO         1692    i.PostTableAddr     mctrlrxin.o
-    0x000069d4   0x000069d4   0x00000010   Code   RO         1693    i.PostTableLen      mctrlrxin.o
-    0x000069e4   0x000069e4   0x0000009c   Code   RO          632    i.PreKeyCheck       mappmenu.o
-    0x00006a80   0x00006a80   0x00000028   Code   RO          513    i.ReadCodeAtRom0    mappcode.o
-    0x00006aa8   0x00006aa8   0x00000028   Code   RO          514    i.ReadCodeAtRom1    mappcode.o
-    0x00006ad0   0x00006ad0   0x0000008c   Code   RO         1694    i.ReadTCxV2         mctrlrxin.o
-    0x00006b5c   0x00006b5c   0x00000084   Code   RO         1695    i.RunDoubleLHA      mctrlrxin.o
-    0x00006be0   0x00006be0   0x00000030   Code   RO         1696    i.RunSingleLHA      mctrlrxin.o
-    0x00006c10   0x00006c10   0x00000010   Code   RO          255    i.SPI_Delay         drvforpanel.o
-    0x00006c20   0x00006c20   0x00000034   Code   RO          199    i.SYSConfiguration  drvformain.o
-    0x00006c54   0x00006c54   0x0000001c   Code   RO          515    i.SaveCHIPID1Code   mappcode.o
-    0x00006c70   0x00006c70   0x0000001c   Code   RO          516    i.SaveCodeAtRom0    mappcode.o
-    0x00006c8c   0x00006c8c   0x0000001c   Code   RO          517    i.SaveCodeAtRom1    mappcode.o
-    0x00006ca8   0x00006ca8   0x00000024   Code   RO          633    i.SaveParaToRom     mappmenu.o
-    0x00006ccc   0x00006ccc   0x00000010   Code   RO         1094    i.SetAlamFlag       mappshow.o
-    0x00006cdc   0x00006cdc   0x00000008   Code   RO          634    i.SetCascadeSwon    mappmenu.o
-    0x00006ce4   0x00006ce4   0x00000034   Code   RO          518    i.SetCodeDefault    mappcode.o
-    0x00006d18   0x00006d18   0x00000144   Code   RO          635    i.SetCodeInitial    mappmenu.o
-    0x00006e5c   0x00006e5c   0x00000002   Code   RO          636    i.SetCommAddr       mappmenu.o
-    0x00006e5e   0x00006e5e   0x00000002   PAD
-    0x00006e60   0x00006e60   0x000000d8   Code   RO         1226    i.SetCommBaudrate   mappcomm.o
-    0x00006f38   0x00006f38   0x00000008   Code   RO          637    i.SetCommFormat     mappmenu.o
-    0x00006f40   0x00006f40   0x00000002   Code   RO          638    i.SetCommMode       mappmenu.o
-    0x00006f42   0x00006f42   0x00000008   Code   RO          639    i.SetCommSpeed      mappmenu.o
-    0x00006f4a   0x00006f4a   0x00000002   Code   RO          640    i.SetCommTimer      mappmenu.o
-    0x00006f4c   0x00006f4c   0x00000064   Code   RO         1227    i.SetCommXXFormat   mappcomm.o
-    0x00006fb0   0x00006fb0   0x00000008   Code   RO          641    i.SetControlMode    mappmenu.o
-    0x00006fb8   0x00006fb8   0x00000014   Code   RO          642    i.SetCoolAccRate    mappmenu.o
-    0x00006fcc   0x00006fcc   0x00000002   Code   RO          643    i.SetCoolAnlgErr    mappmenu.o
-    0x00006fce   0x00006fce   0x00000002   Code   RO          644    i.SetCoolAnlgMax    mappmenu.o
-    0x00006fd0   0x00006fd0   0x00000002   Code   RO          645    i.SetCoolAnlgMin    mappmenu.o
-    0x00006fd2   0x00006fd2   0x00000002   PAD
-    0x00006fd4   0x00006fd4   0x00000014   Code   RO          646    i.SetCoolDecRate    mappmenu.o
-    0x00006fe8   0x00006fe8   0x00000108   Code   RO          647    i.SetCoolOutput     mappmenu.o
-    0x000070f0   0x000070f0   0x00000054   Code   RO          648    i.SetCoolPeriod     mappmenu.o
-    0x00007144   0x00007144   0x00000002   Code   RO          649    i.SetCscdT2Limit    mappmenu.o
-    0x00007146   0x00007146   0x00000002   PAD
-    0x00007148   0x00007148   0x00000038   Code   RO          650    i.SetCtrlMethod     mappmenu.o
-    0x00007180   0x00007180   0x00000088   Code   RO          651    i.SetCtrlStyle      mappmenu.o
-    0x00007208   0x00007208   0x00000014   Code   RO          652    i.SetDnErrWarn      mappmenu.o
-    0x0000721c   0x0000721c   0x00000002   Code   RO          653    i.SetDnLmtWarn      mappmenu.o
-    0x0000721e   0x0000721e   0x00000002   Code   RO          654    i.SetErrCorrectedV  mappmenu.o
-    0x00007220   0x00007220   0x00000210   Code   RO          387    i.SetErrorCode      mappmain.o
-    0x00007430   0x00007430   0x00000014   Code   RO          655    i.SetHeatAccRate    mappmenu.o
-    0x00007444   0x00007444   0x00000002   Code   RO          656    i.SetHeatAnlgErr    mappmenu.o
-    0x00007446   0x00007446   0x00000002   Code   RO          657    i.SetHeatAnlgMax    mappmenu.o
-    0x00007448   0x00007448   0x00000002   Code   RO          658    i.SetHeatAnlgMin    mappmenu.o
-    0x0000744a   0x0000744a   0x00000002   Code   RO          659    i.SetHeatCoolErr    mappmenu.o
-    0x0000744c   0x0000744c   0x00000014   Code   RO          660    i.SetHeatDecRate    mappmenu.o
-    0x00007460   0x00007460   0x00000108   Code   RO          661    i.SetHeatOutput     mappmenu.o
-    0x00007568   0x00007568   0x00000054   Code   RO          662    i.SetHeatPeriod     mappmenu.o
-    0x000075bc   0x000075bc   0x00000002   Code   RO          663    i.SetInnerTemp      mappmenu.o
-    0x000075be   0x000075be   0x00000002   Code   RO          664    i.SetInnerTemp2     mappmenu.o
-    0x000075c0   0x000075c0   0x00000002   Code   RO          665    i.SetMnVertion      mappmenu.o
-    0x000075c2   0x000075c2   0x00000002   PAD
-    0x000075c4   0x000075c4   0x00000030   Code   RO         1697    i.SetModeSelect     mctrlrxin.o
-    0x000075f4   0x000075f4   0x00000010   Code   RO         1095    i.SetOutpFlag       mappshow.o
-    0x00007604   0x00007604   0x00000020   Code   RO         1530    i.SetOutpTmpToRef   mctrlmain.o
-    0x00007624   0x00007624   0x000000d8   Code   RO         1531    i.SetOutputSwitch   mctrlmain.o
-    0x000076fc   0x000076fc   0x00000060   Code   RO         1487    i.SetOutxDACxV      mctrloutp.o
-    0x0000775c   0x0000775c   0x00000060   Code   RO         1488    i.SetOutxDC12V      mctrloutp.o
-    0x000077bc   0x000077bc   0x0000007c   Code   RO         1489    i.SetOutxRelay      mctrloutp.o
-    0x00007838   0x00007838   0x00000050   Code   RO          666    i.SetParaDefault    mappmenu.o
-    0x00007888   0x00007888   0x000000c0   Code   RO          667    i.SetParameterCode  mappmenu.o
-    0x00007948   0x00007948   0x00000028   Code   RO          668    i.SetRstDefault     mappmenu.o
-    0x00007970   0x00007970   0x00000090   Code   RO         1532    i.SetRxINTmpToFed   mctrlmain.o
-    0x00007a00   0x00007a00   0x00000078   Code   RO         1533    i.SetRxINTmpToSub   mctrlmain.o
-    0x00007a78   0x00007a78   0x0000028c   Code   RO          669    i.SetSensorType     mappmenu.o
-    0x00007d04   0x00007d04   0x00000002   Code   RO          670    i.SetSwVertion      mappmenu.o
-    0x00007d06   0x00007d06   0x00000002   PAD
-    0x00007d08   0x00007d08   0x00000010   Code   RO         1096    i.SetTempFlag       mappshow.o
-    0x00007d18   0x00007d18   0x00000010   Code   RO         1614    i.SetTempToFed      mctrltemp.o
-    0x00007d28   0x00007d28   0x00000038   Code   RO         1615    i.SetTempToRef      mctrltemp.o
-    0x00007d60   0x00007d60   0x00000002   Code   RO          671    i.SetTemperatxUnit  mappmenu.o
-    0x00007d62   0x00007d62   0x00000002   PAD
-    0x00007d64   0x00007d64   0x0000017c   Code   RO          672    i.SetTmpDnLimit     mappmenu.o
-    0x00007ee0   0x00007ee0   0x00000002   Code   RO          673    i.SetTmpSetLock     mappmenu.o
-    0x00007ee2   0x00007ee2   0x00000002   PAD
-    0x00007ee4   0x00007ee4   0x0000017c   Code   RO          674    i.SetTmpUpLimit     mappmenu.o
-    0x00008060   0x00008060   0x0000003c   Code   RO         1990    i.SetUpDnErrWarn    mctrlwarn.o
-    0x0000809c   0x0000809c   0x00000014   Code   RO          675    i.SetUpErrWarn      mappmenu.o
-    0x000080b0   0x000080b0   0x00000002   Code   RO          676    i.SetUpLmtWarn      mappmenu.o
-    0x000080b2   0x000080b2   0x00000002   PAD
-    0x000080b4   0x000080b4   0x00000060   Code   RO          337    i.SetWKxxMode       drvforlha.o
-    0x00008114   0x00008114   0x00000002   Code   RO          677    i.SetWarnReset      mappmenu.o
-    0x00008116   0x00008116   0x00000002   Code   RO          678    i.SetWarnSwitch     mappmenu.o
-    0x00008118   0x00008118   0x00000002   Code   RO          679    i.SetXRunSwitch     mappmenu.o
-    0x0000811a   0x0000811a   0x00000008   Code   RO          680    i.SetqPID01Kd       mappmenu.o
-    0x00008122   0x00008122   0x00000008   Code   RO          681    i.SetqPID01Ki       mappmenu.o
-    0x0000812a   0x0000812a   0x00000008   Code   RO          682    i.SetqPID01Kp       mappmenu.o
-    0x00008132   0x00008132   0x00000008   Code   RO          683    i.SetqPID02Kd       mappmenu.o
-    0x0000813a   0x0000813a   0x00000008   Code   RO          684    i.SetqPID02Ki       mappmenu.o
-    0x00008142   0x00008142   0x00000008   Code   RO          685    i.SetqPID02Kp       mappmenu.o
-    0x0000814a   0x0000814a   0x00000008   Code   RO          686    i.SetqPID11Kd       mappmenu.o
-    0x00008152   0x00008152   0x00000008   Code   RO          687    i.SetqPID11Ki       mappmenu.o
-    0x0000815a   0x0000815a   0x00000008   Code   RO          688    i.SetqPID11Kp       mappmenu.o
-    0x00008162   0x00008162   0x00000002   PAD
-    0x00008164   0x00008164   0x00000010   Code   RO          388    i.SysTick_Handler   mappmain.o
-    0x00008174   0x00008174   0x00000094   Code   RO            5    i.SystemInit        system_cms32m67xx.o
-    0x00008208   0x00008208   0x0000000c   Code   RO         1699    i.T1TempValue       mctrlrxin.o
-    0x00008214   0x00008214   0x00000010   Code   RO         1700    i.T2TempValue       mctrlrxin.o
-    0x00008224   0x00008224   0x0000000c   Code   RO         1701    i.T3TempValue       mctrlrxin.o
-    0x00008230   0x00008230   0x00000010   Code   RO         1702    i.T4TempValue       mctrlrxin.o
-    0x00008240   0x00008240   0x000001c8   Code   RO         1534    i.TIMER0_IRQHandler  mctrlmain.o
-    0x00008408   0x00008408   0x00000044   Code   RO          200    i.TMRConfiguration  drvformain.o
-    0x0000844c   0x0000844c   0x00000108   Code   RO         1703    i.TcrCorrectFactor  mctrlrxin.o
-    0x00008554   0x00008554   0x00000094   Code   RO         1228    i.UART0_IRQHandler  mappcomm.o
-    0x000085e8   0x000085e8   0x00000024   Code   RO          312    i.UARTConfiguration  drvforuart.o
-    0x0000860c   0x0000860c   0x00000034   Code   RO         1705    i.Write_LHA_Default  mctrlrxin.o
-    0x00008640   0x00008640   0x0000001c   Code   RO           35    i.__ARM_common_switch8  system_cms32m67xx.o
-    0x0000865c   0x0000865c   0x000000e4   Code   RO          256    i.drvLightLed       drvforpanel.o
-    0x00008740   0x00008740   0x00000348   Code   RO          389    i.main              mappmain.o
-    0x00008a88   0x00008a88   0x00000000   Code   RO         2041    x$fpl$usenofp       fz_ps.l(usenofp.o)
-    0x00008a88   0x00008a88   0x00000020   Data   RO          520    .constdata          mappcode.o
-    0x00008aa8   0x00008aa8   0x00000015   Data   RO         1098    .constdata          mappshow.o
-    0x00008abd   0x00008abd   0x00000003   PAD
-    0x00008ac0   0x00008ac0   0x00006b72   Data   RO         1707    .constdata          mctrlrxin.o
-    0x0000f632   0x0000f632   0x00000080   Data   RO         2026    .constdata          fz_ps.l(ddiv.o)
-    0x0000f6b2   0x0000f6b2   0x00000002   PAD
-    0x0000f6b4   0x0000f6b4   0x00000020   Data   RO         2204    Region$$Table       anon$$obj.o
+    0x0000108c   0x0000108c   0x00000058   Code   RO         1655    i.CalcColdTemp      mctrlrxin.o
+    0x000010e4   0x000010e4   0x00000320   Code   RO         1524    i.CalcCoolTmpOutput  mctrlmain.o
+    0x00001404   0x00001404   0x00000334   Code   RO         1525    i.CalcHeatTmpOutput  mctrlmain.o
+    0x00001738   0x00001738   0x00000248   Code   RO         1656    i.CalcLHAxData      mctrlrxin.o
+    0x00001980   0x00001980   0x00000028   Code   RO         1208    i.CalcLRCChksum     mappcomm.o
+    0x000019a8   0x000019a8   0x00000062   Code   RO         1417    i.CalcPidFunc       mcfuncpid.o
+    0x00001a0a   0x00001a0a   0x00000002   PAD
+    0x00001a0c   0x00001a0c   0x00000118   Code   RO         1418    i.CalcPidPar1       mcfuncpid.o
+    0x00001b24   0x00001b24   0x00000118   Code   RO         1419    i.CalcPidPar2       mcfuncpid.o
+    0x00001c3c   0x00001c3c   0x00000090   Code   RO         1420    i.CalcPidPar3       mcfuncpid.o
+    0x00001ccc   0x00001ccc   0x00000022   Code   RO         1658    i.CalcPoint         mctrlrxin.o
+    0x00001cee   0x00001cee   0x000000c2   Code   RO         1604    i.CalcTempRamp      mctrltemp.o
+    0x00001db0   0x00001db0   0x00000028   Code   RO         1659    i.CalcTempValue     mctrlrxin.o
+    0x00001dd8   0x00001dd8   0x000000c8   Code   RO         1660    i.Calc_RTD_Panel    mctrlrxin.o
+    0x00001ea0   0x00001ea0   0x00000068   Code   RO         1661    i.Calc_TC_Panel     mctrlrxin.o
+    0x00001f08   0x00001f08   0x00000024   Code   RO         1662    i.CheckColdTemp     mctrlrxin.o
+    0x00001f2c   0x00001f2c   0x00000144   Code   RO         1663    i.CheckLHAPanel     mctrlrxin.o
+    0x00002070   0x00002070   0x000000d4   Code   RO         1665    i.CheckWKxxInitPanel  mctrlrxin.o
+    0x00002144   0x00002144   0x000000c0   Code   RO         1080    i.DispErrorCode     mappshow.o
+    0x00002204   0x00002204   0x0000006c   Code   RO         1082    i.DispMenuEnd       mappshow.o
+    0x00002270   0x00002270   0x000000b4   Code   RO         1083    i.DispMenuFunc      mappshow.o
+    0x00002324   0x00002324   0x00000080   Code   RO         1085    i.DispMenuNum2      mappshow.o
+    0x000023a4   0x000023a4   0x00000028   Code   RO         1086    i.DispMenuOff1      mappshow.o
+    0x000023cc   0x000023cc   0x00000028   Code   RO         1087    i.DispMenuOff2      mappshow.o
+    0x000023f4   0x000023f4   0x00000094   Code   RO         1088    i.DispMenuPswd      mappshow.o
+    0x00002488   0x00002488   0x00000084   Code   RO         1089    i.DispShowFrc1      mappshow.o
+    0x0000250c   0x0000250c   0x00000084   Code   RO         1090    i.DispShowFrc2      mappshow.o
+    0x00002590   0x00002590   0x0000009c   Code   RO         1091    i.DispShowNum1      mappshow.o
+    0x0000262c   0x0000262c   0x0000009c   Code   RO         1092    i.DispShowNum2      mappshow.o
+    0x000026c8   0x000026c8   0x00000028   Code   RO         1209    i.Do485Time10MS     mappcomm.o
+    0x000026f0   0x000026f0   0x000000ac   Code   RO         1093    i.DoLedBitScan      mappshow.o
+    0x0000279c   0x0000279c   0x000001e8   Code   RO          250    i.DoLedKeyScan      drvforpanel.o
+    0x00002984   0x00002984   0x00000324   Code   RO         1526    i.DoMainCtrlFunx    mctrlmain.o
+    0x00002ca8   0x00002ca8   0x00000044   Code   RO         1527    i.DoMainCtrlLoop    mctrlmain.o
+    0x00002cec   0x00002cec   0x00000090   Code   RO         1210    i.DoModbusAscciiCmd  mappcomm.o
+    0x00002d7c   0x00002d7c   0x00000090   Code   RO         1211    i.DoModbusRTUCmd    mappcomm.o
+    0x00002e0c   0x00002e0c   0x000002e0   Code   RO         1212    i.DoModbusScan      mappcomm.o
+    0x000030ec   0x000030ec   0x00000500   Code   RO         1213    i.DoReadnRegister1  mappcomm.o
+    0x000035ec   0x000035ec   0x0000045c   Code   RO         1214    i.DoReadnRegister2  mappcomm.o
+    0x00003a48   0x00003a48   0x00000100   Code   RO          621    i.DoSave1FromComm   mappmenu.o
+    0x00003b48   0x00003b48   0x0000014c   Code   RO          622    i.DoSavenFromComm   mappmenu.o
+    0x00003c94   0x00003c94   0x00000030   Code   RO         1215    i.DoSendData        mappcomm.o
+    0x00003cc4   0x00003cc4   0x000002d4   Code   RO         1982    i.DoWarnAutoReset   mctrlwarn.o
+    0x00003f98   0x00003f98   0x000002a0   Code   RO         1216    i.DoWrite1Register1  mappcomm.o
+    0x00004238   0x00004238   0x000002d8   Code   RO         1217    i.DoWrite1Register2  mappcomm.o
+    0x00004510   0x00004510   0x00000158   Code   RO         1218    i.DoWritenRegister1  mappcomm.o
+    0x00004668   0x00004668   0x00000124   Code   RO         1219    i.DoWritenRegister2  mappcomm.o
+    0x0000478c   0x0000478c   0x00000070   Code   RO         1666    i.DoubleLHA_Init    mctrlrxin.o
+    0x000047fc   0x000047fc   0x00000040   Code   RO          131    i.FMC_ErasePage     drvforfmc.o
+    0x0000483c   0x0000483c   0x0000004c   Code   RO          132    i.FMC_Program       drvforfmc.o
+    0x00004888   0x00004888   0x000000c8   Code   RO          169    i.GPIOConfiguration  drvforgpio.o
+    0x00004950   0x00004950   0x00000018   Code   RO          170    i.GPIOResetOutput   drvforgpio.o
+    0x00004968   0x00004968   0x0000001a   Code   RO         1220    i.GetASCiiByte      mappcomm.o
+    0x00004982   0x00004982   0x00000016   Code   RO         1221    i.GetASCiiCode      mappcomm.o
+    0x00004998   0x00004998   0x00000014   Code   RO         1222    i.GetASCiiData      mappcomm.o
+    0x000049ac   0x000049ac   0x00000032   Code   RO         1223    i.GetASCiiWord      mappcomm.o
+    0x000049de   0x000049de   0x00000002   PAD
+    0x000049e0   0x000049e0   0x00000014   Code   RO          504    i.GetDotBitno       mappcode.o
+    0x000049f4   0x000049f4   0x00000010   Code   RO          382    i.GetErrorCode      mappmain.o
+    0x00004a04   0x00004a04   0x00000018   Code   RO          506    i.GetIfRWFlag       mappcode.o
+    0x00004a1c   0x00004a1c   0x00000022   Code   RO         1667    i.GetLHAFSR         mctrlrxin.o
+    0x00004a3e   0x00004a3e   0x00000022   Code   RO         1668    i.GetLHAMUX         mctrlrxin.o
+    0x00004a60   0x00004a60   0x00000014   Code   RO          507    i.GetMaxPara        mappcode.o
+    0x00004a74   0x00004a74   0x00000084   Code   RO          508    i.GetMenuIndex      mappcode.o
+    0x00004af8   0x00004af8   0x00000014   Code   RO          509    i.GetMinPara        mappcode.o
+    0x00004b0c   0x00004b0c   0x0000001c   Code   RO          251    i.GetMsgIfKeyIn     drvforpanel.o
+    0x00004b28   0x00004b28   0x0000000c   Code   RO          252    i.GetMsgKeyCnt      drvforpanel.o
+    0x00004b34   0x00004b34   0x0000000c   Code   RO          253    i.GetMsgKeyData     drvforpanel.o
+    0x00004b40   0x00004b40   0x00000010   Code   RO         1528    i.GetOutputFlag     mctrlmain.o
+    0x00004b50   0x00004b50   0x0000002c   Code   RO          623    i.GetParaChkSum     mappmenu.o
+    0x00004b7c   0x00004b7c   0x000000fc   Code   RO         1421    i.InitPidParm       mcfuncpid.o
+    0x00004c78   0x00004c78   0x000000dc   Code   RO         1605    i.InitTempRamp      mctrltemp.o
+    0x00004d54   0x00004d54   0x00000024   Code   RO         1671    i.LHA7918_CAL       mctrlrxin.o
+    0x00004d78   0x00004d78   0x00000058   Code   RO         1672    i.LHA7918_Init      mctrlrxin.o
+    0x00004dd0   0x00004dd0   0x00000034   Code   RO         1673    i.LHA7918_Read      mctrlrxin.o
+    0x00004e04   0x00004e04   0x000000ae   Code   RO         1674    i.LHA_RW_MODE1      mctrlrxin.o
+    0x00004eb2   0x00004eb2   0x00000116   Code   RO         1675    i.LHA_RW_MODE2      mctrlrxin.o
+    0x00004fc8   0x00004fc8   0x0000017c   Code   RO         1676    i.LHA_RW_MODE3      mctrlrxin.o
+    0x00005144   0x00005144   0x000001e2   Code   RO         1677    i.LHA_RW_MODE4      mctrlrxin.o
+    0x00005326   0x00005326   0x00000002   PAD
+    0x00005328   0x00005328   0x00000068   Code   RO          332    i.LHA_WR_Data       drvforlha.o
+    0x00005390   0x00005390   0x00000010   Code   RO          333    i.LHA_WR_Delay      drvforlha.o
+    0x000053a0   0x000053a0   0x00000028   Code   RO         1678    i.LHA_ZERO_OFFSET   mctrlrxin.o
+    0x000053c8   0x000053c8   0x00000144   Code   RO         1679    i.LHAxDataFLT       mctrlrxin.o
+    0x0000550c   0x0000550c   0x00000020   Code   RO          195    i.LVDConfiguration  drvformain.o
+    0x0000552c   0x0000552c   0x00000008   Code   RO          383    i.LVI_IRQHandler    mappmain.o
+    0x00005534   0x00005534   0x0000010c   Code   RO         1680    i.LookupTableMethod  mctrlrxin.o
+    0x00005640   0x00005640   0x0000003c   Code   RO         1681    i.MCUADC_LB         mctrlrxin.o
+    0x0000567c   0x0000567c   0x00000044   Code   RO         1682    i.MCUADC_Read       mctrlrxin.o
+    0x000056c0   0x000056c0   0x00000074   Code   RO          624    i.MappMainMenu      mappmenu.o
+    0x00005734   0x00005734   0x00000290   Code   RO          625    i.MappMenu100MS     mappmenu.o
+    0x000059c4   0x000059c4   0x0000002c   Code   RO          626    i.MappMenu_Init     mappmenu.o
+    0x000059f0   0x000059f0   0x000003e0   Code   RO          384    i.MappPowerOn       mappmain.o
+    0x00005dd0   0x00005dd0   0x0000005c   Code   RO          385    i.MappTimeCnt       mappmain.o
+    0x00005e2c   0x00005e2c   0x0000001c   Code   RO         1225    i.MappUxComTime     mappcomm.o
+    0x00005e48   0x00005e48   0x000000ac   Code   RO          627    i.MenuTime1000MS    mappmenu.o
+    0x00005ef4   0x00005ef4   0x000004ac   Code   RO          628    i.Menu_MainFunc     mappmenu.o
+    0x000063a0   0x000063a0   0x00000154   Code   RO          629    i.Menu_MainPswd     mappmenu.o
+    0x000064f4   0x000064f4   0x000002f0   Code   RO          630    i.Menu_MainShow     mappmenu.o
+    0x000067e4   0x000067e4   0x00000248   Code   RO          631    i.Menu_SubFunc      mappmenu.o
+    0x00006a2c   0x00006a2c   0x00000020   Code   RO          196    i.NVICConfiguration  drvformain.o
+    0x00006a4c   0x00006a4c   0x00000014   Code   RO          197    i.NVIC_EnableIRQ    drvformain.o
+    0x00006a60   0x00006a60   0x00000078   Code   RO          198    i.NVIC_SetPriority  drvformain.o
+    0x00006ad8   0x00006ad8   0x00000064   Code   RO         1683    i.NegatTableAddr    mctrlrxin.o
+    0x00006b3c   0x00006b3c   0x00000010   Code   RO         1684    i.NegatTableLen     mctrlrxin.o
+    0x00006b4c   0x00006b4c   0x00000014   Code   RO          334    i.PDCS1_PUCS2       drvforlha.o
+    0x00006b60   0x00006b60   0x00000014   Code   RO          335    i.PUCS1_PDCS2       drvforlha.o
+    0x00006b74   0x00006b74   0x0000006c   Code   RO         1685    i.PostTableAddr     mctrlrxin.o
+    0x00006be0   0x00006be0   0x00000010   Code   RO         1686    i.PostTableLen      mctrlrxin.o
+    0x00006bf0   0x00006bf0   0x0000009c   Code   RO          632    i.PreKeyCheck       mappmenu.o
+    0x00006c8c   0x00006c8c   0x00000028   Code   RO          513    i.ReadCodeAtRom0    mappcode.o
+    0x00006cb4   0x00006cb4   0x00000028   Code   RO          514    i.ReadCodeAtRom1    mappcode.o
+    0x00006cdc   0x00006cdc   0x0000008c   Code   RO         1687    i.ReadTCxV2         mctrlrxin.o
+    0x00006d68   0x00006d68   0x00000084   Code   RO         1688    i.RunDoubleLHA      mctrlrxin.o
+    0x00006dec   0x00006dec   0x00000030   Code   RO         1689    i.RunSingleLHA      mctrlrxin.o
+    0x00006e1c   0x00006e1c   0x00000010   Code   RO          255    i.SPI_Delay         drvforpanel.o
+    0x00006e2c   0x00006e2c   0x00000034   Code   RO          199    i.SYSConfiguration  drvformain.o
+    0x00006e60   0x00006e60   0x0000001c   Code   RO          515    i.SaveCHIPID1Code   mappcode.o
+    0x00006e7c   0x00006e7c   0x0000001c   Code   RO          516    i.SaveCodeAtRom0    mappcode.o
+    0x00006e98   0x00006e98   0x0000001c   Code   RO          517    i.SaveCodeAtRom1    mappcode.o
+    0x00006eb4   0x00006eb4   0x00000024   Code   RO          633    i.SaveParaToRom     mappmenu.o
+    0x00006ed8   0x00006ed8   0x00000010   Code   RO         1094    i.SetAlamFlag       mappshow.o
+    0x00006ee8   0x00006ee8   0x00000008   Code   RO          634    i.SetCascadeSwon    mappmenu.o
+    0x00006ef0   0x00006ef0   0x00000034   Code   RO          518    i.SetCodeDefault    mappcode.o
+    0x00006f24   0x00006f24   0x00000080   Code   RO          635    i.SetCodeInitial    mappmenu.o
+    0x00006fa4   0x00006fa4   0x00000002   Code   RO          636    i.SetCommAddr       mappmenu.o
+    0x00006fa6   0x00006fa6   0x00000002   PAD
+    0x00006fa8   0x00006fa8   0x000000c8   Code   RO         1226    i.SetCommBaudrate   mappcomm.o
+    0x00007070   0x00007070   0x00000008   Code   RO          637    i.SetCommFormat     mappmenu.o
+    0x00007078   0x00007078   0x00000002   Code   RO          638    i.SetCommMode       mappmenu.o
+    0x0000707a   0x0000707a   0x00000008   Code   RO          639    i.SetCommSpeed      mappmenu.o
+    0x00007082   0x00007082   0x00000002   Code   RO          640    i.SetCommTimer      mappmenu.o
+    0x00007084   0x00007084   0x00000054   Code   RO         1227    i.SetCommXXFormat   mappcomm.o
+    0x000070d8   0x000070d8   0x00000008   Code   RO          641    i.SetControlMode    mappmenu.o
+    0x000070e0   0x000070e0   0x00000014   Code   RO          642    i.SetCoolAccRate    mappmenu.o
+    0x000070f4   0x000070f4   0x00000002   Code   RO          643    i.SetCoolAnlgErr    mappmenu.o
+    0x000070f6   0x000070f6   0x00000002   Code   RO          644    i.SetCoolAnlgMax    mappmenu.o
+    0x000070f8   0x000070f8   0x00000002   Code   RO          645    i.SetCoolAnlgMin    mappmenu.o
+    0x000070fa   0x000070fa   0x00000002   PAD
+    0x000070fc   0x000070fc   0x00000014   Code   RO          646    i.SetCoolDecRate    mappmenu.o
+    0x00007110   0x00007110   0x00000108   Code   RO          647    i.SetCoolOutput     mappmenu.o
+    0x00007218   0x00007218   0x00000054   Code   RO          648    i.SetCoolPeriod     mappmenu.o
+    0x0000726c   0x0000726c   0x00000002   Code   RO          649    i.SetCscdT2Limit    mappmenu.o
+    0x0000726e   0x0000726e   0x00000002   PAD
+    0x00007270   0x00007270   0x00000038   Code   RO          650    i.SetCtrlMethod     mappmenu.o
+    0x000072a8   0x000072a8   0x00000088   Code   RO          651    i.SetCtrlStyle      mappmenu.o
+    0x00007330   0x00007330   0x00000014   Code   RO          652    i.SetDnErrWarn      mappmenu.o
+    0x00007344   0x00007344   0x00000002   Code   RO          653    i.SetDnLmtWarn      mappmenu.o
+    0x00007346   0x00007346   0x00000002   Code   RO          654    i.SetErrCorrectedV  mappmenu.o
+    0x00007348   0x00007348   0x00000210   Code   RO          387    i.SetErrorCode      mappmain.o
+    0x00007558   0x00007558   0x00000014   Code   RO          655    i.SetHeatAccRate    mappmenu.o
+    0x0000756c   0x0000756c   0x00000002   Code   RO          656    i.SetHeatAnlgErr    mappmenu.o
+    0x0000756e   0x0000756e   0x00000002   Code   RO          657    i.SetHeatAnlgMax    mappmenu.o
+    0x00007570   0x00007570   0x00000002   Code   RO          658    i.SetHeatAnlgMin    mappmenu.o
+    0x00007572   0x00007572   0x00000002   Code   RO          659    i.SetHeatCoolErr    mappmenu.o
+    0x00007574   0x00007574   0x00000014   Code   RO          660    i.SetHeatDecRate    mappmenu.o
+    0x00007588   0x00007588   0x00000108   Code   RO          661    i.SetHeatOutput     mappmenu.o
+    0x00007690   0x00007690   0x00000054   Code   RO          662    i.SetHeatPeriod     mappmenu.o
+    0x000076e4   0x000076e4   0x00000002   Code   RO          663    i.SetInnerTemp      mappmenu.o
+    0x000076e6   0x000076e6   0x00000002   Code   RO          664    i.SetInnerTemp2     mappmenu.o
+    0x000076e8   0x000076e8   0x00000002   Code   RO          665    i.SetMnVertion      mappmenu.o
+    0x000076ea   0x000076ea   0x00000002   PAD
+    0x000076ec   0x000076ec   0x00000030   Code   RO         1690    i.SetModeSelect     mctrlrxin.o
+    0x0000771c   0x0000771c   0x00000010   Code   RO         1095    i.SetOutpFlag       mappshow.o
+    0x0000772c   0x0000772c   0x00000020   Code   RO         1529    i.SetOutpTmpToRef   mctrlmain.o
+    0x0000774c   0x0000774c   0x0000011c   Code   RO         1530    i.SetOutputSwitch   mctrlmain.o
+    0x00007868   0x00007868   0x00000060   Code   RO         1486    i.SetOutxDACxV      mctrloutp.o
+    0x000078c8   0x000078c8   0x00000060   Code   RO         1487    i.SetOutxDC12V      mctrloutp.o
+    0x00007928   0x00007928   0x0000007c   Code   RO         1488    i.SetOutxRelay      mctrloutp.o
+    0x000079a4   0x000079a4   0x00000050   Code   RO          666    i.SetParaDefault    mappmenu.o
+    0x000079f4   0x000079f4   0x000000c0   Code   RO          667    i.SetParameterCode  mappmenu.o
+    0x00007ab4   0x00007ab4   0x00000028   Code   RO          668    i.SetRstDefault     mappmenu.o
+    0x00007adc   0x00007adc   0x00000090   Code   RO         1531    i.SetRxINTmpToFed   mctrlmain.o
+    0x00007b6c   0x00007b6c   0x0000027c   Code   RO          669    i.SetSensorType     mappmenu.o
+    0x00007de8   0x00007de8   0x00000002   Code   RO          670    i.SetSwVertion      mappmenu.o
+    0x00007dea   0x00007dea   0x00000002   PAD
+    0x00007dec   0x00007dec   0x00000010   Code   RO         1096    i.SetTempFlag       mappshow.o
+    0x00007dfc   0x00007dfc   0x00000010   Code   RO         1607    i.SetTempToFed      mctrltemp.o
+    0x00007e0c   0x00007e0c   0x00000038   Code   RO         1608    i.SetTempToRef      mctrltemp.o
+    0x00007e44   0x00007e44   0x00000002   Code   RO          671    i.SetTemperatxUnit  mappmenu.o
+    0x00007e46   0x00007e46   0x00000002   PAD
+    0x00007e48   0x00007e48   0x0000017c   Code   RO          672    i.SetTmpDnLimit     mappmenu.o
+    0x00007fc4   0x00007fc4   0x00000002   Code   RO          673    i.SetTmpSetLock     mappmenu.o
+    0x00007fc6   0x00007fc6   0x00000002   PAD
+    0x00007fc8   0x00007fc8   0x0000017c   Code   RO          674    i.SetTmpUpLimit     mappmenu.o
+    0x00008144   0x00008144   0x0000003c   Code   RO         1983    i.SetUpDnErrWarn    mctrlwarn.o
+    0x00008180   0x00008180   0x00000014   Code   RO          675    i.SetUpErrWarn      mappmenu.o
+    0x00008194   0x00008194   0x00000002   Code   RO          676    i.SetUpLmtWarn      mappmenu.o
+    0x00008196   0x00008196   0x00000002   PAD
+    0x00008198   0x00008198   0x00000060   Code   RO          337    i.SetWKxxMode       drvforlha.o
+    0x000081f8   0x000081f8   0x00000002   Code   RO          677    i.SetWarnReset      mappmenu.o
+    0x000081fa   0x000081fa   0x00000002   Code   RO          678    i.SetWarnSwitch     mappmenu.o
+    0x000081fc   0x000081fc   0x00000002   Code   RO          679    i.SetXRunSwitch     mappmenu.o
+    0x000081fe   0x000081fe   0x00000008   Code   RO          680    i.SetqPID01Kd       mappmenu.o
+    0x00008206   0x00008206   0x00000008   Code   RO          681    i.SetqPID01Ki       mappmenu.o
+    0x0000820e   0x0000820e   0x00000008   Code   RO          682    i.SetqPID01Kp       mappmenu.o
+    0x00008216   0x00008216   0x00000008   Code   RO          683    i.SetqPID02Kd       mappmenu.o
+    0x0000821e   0x0000821e   0x00000008   Code   RO          684    i.SetqPID02Ki       mappmenu.o
+    0x00008226   0x00008226   0x00000008   Code   RO          685    i.SetqPID02Kp       mappmenu.o
+    0x0000822e   0x0000822e   0x00000008   Code   RO          686    i.SetqPID11Kd       mappmenu.o
+    0x00008236   0x00008236   0x00000008   Code   RO          687    i.SetqPID11Ki       mappmenu.o
+    0x0000823e   0x0000823e   0x00000008   Code   RO          688    i.SetqPID11Kp       mappmenu.o
+    0x00008246   0x00008246   0x00000002   PAD
+    0x00008248   0x00008248   0x00000010   Code   RO          388    i.SysTick_Handler   mappmain.o
+    0x00008258   0x00008258   0x00000094   Code   RO            5    i.SystemInit        system_cms32m67xx.o
+    0x000082ec   0x000082ec   0x0000000c   Code   RO         1692    i.T1TempValue       mctrlrxin.o
+    0x000082f8   0x000082f8   0x00000010   Code   RO         1693    i.T2TempValue       mctrlrxin.o
+    0x00008308   0x00008308   0x0000000c   Code   RO         1694    i.T3TempValue       mctrlrxin.o
+    0x00008314   0x00008314   0x00000010   Code   RO         1695    i.T4TempValue       mctrlrxin.o
+    0x00008324   0x00008324   0x000001c0   Code   RO         1532    i.TIMER0_IRQHandler  mctrlmain.o
+    0x000084e4   0x000084e4   0x00000044   Code   RO          200    i.TMRConfiguration  drvformain.o
+    0x00008528   0x00008528   0x00000108   Code   RO         1696    i.TcrCorrectFactor  mctrlrxin.o
+    0x00008630   0x00008630   0x00000094   Code   RO         1228    i.UART0_IRQHandler  mappcomm.o
+    0x000086c4   0x000086c4   0x00000024   Code   RO          312    i.UARTConfiguration  drvforuart.o
+    0x000086e8   0x000086e8   0x00000034   Code   RO         1698    i.Write_LHA_Default  mctrlrxin.o
+    0x0000871c   0x0000871c   0x0000001c   Code   RO           35    i.__ARM_common_switch8  system_cms32m67xx.o
+    0x00008738   0x00008738   0x000000e4   Code   RO          256    i.drvLightLed       drvforpanel.o
+    0x0000881c   0x0000881c   0x00000358   Code   RO          389    i.main              mappmain.o
+    0x00008b74   0x00008b74   0x00000000   Code   RO         2034    x$fpl$usenofp       fz_ps.l(usenofp.o)
+    0x00008b74   0x00008b74   0x00000020   Data   RO          520    .constdata          mappcode.o
+    0x00008b94   0x00008b94   0x00000015   Data   RO         1098    .constdata          mappshow.o
+    0x00008ba9   0x00008ba9   0x00000003   PAD
+    0x00008bac   0x00008bac   0x00006b72   Data   RO         1700    .constdata          mctrlrxin.o
+    0x0000f71e   0x0000f71e   0x00000080   Data   RO         2019    .constdata          fz_ps.l(ddiv.o)
+    0x0000f79e   0x0000f79e   0x00000002   PAD
+    0x0000f7a0   0x0000f7a0   0x00000020   Data   RO         2197    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x0000f6d4, Size: 0x00000f98, Max: 0x00001000, ABSOLUTE, COMPRESSED[0x000001a8])
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x0000f7c0, Size: 0x00000f98, Max: 0x00001000, ABSOLUTE, COMPRESSED[0x000001a8])
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -2101,21 +2092,21 @@ Memory Map of the image
     0x200001c6   COMPRESSED   0x00000002   PAD
     0x200001c8   COMPRESSED   0x000000dc   Data   RW          693    .data               mappmenu.o
     0x200002a4   COMPRESSED   0x00000004   Data   RW         1230    .data               mappcomm.o
-    0x200002a8   COMPRESSED   0x00000078   Data   RW         1708    .data               mctrlrxin.o
-    0x20000320        -       0x00000033   Zero   RW          257    .bss                drvforpanel.o
-    0x20000353   COMPRESSED   0x00000001   PAD
-    0x20000354        -       0x00000024   Zero   RW          390    .bss                mappmain.o
-    0x20000378        -       0x000001f8   Zero   RW          519    .bss                mappcode.o
-    0x20000570        -       0x00000034   Zero   RW          692    .bss                mappmenu.o
-    0x200005a4        -       0x00000014   Zero   RW         1097    .bss                mappshow.o
-    0x200005b8        -       0x000000e6   Zero   RW         1229    .bss                mappcomm.o
-    0x2000069e   COMPRESSED   0x00000002   PAD
-    0x200006a0        -       0x00000044   Zero   RW         1365    .bss                mapptest.o
-    0x200006e4        -       0x00000150   Zero   RW         1423    .bss                mcfuncpid.o
-    0x20000834        -       0x00000070   Zero   RW         1535    .bss                mctrlmain.o
-    0x200008a4        -       0x00000080   Zero   RW         1616    .bss                mctrltemp.o
-    0x20000924        -       0x00000114   Zero   RW         1706    .bss                mctrlrxin.o
-    0x20000a38        -       0x00000060   Zero   RW         2075    .bss                c_p.l(libspace.o)
+    0x200002a8   COMPRESSED   0x00000078   Data   RW         1701    .data               mctrlrxin.o
+    0x20000320        -       0x0000002a   Zero   RW          257    .bss                drvforpanel.o
+    0x2000034a        -       0x00000024   Zero   RW          390    .bss                mappmain.o
+    0x2000036e   COMPRESSED   0x00000002   PAD
+    0x20000370        -       0x000001f8   Zero   RW          519    .bss                mappcode.o
+    0x20000568        -       0x00000034   Zero   RW          692    .bss                mappmenu.o
+    0x2000059c        -       0x00000014   Zero   RW         1097    .bss                mappshow.o
+    0x200005b0        -       0x000000e6   Zero   RW         1229    .bss                mappcomm.o
+    0x20000696   COMPRESSED   0x00000002   PAD
+    0x20000698        -       0x00000044   Zero   RW         1365    .bss                mapptest.o
+    0x200006dc        -       0x00000168   Zero   RW         1422    .bss                mcfuncpid.o
+    0x20000844        -       0x00000060   Zero   RW         1533    .bss                mctrlmain.o
+    0x200008a4        -       0x00000080   Zero   RW         1609    .bss                mctrltemp.o
+    0x20000924        -       0x00000114   Zero   RW         1699    .bss                mctrlrxin.o
+    0x20000a38        -       0x00000060   Zero   RW         2068    .bss                c_p.l(libspace.o)
     0x20000a98        -       0x00000100   Zero   RW           64    HEAP                startup_cms32m67xx.o
     0x20000b98        -       0x00000400   Zero   RW           63    STACK               startup_cms32m67xx.o
 
@@ -2127,33 +2118,33 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-       104         16          0          0          0       1375   drvforadc.o
-       152         18          0          0          0        499   drvforccp.o
-       140         12          0          0          0       1546   drvforfmc.o
-       224         10          0          0          0        942   drvforgpio.o
-       256         18          0          0          0       2843   drvforlha.o
-       324         40          0          0          0       9385   drvformain.o
-       784         46          0          0         51       4155   drvforpanel.o
-        36          8          0          0          0        448   drvforuart.o
-       432         68         32        442        504       9176   mappcode.o
-      6270        262          0          4        230      15289   mappcomm.o
-      2452        104          0          0         36       9035   mappmain.o
-      7630        406          0        220         52      34810   mappmenu.o
-      1462        178         21          0         20       9321   mappshow.o
-         0          0          0          0         68       1194   mapptest.o
-      1130        118          0          0        336       4446   mcfuncpid.o
-      3292        112          0          0        112       8637   mctrlmain.o
-       316         14          0          0          0       1817   mctrloutp.o
-      5056        488      27506        120        276      27704   mctrlrxin.o
-       522         22          0          0        128       3867   mctrltemp.o
-       792         26          0          0          0       1447   mctrlwarn.o
-        60         28        192          0       1280        692   startup_cms32m67xx.o
-       328        108          4         12          0      71694   system_cms32m67xx.o
+       104         16          0          0          0       1343   drvforadc.o
+       152         18          0          0          0        487   drvforccp.o
+       140         12          0          0          0       1510   drvforfmc.o
+       224         10          0          0          0        918   drvforgpio.o
+       256         18          0          0          0       2771   drvforlha.o
+       324         40          0          0          0       9313   drvformain.o
+       784         46          0          0         42       4022   drvforpanel.o
+        36          8          0          0          0        436   drvforuart.o
+       432         68         32        442        504       9032   mappcode.o
+      6230        254          0          4        230      15025   mappcomm.o
+      2508         98          0          0         36       8963   mappmain.o
+      7678        410          0        220         52      33994   mappmenu.o
+      1632        186         21          0         20       9188   mappshow.o
+         0          0          0          0         68       1170   mapptest.o
+      1054         96          0          0        360       4250   mcfuncpid.o
+      3416        110          0          0         96       8071   mctrlmain.o
+       316         14          0          0          0       1789   mctrloutp.o
+      5056        488      27506        120        276      27224   mctrlrxin.o
+       486         22          0          0        128       3324   mctrltemp.o
+       784         24          0          0          0       1423   mctrlwarn.o
+        60         28        192          0       1280        680   startup_cms32m67xx.o
+       328        108          4         12          0      71634   system_cms32m67xx.o
 
     ----------------------------------------------------------------------
-     31788       2102      27790        800       3096     220322   Object Totals
+     32024       2074      27790        800       3096     216567   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-        26          0          3          2          3          0   (incl. Padding)
+        24          0          3          2          4          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -2209,15 +2200,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     35268       2204      27920        800       3192     211954   Grand Totals
-     35268       2204      27920        424       3192     211954   ELF Image Totals (compressed)
-     35268       2204      27920        424          0          0   ROM Totals
+     35504       2176      27920        800       3192     208287   Grand Totals
+     35504       2176      27920        424       3192     208287   ELF Image Totals (compressed)
+     35504       2176      27920        424          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                63188 (  61.71kB)
+    Total RO  Size (Code + RO Data)                63424 (  61.94kB)
     Total RW  Size (RW Data + ZI Data)              3992 (   3.90kB)
-    Total ROM Size (Code + RO Data + RW Data)      63612 (  62.12kB)
+    Total ROM Size (Code + RO Data + RW Data)      63848 (  62.35kB)
 
 ==============================================================================
 

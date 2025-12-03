@@ -60,6 +60,7 @@ void DoMainCtrlFunx(uint8_t id)
 					tTempPid[id].qErrP0 = 0;
 					tTempPid[id].qErrD0 = 0;
 					tTempPid[id].qErrD1 = 0;
+					tTempPid[id].iKr = tCtrlOutParm[id].TempPeriod;
 				}
 			}
 			else if(tmpErr < -gParcode[id].Item.HeatCoolErr)
@@ -79,6 +80,7 @@ void DoMainCtrlFunx(uint8_t id)
 					tTempPid[id].qErrP0 = 0;
 					tTempPid[id].qErrD0 = 0;
 					tTempPid[id].qErrD1 = 0;
+					tTempPid[id].iKr = tCtrlOutParm[id].TempPeriod;
 				}
 			}
 
@@ -186,37 +188,44 @@ void CalcHeatTmpOutput(uint8_t id)
 	CalcPidFunc(&tTempPid[id]);
 	
 #if(TempCtrlType==TempCtrlWK04)
-	if(gParcode[id].Item.CascadeSwon==2)
+	if(gParcode[0].Item.ControlMode>3)
 #else
-	if(gParcode[id].Item.CascadeSwon==2)
+	if(gParcode[0].Item.ControlMode==3)
 #endif
 	{
 		int32_t tmpdata;
 		
-		if(id<2)
+		if(id==0)
 		{
-			tSubTPid[0].qRef = tTempRamp[id].qOutTmp;
-			tSubTPid[0].qFdb = tCtrlOutParm[id].qTempT2Value;
-
+			if(tTempRamp[1].qFedTmp>=(gParcode[0].Item.CscdT2Limit*10))
+				tTempRamp[1].qFedTmp=(gParcode[0].Item.CscdT2Limit*10);
+			
+			tSubTPid[0].qRef = tTempRamp[0].qOutTmp;
+			tSubTPid[0].qFdb = tTempRamp[1].qFedTmp;
+			
 			CalcPidPar3(&tSubTPid[0]);
 			CalcPidFunc(&tSubTPid[0]);
 			
 			tmpdata = tTempPid[id].qOutput+tSubTPid[1].qOutput;
-
+			
 			if(tmpdata<=0)
 				tCtrlOutParm[id].TempOutPut = 0;
 			else
 				tCtrlOutParm[id].TempOutPut = tmpdata>>12;
 		}
-		else
+#if(TempCtrlType==TempCtrlWK04)
+		else if(id==2&&gParcode[0].Item.ControlMode==6)
 		{
-			tSubTPid[1].qRef = tTempRamp[id].qOutTmp;
-			tSubTPid[1].qFdb = tCtrlOutParm[id].qTempT2Value;
-
+			if(tTempRamp[3].qFedTmp>=(gParcode[0].Item.CscdT2Limit*10))
+				tTempRamp[3].qFedTmp=(gParcode[0].Item.CscdT2Limit*10);
+			
+			tSubTPid[1].qRef = tTempRamp[2].qOutTmp;
+			tSubTPid[1].qFdb = tTempRamp[3].qFedTmp;
+			
 			CalcPidPar3(&tSubTPid[1]);
 			CalcPidFunc(&tSubTPid[1]);
 			
-			tmpdata = tTempPid[id].qOutput+tSubTPid[1].qOutput;
+			tmpdata = tTempPid[2].qOutput+tSubTPid[1].qOutput;
 
 			if(tmpdata<=0)
 				tCtrlOutParm[id].TempOutPut = 0;
@@ -224,6 +233,7 @@ void CalcHeatTmpOutput(uint8_t id)
 				tCtrlOutParm[id].TempOutPut = tmpdata>>12;
 		}
 	}
+#endif
 	else
 	{
 		tCtrlOutParm[id].TempOutPut = tTempPid[id].qOutput>>12;
@@ -324,44 +334,52 @@ void CalcCoolTmpOutput(uint8_t id)
 	CalcPidFunc(&tTempPid[id]);
 	
 #if(TempCtrlType==TempCtrlWK04)
-	if(gParcode[id].Item.CascadeSwon==2)
+	if(gParcode[0].Item.ControlMode>3)
 #else
-	if(gParcode[id].Item.CascadeSwon==2)
+	if(gParcode[0].Item.ControlMode==3)
 #endif
 	{
 		int32_t tmpdata;
 		
-		if(id<2)
+		if(id==0)
 		{
-			tSubTPid[0].qRef = tTempRamp[id].qOutTmp;
-			tSubTPid[0].qFdb = tCtrlOutParm[id].qTempT2Value;
+			if(tTempRamp[1].qFedTmp>=(gParcode[0].Item.CscdT2Limit*10))
+				tTempRamp[1].qFedTmp=(gParcode[0].Item.CscdT2Limit*10);
+			
+			tSubTPid[0].qRef = tTempRamp[1].qFedTmp;
+			tSubTPid[0].qFdb = tTempRamp[0].qOutTmp;
 
 			CalcPidPar3(&tSubTPid[0]);
 			CalcPidFunc(&tSubTPid[0]);
 			
 			tmpdata = tTempPid[id].qOutput+tSubTPid[1].qOutput;
-
+			
 			if(tmpdata<=0)
-				tCtrlOutParm[id].TempOutPut = 0;
+				tCtrlOutParm[0].TempOutPut = 0;
 			else
-				tCtrlOutParm[id].TempOutPut = tmpdata>>12;
+				tCtrlOutParm[0].TempOutPut = tmpdata>>12;
 		}
-		else
+#if(TempCtrlType==TempCtrlWK04)
+		else if(id==2&&gParcode[0].Item.ControlMode==6)
 		{
-			tSubTPid[1].qRef = tTempRamp[id].qOutTmp;
-			tSubTPid[1].qFdb = tCtrlOutParm[id].qTempT2Value;
-
+			if(tTempRamp[3].qFedTmp>=(gParcode[0].Item.CscdT2Limit*10))
+				tTempRamp[3].qFedTmp=(gParcode[0].Item.CscdT2Limit*10);
+			
+			tSubTPid[1].qRef = tTempRamp[3].qFedTmp;
+			tSubTPid[1].qFdb = tTempRamp[2].qOutTmp;
+			
 			CalcPidPar3(&tSubTPid[1]);
 			CalcPidFunc(&tSubTPid[1]);
 			
-			tmpdata = tTempPid[id].qOutput+tSubTPid[1].qOutput;
+			tmpdata = tTempPid[2].qOutput+tSubTPid[1].qOutput;
 
 			if(tmpdata<=0)
-				tCtrlOutParm[id].TempOutPut = 0;
+				tCtrlOutParm[2].TempOutPut = 0;
 			else
-				tCtrlOutParm[id].TempOutPut = tmpdata>>12;
+				tCtrlOutParm[2].TempOutPut = tmpdata>>12;
 		}
 	}
+#endif
 	else
 	{
 		tCtrlOutParm[id].TempOutPut = (tTempPid[id].qOutput>>12);

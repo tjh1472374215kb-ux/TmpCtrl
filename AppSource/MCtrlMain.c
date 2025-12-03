@@ -27,11 +27,23 @@ CtrlOut_PARM tCtrlOutParm[4];
 void DoMainCtrlLoop(void)
 {
 	DoMainCtrlFunx(0);
-	DoMainCtrlFunx(1);
-#if(TempCtrlType==TempCtrlWK04)
-	DoMainCtrlFunx(2);
-	DoMainCtrlFunx(3);
+#if(TempCtrlType==TempCtrlWK02)
+	if(gParcode[0].Item.ControlMode==1)
+		DoMainCtrlFunx(1);
 #endif
+	
+#if(TempCtrlType==TempCtrlWK04)
+	if(gParcode[0].Item.ControlMode<4)
+		DoMainCtrlFunx(1);
+
+	if(gParcode[0].Item.ControlMode!=3)
+		DoMainCtrlFunx(2);
+
+	if(gParcode[0].Item.ControlMode==1||
+		gParcode[0].Item.ControlMode==4)
+		DoMainCtrlFunx(3);
+#endif
+
 }
 /*---------------------------------------------------------------------
 ;Functional prototype: void SetOutputSwitch(void)
@@ -71,6 +83,12 @@ void SetOutputSwitch(uint8_t id,uint8_t OnOff)
 
 		//initial the current output temperature value...
 		tTempRamp[id].qOutTmp = tTempRamp[id].qFedTmp;
+
+		tTempPid[id].qOutput = tTempPid[id].qOutMax>>1;
+		tTempPid[id].qErrP0 = 0;
+		tTempPid[id].qErrD0 = 0;
+		tTempPid[id].qErrD1 = 0;
+		tTempPid[id].iKr = tCtrlOutParm[id].TempPeriod;
 //-----------end of 0903----------------------
 
 	}
@@ -116,16 +134,6 @@ void SetRxINTmpToFed(int16_t id,int16_t tmp)
 		SetErrorCode(id,3);
 	
 	SetTempToFed(id,tCtrlOutParm[id].GetTempT1Val);
-}
-
-void SetRxINTmpToSub(int16_t id,int16_t tmp)
-{
-	tCtrlOutParm[id].GetTempT2Val = tmp + gParcode[id].Item.ErrCorrectedV;
-
-	if(tCtrlOutParm[id].GetTempT2Val>=(gParcode[id].Item.CscdT2Limit*10))
-		tCtrlOutParm[id].GetTempT2Val=(gParcode[id].Item.CscdT2Limit*10);
-		
-	tCtrlOutParm[id].qTempT2Value = tCtrlOutParm[id].GetTempT2Val;//((long)(tCtrlOutParm.GetTempT2Val+TempMinPU)<<15)/TempMaxPU;
 }
 
 /******************************************************************************

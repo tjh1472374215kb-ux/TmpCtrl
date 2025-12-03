@@ -213,7 +213,7 @@ void InitModbusPar(void)
 ************************************************************/
 void SetCommXXFormat(void)
 {
-	switch(gParcode[gCodeId].Item.uCommFormat)
+	switch(gParcode[0].Item.uCommFormat)
 	{
 		case 1://8,n,1
 			UART0->LCR = 0x03;
@@ -245,7 +245,7 @@ void SetCommBaudrate(void)
 
 	tmpClk = SysClockFreq/16;
 	
-	switch(gParcode[gCodeId].Item.uCommSpeed)
+	switch(gParcode[0].Item.uCommSpeed)
 	{
 		case 1:
 			UART0->DLR = (tmpClk+2400)/4800;

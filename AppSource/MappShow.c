@@ -34,8 +34,6 @@ const uint8_t strNo[10]={0xfc,0x60,0xda,0xf2,0x66,0xb6,0xbe,0xe0,0xfe,0xf6};
 //const uint8_t strCh[11]={0x77,0x7c,0x39,0x5e,0x79,0x71,0x54,0x50,0x40,0x08,0x73};
 const uint8_t strCh[11]={0xee,0x3e,0x9c,0x7a,0x9e,0x8e,0x2a,0x0a,0x02,0x10,0xce};
 
-extern uint8_t gLedBuff[9];
-
 extern uint8_t uLedBuff[8][4];
 
 ShowBit tShowBit[4];
@@ -47,7 +45,26 @@ ShowBit tShowBit[4];
 ************************************************************/
 void DoLedBitScan(void)
 {
+	uint8_t ui;
 	
+	for(ui=0;ui<4;ui++)
+	{
+		if(tShowBit[ui].BitDot1>0)
+			uLedBuff[2][ui] |= CH_DOT;
+
+		if(tShowBit[ui].BitDot2>0)
+			uLedBuff[6][ui] |= CH_DOT;
+
+		if(tShowBit[ui].BitAlrm>0)
+			uLedBuff[0][ui] |= CH_DOT;
+		else
+			uLedBuff[0][ui] &= 0xfe;
+		
+		if(tShowBit[ui].BitOutp>0)
+			uLedBuff[1][ui] |= CH_DOT;
+		else
+			uLedBuff[1][ui] &= 0xfe;
+	}
 }
 /************************************************************
 *function		: SetOutpFlag

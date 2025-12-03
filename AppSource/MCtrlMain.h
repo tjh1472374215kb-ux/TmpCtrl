@@ -21,8 +21,6 @@ typedef struct
 	
 	int16_t	 SetTempValue;
 	int16_t	 GetTempT1Val;
-	int16_t	 GetTempT2Val;
-	int16_t	 qTempT2Value;
 
 	int16_t	qUpErrWarn;
 	int16_t	qDnErrWarn;
@@ -56,7 +54,6 @@ void SetOutputSwitch(uint8_t id,uint8_t OnOff);
 
 void SetOutpTmpToRef(int16_t id,int16_t tmp);
 void SetRxINTmpToFed(int16_t id,int16_t tmp);
-void SetRxINTmpToSub(int16_t id,int16_t tmp);
 
 extern void SetErrorCode(uint8_t,uint8_t);
 extern uint16_t GetErrorCode(uint8_t id);
