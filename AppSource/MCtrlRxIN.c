@@ -1341,6 +1341,7 @@ uint8_t LHA2ValueFin(void)
 {
     return LHA2Panel.LHAxCalcFlg;
 }
+
 /************************************************************
 *function		: ADCPanelUpdate
 *description	: LHA数据读取  MCU数据读取

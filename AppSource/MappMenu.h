@@ -37,8 +37,8 @@ typedef struct{
 	uint16_t MenuSelLTmr;
 	
 	uint8_t u8SelFlag;				//0:非通道选择;1:修改SV通道选择;2:修改Menu通道选择
-	uint8_t SVtemp;
-	uint8_t PreKeyFlag;
+	uint8_t SVtemp;						
+	uint8_t PreKeyFlag;				//判断是否完成通道选择
 	uint8_t SVChange;
 	uint8_t PreFlag;
 	/**/	

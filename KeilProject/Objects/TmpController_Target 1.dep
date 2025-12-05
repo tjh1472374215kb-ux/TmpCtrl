@@ -83,7 +83,7 @@ I (..\CmsDevice\CMSIS\core_cmInstr.h)(0x57FC4B5E)
 I (..\CmsDevice\CMSIS\cmsis_armcc.h)(0x57FC4B5C)
 I (..\CmsDevice\CMSIS\core_cmFunc.h)(0x57FC4B5E)
 I (..\CmsDevice\system_CMS32M67xx.h)(0x64C32664)
-F (..\AppSource\MappMain.c)(0x692FA734)(--c99 --gnu -c --cpu Cortex-M0+ -g -O0 --apcs=interwork --split_sections -I ..\CmsDevice\CMSIS -I ..\CmsDevice -I ..\CmsDriver -I ..\AppSource-IC:\Users\ADMIN\AppData\Local\Arm\Packs\Cmsemicon\CMS32M67xx\0.1.8\Device\Include-D__UVISION_VERSION="536"-o .\objects\mappmain.o --omf_browse .\objects\mappmain.crf --depend .\objects\mappmain.d)
+F (..\AppSource\MappMain.c)(0x692FB56C)(--c99 --gnu -c --cpu Cortex-M0+ -g -O0 --apcs=interwork --split_sections -I ..\CmsDevice\CMSIS -I ..\CmsDevice -I ..\CmsDriver -I ..\AppSource-IC:\Users\ADMIN\AppData\Local\Arm\Packs\Cmsemicon\CMS32M67xx\0.1.8\Device\Include-D__UVISION_VERSION="536"-o .\objects\mappmain.o --omf_browse .\objects\mappmain.crf --depend .\objects\mappmain.d)
 I (..\AppSource\MappMain.h)(0x69291BC4)
 I (..\AppSource\MainDefine.h)(0x692D5C52)
 I (..\CmsDriver\drvForMain.h)(0x692E348E)
@@ -95,7 +95,7 @@ I (..\CmsDevice\CMSIS\cmsis_armcc.h)(0x57FC4B5C)
 I (..\CmsDevice\CMSIS\core_cmFunc.h)(0x57FC4B5E)
 I (..\CmsDevice\system_CMS32M67xx.h)(0x64C32664)
 I (..\AppSource\MappShow.h)(0x69290630)
-I (..\AppSource\MappMenu.h)(0x692E835A)
+I (..\AppSource\MappMenu.h)(0x69300D69)
 I (..\AppSource\MappCode.h)(0x692FA4AA)
 I (..\AppSource\MappComm.h)(0x69281582)
 I (..\AppSource\MappTest.h)(0x68D36D4C)
@@ -118,7 +118,7 @@ I (..\CmsDevice\CMSIS\core_cmInstr.h)(0x57FC4B5E)
 I (..\CmsDevice\CMSIS\cmsis_armcc.h)(0x57FC4B5C)
 I (..\CmsDevice\CMSIS\core_cmFunc.h)(0x57FC4B5E)
 I (..\CmsDevice\system_CMS32M67xx.h)(0x64C32664)
-F (..\AppSource\MappMenu.c)(0x692FA96A)(--c99 --gnu -c --cpu Cortex-M0+ -g -O0 --apcs=interwork --split_sections -I ..\CmsDevice\CMSIS -I ..\CmsDevice -I ..\CmsDriver -I ..\AppSource-IC:\Users\ADMIN\AppData\Local\Arm\Packs\Cmsemicon\CMS32M67xx\0.1.8\Device\Include-D__UVISION_VERSION="536"-o .\objects\mappmenu.o --omf_browse .\objects\mappmenu.crf --depend .\objects\mappmenu.d)
+F (..\AppSource\MappMenu.c)(0x693155DA)(--c99 --gnu -c --cpu Cortex-M0+ -g -O0 --apcs=interwork --split_sections -I ..\CmsDevice\CMSIS -I ..\CmsDevice -I ..\CmsDriver -I ..\AppSource-IC:\Users\ADMIN\AppData\Local\Arm\Packs\Cmsemicon\CMS32M67xx\0.1.8\Device\Include-D__UVISION_VERSION="536"-o .\objects\mappmenu.o --omf_browse .\objects\mappmenu.crf --depend .\objects\mappmenu.d)
 I (..\AppSource\MappMain.h)(0x69291BC4)
 I (..\AppSource\MainDefine.h)(0x692D5C52)
 I (..\CmsDriver\drvForMain.h)(0x692E348E)
@@ -129,7 +129,7 @@ I (..\CmsDevice\CMSIS\core_cmInstr.h)(0x57FC4B5E)
 I (..\CmsDevice\CMSIS\cmsis_armcc.h)(0x57FC4B5C)
 I (..\CmsDevice\CMSIS\core_cmFunc.h)(0x57FC4B5E)
 I (..\CmsDevice\system_CMS32M67xx.h)(0x64C32664)
-I (..\AppSource\MappMenu.h)(0x692E835A)
+I (..\AppSource\MappMenu.h)(0x69300D69)
 I (..\AppSource\MappShow.h)(0x69290630)
 I (..\AppSource\MappCode.h)(0x692FA4AA)
 I (..\AppSource\MappComm.h)(0x69281582)
@@ -168,7 +168,7 @@ I (..\CmsDevice\CMSIS\core_cmFunc.h)(0x57FC4B5E)
 I (..\CmsDevice\system_CMS32M67xx.h)(0x64C32664)
 I (..\AppSource\MappCode.h)(0x692FA4AA)
 I (..\AppSource\MappShow.h)(0x69290630)
-I (..\AppSource\MappMenu.h)(0x692E835A)
+I (..\AppSource\MappMenu.h)(0x69300D69)
 I (..\AppSource\MappTest.h)(0x68D36D4C)
 I (..\AppSource\MCtrlMain.h)(0x692F9E9A)
 I (..\AppSource\McFuncPid.h)(0x692FA4D4)
@@ -274,7 +274,7 @@ I (..\AppSource\MCtrlRxIN.h)(0x692D4D58)
 I (..\AppSource\MCtrlXnIN.h)(0x692905D4)
 I (..\AppSource\MCtrlWarn.h)(0x6927FB02)
 I (..\AppSource\MappCode.h)(0x692FA4AA)
-F (..\AppSource\MCtrlRxIN.c)(0x692D4DB4)(--c99 --gnu -c --cpu Cortex-M0+ -g -O0 --apcs=interwork --split_sections -I ..\CmsDevice\CMSIS -I ..\CmsDevice -I ..\CmsDriver -I ..\AppSource-IC:\Users\ADMIN\AppData\Local\Arm\Packs\Cmsemicon\CMS32M67xx\0.1.8\Device\Include-D__UVISION_VERSION="536"-o .\objects\mctrlrxin.o --omf_browse .\objects\mctrlrxin.crf --depend .\objects\mctrlrxin.d)
+F (..\AppSource\MCtrlRxIN.c)(0x69300B4D)(--c99 --gnu -c --cpu Cortex-M0+ -g -O0 --apcs=interwork --split_sections -I ..\CmsDevice\CMSIS -I ..\CmsDevice -I ..\CmsDriver -I ..\AppSource-IC:\Users\ADMIN\AppData\Local\Arm\Packs\Cmsemicon\CMS32M67xx\0.1.8\Device\Include-D__UVISION_VERSION="536"-o .\objects\mctrlrxin.o --omf_browse .\objects\mctrlrxin.crf --depend .\objects\mctrlrxin.d)
 I (..\AppSource\MCtrlMain.h)(0x692F9E9A)
 I (..\AppSource\MainDefine.h)(0x692D5C52)
 I (..\CmsDriver\drvForMain.h)(0x692E348E)
