@@ -3,8 +3,8 @@
 ************************************************************/
 void SetControlMode(void)
 {
-	/**/
 	LHA7918_Init();
+
 }
 
 void SetSensorType(void)

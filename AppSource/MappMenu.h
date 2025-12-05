@@ -11,7 +11,7 @@ typedef struct{
 	uint8_t u8Timeout;
 	uint8_t u8DatDot;
 	uint8_t LockFlag;
-	uint8_t TempFlag;
+	uint8_t TempFlag;			//无操作60s后自动复位
 	uint8_t u8DatSave;
 	uint8_t uSetError;
 	uint16_t u16Pswd;
@@ -37,10 +37,10 @@ typedef struct{
 	uint16_t MenuSelLTmr;
 	
 	uint8_t u8SelFlag;				//0:非通道选择;1:修改SV通道选择;2:修改Menu通道选择
-	uint8_t SVtemp;						
+	uint8_t SVtemp;						//SV修改修改时保证其他是亮着的
 	uint8_t PreKeyFlag;				//判断是否完成通道选择
-	uint8_t SVChange;
-	uint8_t PreFlag;
+	uint8_t SVChange;					//SV修改慢闪
+	uint8_t MenuNumMax;				
 	/**/	
 }MainMenu;
 
@@ -67,4 +67,6 @@ uint8_t DoSavenFromComm(uint8_t u8Item,uint8_t ulen,uint16_t* buf);
 /**/
 //tjh
 void PreKeyCheck(void);
+void ControlModeShow(void);
+void ChannelSelect(void);
 /**/

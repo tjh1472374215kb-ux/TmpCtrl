@@ -111,6 +111,8 @@ void SetOutxRelay(uint8_t id,uint8_t OnOff)
 			P_RELAY4_L;
 	}
 
-	SetOutpFlag(id,OnOff);
+	//tjh-2025.12.05
+	SetAlamFlag(id,OnOff);
+//	SetOutpFlag(id,OnOff);
 }
 
