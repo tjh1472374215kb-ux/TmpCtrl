@@ -96,6 +96,7 @@
 #define P_KEY_DN		(PORT->P4&0x40)
 #define P_KEY_ET		(PORT->P4&0x20)
 
+
 #define TC_MODE  1
 #define RTD_MODE 2
 

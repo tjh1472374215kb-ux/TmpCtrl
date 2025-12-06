@@ -56,12 +56,14 @@ void SetOutxDC12V(uint8_t id,uint8_t OnOff)
 {
 	EPWM->LOCK = 0x55;
 
+	//tjh
 	if(OnOff>0)
-		EPWM->CMPDAT[2+id] = PeriodPwm;
-	else
 		EPWM->CMPDAT[2+id] = 0;
+	else
+		EPWM->CMPDAT[2+id] = PeriodPwm;
 	
-	EPWM->CON3 |= 0x0400;
+	//tjh 
+	EPWM->CON3 |= 0x3C00;
 
 	EPWM->LOCK = 0x00;
 	
@@ -112,7 +114,6 @@ void SetOutxRelay(uint8_t id,uint8_t OnOff)
 	}
 
 	//tjh-2025.12.05
-	SetAlamFlag(id,OnOff);
 //	SetOutpFlag(id,OnOff);
 }
 

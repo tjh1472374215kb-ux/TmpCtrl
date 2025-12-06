@@ -128,7 +128,8 @@ int main(void)
 
 			MappUxComTime();
 
-			if(dtMain.uError==0)
+			//tjh
+			if(dtMain.uError[0]==0&&dtMain.uError[1]==0)
 				DoXnScanLoop();
 			
 			if(dtSysTime.uTimeStep&0x01)
@@ -274,8 +275,6 @@ int main(void)
 					SetErrorCode(3,0);
 			}
 		}
-
-		
 		{
 			if(dtSysTime.u810MS)
 			{

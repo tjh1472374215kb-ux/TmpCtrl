@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\TmpController.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\TmpController.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Fri Dec 05 14:51:13 2025
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Sat Dec 06 08:44:54 2025
 <BR><P>
 <H3>Maximum Stack Usage =        200 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -552,7 +552,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LHA7918_Init
 </UL>
 
-<P><STRONG><a name="[116]"></a>CCPConfiguration</STRONG> (Thumb, 134 bytes, Stack size 0 bytes, drvforccp.o(i.CCPConfiguration))
+<P><STRONG><a name="[116]"></a>CCPConfiguration</STRONG> (Thumb, 130 bytes, Stack size 0 bytes, drvforccp.o(i.CCPConfiguration))
 <BR><BR>[Called By]<UL><LI><a href="#[66]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
@@ -1378,7 +1378,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[66]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[ec]"></a>MappMenu100MS</STRONG> (Thumb, 736 bytes, Stack size 8 bytes, mappmenu.o(i.MappMenu100MS))
+<P><STRONG><a name="[ec]"></a>MappMenu100MS</STRONG> (Thumb, 614 bytes, Stack size 8 bytes, mappmenu.o(i.MappMenu100MS))
 <BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = MappMenu100MS &rArr; ControlModeShow &rArr; DispShowFrc2 &rArr; DispShowNum2 &rArr; __aeabi_idivmod
 </UL>
 <BR>[Calls]<UL><LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DispShowFrc2
@@ -1627,7 +1627,6 @@ Global Symbols
 
 <P><STRONG><a name="[108]"></a>SetAlamFlag</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, mappshow.o(i.SetAlamFlag))
 <BR><BR>[Called By]<UL><LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SetErrorCode
-<LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SetOutxRelay
 </UL>
 
 <P><STRONG><a name="[24]"></a>SetCascadeSwon</STRONG> (Thumb, 8 bytes, Stack size 8 bytes, mappmenu.o(i.SetCascadeSwon))
@@ -1868,11 +1867,10 @@ Global Symbols
 <LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Menu_MainShow
 </UL>
 
-<P><STRONG><a name="[c8]"></a>SetOutputSwitch</STRONG> (Thumb, 268 bytes, Stack size 16 bytes, mctrlmain.o(i.SetOutputSwitch))
+<P><STRONG><a name="[c8]"></a>SetOutputSwitch</STRONG> (Thumb, 260 bytes, Stack size 16 bytes, mctrlmain.o(i.SetOutputSwitch))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = SetOutputSwitch &rArr; SetOutxDC12V
 </UL>
 <BR>[Calls]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SetOutxDC12V
-<LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SetOutxRelay
 <LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;InitTempRamp
 </UL>
 <BR>[Called By]<UL><LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SetCodeInitial
@@ -1904,14 +1902,8 @@ Global Symbols
 <LI><a href="#[51]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;TIMER0_IRQHandler
 </UL>
 
-<P><STRONG><a name="[107]"></a>SetOutxRelay</STRONG> (Thumb, 118 bytes, Stack size 16 bytes, mctrloutp.o(i.SetOutxRelay))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = SetOutxRelay
-</UL>
-<BR>[Calls]<UL><LI><a href="#[108]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SetAlamFlag
-</UL>
-<BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SetOutputSwitch
-<LI><a href="#[51]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;TIMER0_IRQHandler
-<LI><a href="#[16]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SetHeatOutput
+<P><STRONG><a name="[107]"></a>SetOutxRelay</STRONG> (Thumb, 104 bytes, Stack size 0 bytes, mctrloutp.o(i.SetOutxRelay))
+<BR><BR>[Called By]<UL><LI><a href="#[16]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SetHeatOutput
 <LI><a href="#[1d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SetCoolOutput
 </UL>
 
@@ -2118,11 +2110,10 @@ Global Symbols
 <LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ControlModeShow
 </UL>
 
-<P><STRONG><a name="[51]"></a>TIMER0_IRQHandler</STRONG> (Thumb, 438 bytes, Stack size 8 bytes, mctrlmain.o(i.TIMER0_IRQHandler))
+<P><STRONG><a name="[51]"></a>TIMER0_IRQHandler</STRONG> (Thumb, 342 bytes, Stack size 8 bytes, mctrlmain.o(i.TIMER0_IRQHandler))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = TIMER0_IRQHandler &rArr; SetOutxDC12V
 </UL>
 <BR>[Calls]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SetOutxDC12V
-<LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SetOutxRelay
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_cms32m67xx.o(RESET)
 </UL>

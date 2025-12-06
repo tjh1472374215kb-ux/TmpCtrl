@@ -97,7 +97,6 @@ void SetOutputSwitch(uint8_t id,uint8_t OnOff)
 		tCtrlOutParm[id].TmpPwmSwOn = 0;
 
 		SetOutxDC12V(id,0);
-		SetOutxRelay(id,0);
 	}
 }
 
@@ -154,11 +153,9 @@ void TIMER0_IRQHandler(void)
 				if(tCtrlOutParm[0].TmpPwmSwOn==1)
 				{
 					SetOutxDC12V(0,1);
-					SetOutxRelay(0,0);
 				}
 				else
 				{
-					SetOutxRelay(0,1);
 					SetOutxDC12V(0,0);
 				}
 			}
@@ -166,9 +163,6 @@ void TIMER0_IRQHandler(void)
 			{
 				if(tCtrlOutParm[0].TmpPwmSwOn==1)
 					SetOutxDC12V(0,0);
-				else
-					SetOutxRelay(0,0);
-
 				tCtrlOutParm[0].TmpPwmSwOn=0;
 			}
 		}
@@ -183,11 +177,9 @@ void TIMER0_IRQHandler(void)
 				if(tCtrlOutParm[1].TmpPwmSwOn==1)
 				{
 					SetOutxDC12V(1,1);
-					SetOutxRelay(1,0);
 				}
 				else
 				{
-					SetOutxRelay(1,1);
 					SetOutxDC12V(1,0);
 				}
 			}
@@ -195,8 +187,6 @@ void TIMER0_IRQHandler(void)
 			{
 				if(tCtrlOutParm[1].TmpPwmSwOn==1)
 					SetOutxDC12V(1,0);
-				else
-					SetOutxRelay(1,0);
 
 				tCtrlOutParm[1].TmpPwmSwOn=0;
 			}
@@ -211,11 +201,9 @@ void TIMER0_IRQHandler(void)
 				if(tCtrlOutParm[2].TmpPwmSwOn==1)
 				{
 					SetOutxDC12V(2,1);
-					SetOutxRelay(2,0);
 				}
 				else
 				{
-					SetOutxRelay(2,1);
 					SetOutxDC12V(2,0);
 				}
 			}
@@ -223,8 +211,6 @@ void TIMER0_IRQHandler(void)
 			{
 				if(tCtrlOutParm[2].TmpPwmSwOn==1)
 					SetOutxDC12V(2,0);
-				else
-					SetOutxRelay(2,0);
 
 				tCtrlOutParm[2].TmpPwmSwOn=0;
 			}
@@ -239,11 +225,9 @@ void TIMER0_IRQHandler(void)
 				if(tCtrlOutParm[3].TmpPwmSwOn==1)
 				{
 					SetOutxDC12V(3,1);
-					SetOutxRelay(3,0);
 				}
 				else
 				{
-					SetOutxRelay(3,1);
 					SetOutxDC12V(3,0);
 				}
 			}
@@ -251,8 +235,6 @@ void TIMER0_IRQHandler(void)
 			{
 				if(tCtrlOutParm[3].TmpPwmSwOn==1)
 					SetOutxDC12V(3,0);
-				else
-					SetOutxRelay(3,0);
 
 				tCtrlOutParm[3].TmpPwmSwOn=0;
 			}
